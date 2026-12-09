@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AeroTerra</title>
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%234ade80'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='128' cy='128' r='104' fill='url(%23g)'/%3E%3Cellipse cx='96' cy='84' rx='42' ry='22' transform='rotate(-28 96 84)' fill='rgba(255,255,255,0.65)'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3CradialGradient id='orb' cx='36%25' cy='28%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23e0ffff'/%3E%3Cstop offset='35%25' stop-color='%2300e5ff'/%3E%3Cstop offset='78%25' stop-color='%230088e8'/%3E%3Cstop offset='100%25' stop-color='%23004a99'/%3E%3C/radialGradient%3E%3ClinearGradient id='leaf' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b2ff59'/%3E%3Cstop offset='100%25' stop-color='%2300c853'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='128' cy='128' r='112' fill='url(%23orb)' stroke='%23ffffff' stroke-width='8'/%3E%3Cpath d='M72 152 C72 104, 126 78, 180 86 C174 140, 140 176, 92 168 C112 146, 134 126, 158 106 C130 120, 102 136, 72 152 Z' fill='url(%23leaf)' opacity='0.95'/%3E%3Cellipse cx='96' cy='72' rx='46' ry='22' transform='rotate(-26 96 72)' fill='rgba(255,255,255,0.78)'/%3E%3Ccircle cx='178' cy='174' r='11' fill='rgba(255,255,255,0.55)'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,8 +36,8 @@
     }
 
     body.dark-aero {
-      --lg-surface: linear-gradient(155deg, rgba(24, 48, 82, 0.46) 0%, rgba(6, 16, 32, 0.54) 52%, rgba(12, 42, 74, 0.44) 100%);
-      --lg-surface-hover: linear-gradient(155deg, rgba(32, 64, 108, 0.58) 0%, rgba(10, 24, 46, 0.64) 52%, rgba(18, 58, 98, 0.56) 100%);
+      --lg-surface: linear-gradient(155deg, rgba(24, 48, 82, 0.48) 0%, rgba(6, 16, 32, 0.56) 52%, rgba(12, 42, 74, 0.46) 100%);
+      --lg-surface-hover: linear-gradient(155deg, rgba(32, 64, 108, 0.60) 0%, rgba(10, 24, 46, 0.66) 52%, rgba(18, 58, 98, 0.58) 100%);
       --lg-border: rgba(120, 242, 255, 0.36);
       --lg-specular: inset 0 1.5px 1px rgba(190, 250, 255, 0.42), inset 0 -1px 1px rgba(0, 0, 0, 0.45);
       --lg-shadow: 0 16px 40px rgba(0, 4, 14, 0.65), 0 0 24px rgba(0, 229, 255, 0.14);
@@ -74,7 +74,6 @@
       z-index: 1;
     }
 
-    /* GPU-Light Liquid Glass Surface (Max 2 layers, crisp specular rim) */
     .liquid-glass {
       position: relative;
       background: var(--lg-surface);
@@ -83,7 +82,7 @@
       backdrop-filter: blur(18px) saturate(165%);
       -webkit-backdrop-filter: blur(18px) saturate(165%);
       color: var(--lg-text);
-      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.18s ease, box-shadow 0.25s ease;
+      transition: background 0.45s ease, border-color 0.45s ease, color 0.45s ease, transform 0.18s ease, box-shadow 0.25s ease;
     }
 
     .liquid-pill {
@@ -174,6 +173,20 @@
       box-shadow: 0 0 12px rgba(255, 214, 0, 0.8);
     }
 
+    #water-tint {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(0, 232, 255, 0.18), rgba(0, 118, 196, 0.34));
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #water-tint.active {
+      opacity: 1;
+    }
+
     .track {
       background: rgba(0, 20, 42, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.32);
@@ -192,6 +205,7 @@
 </head>
 <body>
   <div id="viewport"></div>
+  <div id="water-tint"></div>
   <div id="crosshair" class="hidden"></div>
 
   <div id="error-box" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-950/90 text-white">
@@ -202,7 +216,6 @@
     </div>
   </div>
 
-  <!-- MINIMAL LIQUID GLASS START OVERLAY -->
   <div id="start-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-sky-950/15 backdrop-blur-[3px]">
     <div class="liquid-glass max-w-md w-full rounded-[32px] p-7 sm:p-9 text-center">
       <div class="w-12 h-12 mx-auto mb-4 rounded-2xl flex items-center justify-center bg-gradient-to-br from-cyan-300/60 to-emerald-300/60 border border-white/80 shadow-inner">
@@ -219,19 +232,19 @@
           <span>Enter</span>
         </button>
         <div class="grid grid-cols-4 gap-2 pt-1">
-          <button data-start-zone="bowling" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1" title="Bowling">
+          <button data-start-zone="bowling" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1">
             <i class="ph-bold ph-bowling-ball text-base"></i>
             <span>Lanes</span>
           </button>
-          <button data-start-zone="aquarium" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1" title="Aquarium">
+          <button data-start-zone="aquarium" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1">
             <i class="ph-bold ph-fish-simple text-base"></i>
             <span>Reef</span>
           </button>
-          <button data-start-zone="bliss" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1" title="Archery">
-            <i class="ph-bold ph-target text-base"></i>
+          <button data-start-zone="bliss" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1">
+            <i class="ph-bold ph-mountains text-base"></i>
             <span>Hills</span>
           </button>
-          <button data-start-zone="marina" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1" title="Marina">
+          <button data-start-zone="marina" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1">
             <i class="ph-bold ph-boat text-base"></i>
             <span>Bay</span>
           </button>
@@ -240,27 +253,32 @@
     </div>
   </div>
 
-  <!-- MINIMAL LIQUID GLASS EXPLORE HUD -->
   <div id="hud-layer" class="hidden fixed inset-0 z-20 pointer-events-none">
-    <!-- Top Left: Zone Badge -->
-    <div class="fixed top-4 left-4 pointer-events-auto">
+    <div class="fixed top-4 left-4 flex items-center gap-2 pointer-events-auto">
       <div class="liquid-glass rounded-full px-4 py-2 flex items-center gap-2.5">
         <i id="zone-icon" class="ph-bold ph-buildings text-lg"></i>
         <span id="zone-name" class="font-bold text-sm tracking-tight">Atrium</span>
       </div>
+      <div id="egg-pill" class="hidden liquid-glass rounded-full px-3.5 py-2 flex items-center gap-1.5 text-xs font-bold">
+        <i class="ph-fill ph-sparkle text-amber-400 text-sm"></i>
+        <span id="egg-count">0/5</span>
+      </div>
     </div>
 
-    <!-- Top Right: Controls -->
     <div class="fixed top-4 right-4 flex items-center gap-2 pointer-events-auto">
       <div class="liquid-glass rounded-full px-3.5 py-2 text-xs font-semibold hidden sm:flex items-center gap-1.5">
         <span id="fps-readout">60</span>
         <span class="opacity-60">FPS</span>
       </div>
+      <button id="btn-music" class="liquid-pill rounded-full px-3.5 h-9 text-xs font-semibold flex items-center gap-1.5">
+        <i class="ph-bold ph-music-notes text-sm"></i>
+        <span id="music-label">Resort</span>
+      </button>
       <button id="btn-audio" class="liquid-pill rounded-full w-9 h-9 flex items-center justify-center" aria-label="Audio">
         <i id="audio-icon" class="ph-bold ph-speaker-high text-base"></i>
       </button>
       <button id="btn-quality" class="liquid-pill rounded-full px-3.5 h-9 text-xs font-semibold flex items-center gap-1.5">
-        <i class="ph-bold ph-sparkle text-sm"></i>
+        <i class="ph-bold ph-sliders text-sm"></i>
         <span id="quality-label">High</span>
       </button>
       <button id="btn-help" class="liquid-pill rounded-full w-9 h-9 flex items-center justify-center" aria-label="Controls">
@@ -268,7 +286,6 @@
       </button>
     </div>
 
-    <!-- Context Action Pill -->
     <div id="interact-prompt" class="hidden fixed bottom-20 left-1/2 float-pill pointer-events-auto">
       <button id="interact-btn" class="liquid-glass rounded-full px-5 py-2.5 flex items-center gap-2.5 text-sm font-bold cursor-pointer">
         <span class="w-5 h-5 rounded-full bg-cyan-500 text-white text-[11px] font-extrabold flex items-center justify-center">E</span>
@@ -276,35 +293,35 @@
       </button>
     </div>
 
-    <!-- Toast Pill -->
     <div id="toast-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 liquid-glass rounded-full px-4 py-1.5 text-xs font-bold">
       AeroTerra
     </div>
 
-    <!-- Bottom Liquid Glass Zone Dock -->
     <div id="zone-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 liquid-glass rounded-full p-1.5 flex items-center gap-1 pointer-events-auto max-w-[95vw] overflow-x-auto">
-      <button data-warp="atrium" class="dock-item active rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+      <button data-warp="atrium" class="dock-item active rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
         <i class="ph-bold ph-buildings"></i><span>Atrium</span>
       </button>
-      <button data-warp="bowling" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+      <button data-warp="bowling" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
         <i class="ph-bold ph-bowling-ball"></i><span>Lanes</span>
       </button>
-      <button data-warp="aquarium" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+      <button data-warp="aquarium" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
         <i class="ph-bold ph-fish-simple"></i><span>Reef</span>
       </button>
-      <button data-warp="bliss" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+      <button data-warp="bliss" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
         <i class="ph-bold ph-mountains"></i><span>Hills</span>
       </button>
-      <button data-warp="terrace" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+      <button data-warp="terrace" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
         <i class="ph-bold ph-ping-pong"></i><span>Court</span>
       </button>
-      <button data-warp="marina" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+      <button data-warp="marina" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
         <i class="ph-bold ph-boat"></i><span>Bay</span>
+      </button>
+      <button data-warp="observatory" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <i class="ph-bold ph-compass"></i><span>Sky</span>
       </button>
     </div>
   </div>
 
-  <!-- 1. BOWLING HUD -->
   <div id="hud-bowling" class="hidden fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 pointer-events-none">
     <div class="liquid-glass rounded-3xl p-4 w-full max-w-2xl pointer-events-auto">
       <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -333,7 +350,6 @@
     </div>
   </div>
 
-  <!-- 2. TABLE TENNIS HUD -->
   <div id="hud-pingpong" class="hidden fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 pointer-events-none">
     <div class="liquid-glass rounded-full px-5 py-2.5 flex items-center justify-between gap-5 max-w-md w-full pointer-events-auto">
       <div class="flex items-center gap-3">
@@ -341,14 +357,13 @@
         <span id="pp-you" class="text-xl font-extrabold">0</span>
         <span class="opacity-40">:</span>
         <span id="pp-matt" class="text-xl font-extrabold text-orange-500">0</span>
-        <span class="text-xs font-bold text-orange-500">MATT</span>
+        <span class="text-xs font-bold text-orange-500">ORB-7</span>
       </div>
       <span id="pp-msg" class="text-xs font-semibold opacity-80">Click Smash</span>
       <button id="btn-exit-pp" class="liquid-pill px-3.5 py-1 rounded-full text-xs font-bold">Exit</button>
     </div>
   </div>
 
-  <!-- 3. ARCHERY HUD -->
   <div id="hud-archery" class="hidden fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 pointer-events-none">
     <div class="liquid-glass rounded-full px-5 py-2.5 flex items-center justify-between gap-4 max-w-xl w-full pointer-events-auto text-xs font-bold">
       <div class="flex items-center gap-4">
@@ -367,7 +382,6 @@
     </div>
   </div>
 
-  <!-- 4. BOAT HUD -->
   <div id="hud-boat" class="hidden fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 pointer-events-none">
     <div class="liquid-glass rounded-full px-5 py-2.5 flex items-center justify-between gap-5 max-w-lg w-full pointer-events-auto text-xs font-bold">
       <div class="flex items-center gap-4">
@@ -379,7 +393,6 @@
     </div>
   </div>
 
-  <!-- COMPACT CONTROLS MODAL -->
   <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/35 backdrop-blur-sm">
     <div class="liquid-glass max-w-sm w-full rounded-3xl p-6">
       <div class="flex items-center justify-between mb-4">
@@ -395,15 +408,15 @@
         </div>
         <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
           <div class="opacity-65 mb-0.5">Look</div>
-          <div>Mouse / Drag</div>
+          <div>Move or Drag</div>
         </div>
         <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
-          <div class="opacity-65 mb-0.5">Interact</div>
-          <div>E / Click</div>
+          <div class="opacity-65 mb-0.5">Jump / Swim</div>
+          <div>Space</div>
         </div>
         <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
-          <div class="opacity-65 mb-0.5">Fast Travel</div>
-          <div>Keys 1 – 6</div>
+          <div class="opacity-65 mb-0.5">Interact / UI</div>
+          <div>E or Click • Tab</div>
         </div>
       </div>
     </div>
@@ -419,16 +432,14 @@
     }
 
     try {
-      // =========================================================================
-      // 1. GENERATIVE FRUTIGER AERO & DARK AERO SYNTH AUDIO
-      // =========================================================================
-      class AeroAudio {
+      class AeroMusicEngine {
         constructor() {
           this.ctx = null;
           this.enabled = true;
-          this.zone = 'atrium';
-          this.timer = null;
+          this.trackIndex = 0;
+          this.tracks = ['Resort', 'Breeze', 'Channel'];
           this.step = 0;
+          this.timer = null;
         }
         init() {
           if (this.ctx) {
@@ -439,20 +450,41 @@
           if (!AC) return;
           this.ctx = new AC();
           this.master = this.ctx.createGain();
-          this.master.gain.value = 0.14;
+          this.master.gain.value = 0.16;
           this.master.connect(this.ctx.destination);
-          this.startAmbience();
+          this.startSequencer();
         }
         toggle() {
           this.enabled = !this.enabled;
           if (this.master && this.ctx) {
-            this.master.gain.setTargetAtTime(this.enabled ? 0.14 : 0.0, this.ctx.currentTime, 0.08);
+            this.master.gain.setTargetAtTime(this.enabled ? 0.16 : 0.0, this.ctx.currentTime, 0.08);
           }
           document.getElementById('audio-icon').className = this.enabled
             ? 'ph-bold ph-speaker-high text-base'
             : 'ph-bold ph-speaker-slash text-base';
         }
-        setZone(z) { this.zone = z; }
+        cycleTrack() {
+          this.init();
+          this.trackIndex = (this.trackIndex + 1) % this.tracks.length;
+          this.step = 0;
+          document.getElementById('music-label').textContent = this.tracks[this.trackIndex];
+          this.playChime([523.25, 659.25, 783.99]);
+        }
+        playNote(freq, dur = 0.35, type = 'triangle', vol = 0.14, delay = 0) {
+          if (!this.ctx || !this.enabled || !freq) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0008, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0006, now + dur);
+          osc.connect(gain);
+          gain.connect(this.master);
+          osc.start(now);
+          osc.stop(now + dur + 0.04);
+        }
         playTone(freq, dur = 0.24, type = 'sine', vol = 0.2, slideTo = null) {
           if (!this.ctx || !this.enabled) return;
           const now = this.ctx.currentTime;
@@ -470,41 +502,79 @@
           osc.stop(now + dur + 0.03);
         }
         playChime(notes = [523.25, 659.25, 783.99, 1046.5]) {
-          notes.forEach((n, i) => setTimeout(() => this.playTone(n, 0.38, 'triangle', 0.16), i * 75));
+          notes.forEach((n, i) => setTimeout(() => this.playTone(n, 0.36, 'triangle', 0.16), i * 70));
         }
-        playHit() { this.playTone(340, 0.07, 'triangle', 0.25, 190); }
+        playHit() { this.playTone(340, 0.07, 'triangle', 0.24, 190); }
+        playSplash() {
+          this.playTone(280, 0.22, 'sine', 0.22, 120);
+          this.playTone(540, 0.18, 'triangle', 0.12, 860);
+        }
         playPinCrash() {
-          [220, 360, 510, 640].forEach((f, i) => setTimeout(() => this.playTone(f, 0.13, 'square', 0.11, f * 0.62), i * 20));
+          [220, 360, 510, 640].forEach((f, i) => setTimeout(() => this.playTone(f, 0.13, 'square', 0.1, f * 0.62), i * 20));
         }
-        startAmbience() {
+        startSequencer() {
           if (this.timer) return;
-          const lightChords = [
-            [261.63, 329.63, 392.0, 493.88],
-            [220.0, 261.63, 329.63, 392.0],
-            [174.61, 220.0, 261.63, 329.63],
-            [196.0, 246.94, 293.66, 392.0]
+          const resortMelody = [
+            587.33, 659.25, 783.99, 0, 880.00, 783.99, 659.25, 587.33,
+            659.25, 783.99, 987.77, 1174.66, 987.77, 880.00, 783.99, 0,
+            659.25, 783.99, 880.00, 987.77, 880.00, 783.99, 659.25, 493.88,
+            587.33, 0, 440.00, 493.88, 587.33, 0, 0, 0
           ];
-          const darkChords = [
-            [146.83, 220.0, 261.63, 329.63],
-            [130.81, 196.0, 246.94, 293.66],
-            [110.0, 164.81, 220.0, 261.63],
-            [123.47, 185.0, 246.94, 329.63]
+          const resortChords = [
+            [196.00, 246.94, 293.66, 369.99],
+            [164.81, 196.00, 246.94, 293.66],
+            [130.81, 164.81, 196.00, 246.94],
+            [146.83, 220.00, 261.63, 329.63]
           ];
+          const breezeMelody = [
+            523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 0,
+            587.33, 698.46, 880.00, 1046.50, 880.00, 698.46, 587.33, 0,
+            493.88, 587.33, 783.99, 987.77, 880.00, 659.25, 587.33, 493.88,
+            523.25, 0, 392.00, 493.88, 523.25, 0, 0, 0
+          ];
+          const breezeChords = [
+            [130.81, 196.00, 246.94, 329.63],
+            [146.83, 220.00, 261.63, 329.63],
+            [196.00, 246.94, 293.66, 349.23],
+            [130.81, 196.00, 246.94, 329.63]
+          ];
+          const channelMelody = [
+            369.99, 0, 440.00, 0, 369.99, 0, 293.66, 0,
+            246.94, 0, 246.94, 0, 246.94, 0, 0, 0,
+            277.18, 293.66, 369.99, 440.00, 369.99, 293.66, 246.94, 0,
+            329.63, 0, 293.66, 0, 246.94, 0, 0, 0
+          ];
+          const channelChords = [
+            [146.83, 220.00, 277.18, 369.99],
+            [123.47, 185.00, 246.94, 293.66],
+            [164.81, 246.94, 293.66, 369.99],
+            [110.00, 164.81, 220.00, 277.18]
+          ];
+
           this.timer = setInterval(() => {
             if (!this.ctx || !this.enabled || this.ctx.state !== 'running') return;
-            const isDark = this.zone === 'bowling' || this.zone === 'aquarium';
-            const chord = (isDark ? darkChords : lightChords)[this.step % 4];
-            const note = chord[Math.floor(Math.random() * chord.length)] * (isDark ? 1 : 2);
-            this.playTone(note, 1.7, isDark ? 'sine' : 'triangle', 0.055);
+            const idx = this.step % 32;
+            const bar = Math.floor(idx / 8);
+            const mel = this.trackIndex === 0 ? resortMelody : this.trackIndex === 1 ? breezeMelody : channelMelody;
+            const chd = this.trackIndex === 0 ? resortChords : this.trackIndex === 1 ? breezeChords : channelChords;
+
+            if (idx % 8 === 0) {
+              chd[bar].forEach((n, ci) => this.playNote(n, 1.85, 'sine', 0.055, ci * 0.02));
+            }
+            if (idx % 4 === 2) {
+              this.playNote(chd[bar][0] * 0.5, 0.35, 'triangle', 0.07);
+            }
+            const note = mel[idx];
+            if (note > 0) {
+              this.playNote(note, 0.34, 'triangle', 0.11);
+              this.playNote(note * 2, 0.22, 'sine', 0.035);
+            }
             this.step++;
-          }, 1900);
+          }, 235);
         }
       }
-      const audio = new AeroAudio();
+      const audio = new AeroMusicEngine();
 
-      // =========================================================================
-      // 2. RENDERER, SCENE, CAMERA & HIGH-DETAIL PROCEDURAL PBR TEXTURES
-      // =========================================================================
       const viewport = document.getElementById('viewport');
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -519,7 +589,7 @@
       const scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0x9beeff, 0.0014);
 
-      const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.25, 860);
+      const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.25, 920);
       camera.position.set(0, 1.75, 16);
 
       const TextureStudio = {
@@ -574,7 +644,6 @@
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, 1024, 512);
 
-          // Crisp sunlit cumulus clouds (Windows XP Bliss style)
           for (let i = 0; i < 42; i++) {
             const cx = (i / 42) * 1024 + (Math.random() - 0.5) * 32;
             const cy = 142 + Math.random() * 80;
@@ -652,7 +721,6 @@
           ctx.fillStyle = '#3ca11d'; ctx.fillRect(0, 0, 512, 512);
           hCtx.fillStyle = '#686868'; hCtx.fillRect(0, 0, 512, 512);
 
-          // Organic meadow patches so large hillsides look lush and non-repetitive
           for (let i = 0; i < 140; i++) {
             const x = Math.random() * 512, y = Math.random() * 512, r = 18 + Math.random() * 56;
             const light = i % 2 === 0;
@@ -669,7 +737,6 @@
             hCtx.beginPath(); hCtx.arc(x, y, r, 0, Math.PI * 2); hCtx.fill();
           }
 
-          // Dense multi-tone grass blades
           const greens = ['#8cf238', '#62d422', '#267818', '#b8ff52', '#1d5e14'];
           for (let i = 0; i < 5200; i++) {
             const x = Math.random() * 512, y = Math.random() * 512;
@@ -684,7 +751,6 @@
             hCtx.beginPath(); hCtx.moveTo(x, y); hCtx.lineTo(x + tilt, y - len); hCtx.stroke();
           }
 
-          // Wildflower flecks
           for (let i = 0; i < 180; i++) {
             const fx = Math.random() * 512, fy = Math.random() * 512;
             ctx.fillStyle = i % 3 === 0 ? '#fff59d' : '#ffffff';
@@ -692,8 +758,8 @@
           }
 
           return {
-            map: this.configure(new THREE.CanvasTexture(c), 42, 42, true),
-            normal: this.createNormalFromHeight(h, 2.8, 42, 42)
+            map: this.configure(new THREE.CanvasTexture(c), 46, 46, true),
+            normal: this.createNormalFromHeight(h, 2.8, 46, 46)
           };
         },
 
@@ -926,7 +992,6 @@
             hCtx.fillRect(i * bw, 0, 1.2, 1024);
           }
 
-          // Oiled front 62% mirror sheen vs dry hooked backend 38%
           const rg = rCtx.createLinearGradient(0, 1024, 0, 0);
           rg.addColorStop(0.0, '#101010');
           rg.addColorStop(0.62, '#1a1a1a');
@@ -935,7 +1000,6 @@
           rCtx.fillStyle = rg;
           rCtx.fillRect(0, 0, 256, 1024);
 
-          // Foul line & target arrows
           ctx.fillStyle = '#00f5ff';
           ctx.fillRect(0, 860, 256, 12);
           ctx.fillStyle = '#00f0ff';
@@ -945,7 +1009,6 @@
             ctx.moveTo(ax, ay - 22); ctx.lineTo(ax - 7, ay + 6); ctx.lineTo(ax + 7, ay + 6);
             ctx.closePath(); ctx.fill();
           }
-          // Approach range dots
           for (let d = 0; d < 7; d++) {
             ctx.beginPath();
             ctx.arc(32 + d * 32, 920, 4.5, 0, Math.PI * 2);
@@ -1170,9 +1233,6 @@
         return { light: l, targetInt: cfg.int };
       });
 
-      // =========================================================================
-      // 3. GLSL WATER SHADERS & SHARED PBR MATERIALS
-      // =========================================================================
       function createWaterMaterial(deepHex, shallowHex, opacity = 0.88, waveAmp = 0.24) {
         return new THREE.ShaderMaterial({
           uniforms: {
@@ -1234,7 +1294,7 @@
       }
 
       const oceanWaterMat = createWaterMaterial(0x006ca8, 0x1ee6dc, 0.92, 0.32);
-      const fountainWaterMat = createWaterMaterial(0x0088c8, 0x42f8ee, 0.84, 0.06);
+      const fountainWaterMat = createWaterMaterial(0x0088c8, 0x42f8ee, 0.80, 0.06);
       const aquariumWaterMat = createWaterMaterial(0x024675, 0x00d9e8, 0.34, 0.08);
       aquariumWaterMat.depthWrite = false;
 
@@ -1289,6 +1349,7 @@
         glowCyan: new THREE.MeshBasicMaterial({ color: 0x00f7ff }),
         glowLime: new THREE.MeshBasicMaterial({ color: 0x76ff03 }),
         glowOrange: new THREE.MeshBasicMaterial({ color: 0xff9100 }),
+        glowGold: new THREE.MeshBasicMaterial({ color: 0xffd54f }),
         tableBlue: new THREE.MeshStandardMaterial({ color: 0x0d47a1, roughness: 0.24, metalness: 0.08 }),
         redRubber: new THREE.MeshStandardMaterial({ color: 0xe53935, roughness: 0.35 }),
         darkWood: new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.55 }),
@@ -1297,9 +1358,6 @@
         dolphin: new THREE.MeshStandardMaterial({ color: 0x00d8ff, roughness: 0.08, metalness: 0.38, envMapIntensity: 1.55 })
       };
 
-      // =========================================================================
-      // 4. WORLD COLLIDERS, INTERACTABLES & NON-FLICKERING TERRAIN HEIGHTS
-      // =========================================================================
       const world = new THREE.Group();
       scene.add(world);
 
@@ -1307,6 +1365,7 @@
       const interactZones = [];
       const animHooks = [];
       const MEZZ_Y = 7.0;
+      const SKY_DECK_Y = 18.0;
 
       window.elevState = { x: 11, z: -12, y: 0, targetY: 0, floor: 0 };
 
@@ -1326,7 +1385,44 @@
         showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
       }
 
-      // Expansive Windows XP Bliss rolling meadow hills with smooth blend at Atrium north border
+      const foundEggs = new Set();
+      function registerEasterEgg(id, label, x, y, z, colorHex = 0xffd54f) {
+        const g = new THREE.Group();
+        const shell = new THREE.Mesh(
+          new THREE.SphereGeometry(0.42, 20, 20),
+          new THREE.MeshStandardMaterial({
+            color: colorHex,
+            emissive: colorHex,
+            emissiveIntensity: 0.35,
+            roughness: 0.05,
+            metalness: 0.5,
+            transparent: true,
+            opacity: 0.86
+          })
+        );
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.035, 8, 24), MAT.glowCyan);
+        g.add(shell, halo);
+        g.position.set(x, y, z);
+        world.add(g);
+
+        animHooks.push((dt, t) => {
+          if (!g.visible) return;
+          g.position.y = y + Math.sin(t * 2.5 + x) * 0.14;
+          halo.rotation.x = t * 1.4;
+          halo.rotation.y = t * 1.9;
+        });
+
+        registerInteract(x, y, z, 2.8, label, () => {
+          if (foundEggs.has(id)) return;
+          foundEggs.add(id);
+          g.visible = false;
+          document.getElementById('egg-pill').classList.remove('hidden');
+          document.getElementById('egg-count').textContent = `${foundEggs.size}/5`;
+          audio.playChime([523.25, 659.25, 783.99, 1046.5, 1318.5]);
+          showToast(`${label} (${foundEggs.size}/5)`);
+        });
+      }
+
       function getBlissHillHeight(x, z) {
         if (z > 54) return -3.8;
         if (x >= -34 && x <= 34 && z >= -44 && z <= -27) {
@@ -1335,11 +1431,11 @@
           const raw = Math.sin(x * 0.024) * 5.2 + Math.cos(z * 0.022) * 5.8 + Math.sin((x + z) * 0.045) * 2.4 + 4.4;
           return raw * smooth;
         }
-        const h1 = Math.sin(x * 0.017 + 0.35) * Math.cos(z * 0.018) * 16.5;
-        const h2 = Math.sin(x * 0.042 - z * 0.034) * 5.6;
+        const h1 = Math.sin(x * 0.017 + 0.35) * Math.cos(z * 0.018) * 17.5;
+        const h2 = Math.sin(x * 0.042 - z * 0.034) * 5.8;
         const h3 = Math.cos((x + z) * 0.075) * 1.8;
         const dist = Math.hypot(x, z + 20);
-        const rim = THREE.MathUtils.clamp((dist - 165) * 0.16, 0, 34);
+        const rim = THREE.MathUtils.clamp((dist - 190) * 0.16, 0, 36);
         return Math.max(0.35, h1 + h2 + h3 + 8.5 + rim);
       }
 
@@ -1351,11 +1447,22 @@
         return getBlissHillHeight(x, z);
       }
 
+      function isInsideAtriumFountain(x, z) {
+        const d = Math.hypot(x, z - 2);
+        return d < 6.55 && d > 1.35;
+      }
+
       function getFloorY(x, z, feetY) {
         const es = window.elevState;
         if (Math.hypot(x - es.x, z - es.z) < 2.0) return es.y + 0.22;
+
         if (x >= -10 && x <= -6 && z <= -4 && z >= -13.4) return THREE.MathUtils.clamp((-4 - z) / 9.2, 0, 1) * MEZZ_Y;
-        if (z <= -13 && z >= -26 && Math.abs(x) <= 25 && feetY >= MEZZ_Y - 1.6) return MEZZ_Y;
+        if (z <= -13 && z >= -26 && Math.abs(x) <= 25 && feetY >= MEZZ_Y - 1.6 && feetY < SKY_DECK_Y - 2.5) return MEZZ_Y;
+
+        if (Math.hypot(x, z + 2) < 9.5 && feetY >= SKY_DECK_Y - 2.0) return SKY_DECK_Y;
+
+        if (isInsideAtriumFountain(x, z) && feetY < 1.2) return 0.12;
+
         if (z > 52 && z <= 91 && Math.abs(x) <= 3.8) return 0.25;
         if (x >= -27 && x <= 27 && z >= -27 && z <= 54) return 0;
         if (x >= -108 && x <= -27 && z >= -34 && z <= 34) return 0;
@@ -1363,201 +1470,103 @@
         return getBlissHillHeight(x, z);
       }
 
-      // =========================================================================
-      // 5. STYLIZED 3D-FEATURED RESORT NPCS
-      // =========================================================================
-      function createApparelTex(primary, accent) {
-        const c = document.createElement('canvas');
-        c.width = c.height = 256;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = primary;
-        ctx.fillRect(0, 0, 256, 256);
-        ctx.fillStyle = 'rgba(255,255,255,0.09)';
-        for (let y = 0; y < 256; y += 6) ctx.fillRect(0, y, 256, 2);
-        ctx.fillStyle = accent;
-        ctx.fillRect(0, 0, 256, 22);
-        ctx.fillRect(0, 126, 256, 20);
-        const tex = new THREE.CanvasTexture(c);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        return tex;
-      }
-
-      function createResortNPC(cfg) {
+      function createAeroCompanion(cfg) {
         const root = new THREE.Group();
-        const skinMat = new THREE.MeshStandardMaterial({ color: cfg.skin || '#f6cba4', roughness: 0.42, envMapIntensity: 0.45 });
-        const blushMat = new THREE.MeshBasicMaterial({ color: 0xff8fa3, transparent: true, opacity: 0.42 });
-        const hairMat = new THREE.MeshStandardMaterial({ color: cfg.hairColor || '#2c1e16', roughness: 0.34, metalness: 0.08 });
-        const shirtMat = new THREE.MeshStandardMaterial({ map: createApparelTex(cfg.shirt || '#00a8ff', cfg.accent || '#ffffff'), roughness: 0.55 });
-        const pantsMat = new THREE.MeshStandardMaterial({ color: cfg.pants || '#f0f7fc', roughness: 0.6 });
-        const shoeMat = new THREE.MeshStandardMaterial({ color: cfg.shoes || '#0091ea', roughness: 0.32 });
-        const soleMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
-        const eyeWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.15 });
-        const irisMat = new THREE.MeshStandardMaterial({ color: cfg.eyeColor || '#132a46', roughness: 0.12 });
-        const browMat = new THREE.MeshStandardMaterial({ color: cfg.hairColor || '#261812', roughness: 0.4 });
+        const shellMat = new THREE.MeshStandardMaterial({
+          color: cfg.primary || 0x00d8ff,
+          roughness: 0.08,
+          metalness: 0.35,
+          envMapIntensity: 1.5
+        });
+        const pearlMat = MAT.whiteCorian;
+        const visorMat = new THREE.MeshStandardMaterial({
+          color: 0x051428,
+          roughness: 0.05,
+          metalness: 0.85,
+          envMapIntensity: 1.8
+        });
+        const glowMat = cfg.glow === 'lime' ? MAT.glowLime : cfg.glow === 'orange' ? MAT.glowOrange : MAT.glowCyan;
 
-        const torsoProf = [
-          new THREE.Vector2(0.01, 0.0), new THREE.Vector2(0.18, 0.03),
-          new THREE.Vector2(0.19, 0.24), new THREE.Vector2(0.23, 0.48),
-          new THREE.Vector2(0.18, 0.58), new THREE.Vector2(0.075, 0.62)
-        ];
-        const torso = new THREE.Mesh(new THREE.LatheGeometry(torsoProf, 18), shirtMat);
-        torso.position.y = 0.80;
-        torso.castShadow = true;
-        root.add(torso);
+        const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 10, 24), MAT.chrome);
+        baseRing.rotation.x = Math.PI / 2;
+        baseRing.position.y = 0.22;
+        const thruster = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.08, 0.16, 16), glowMat);
+        thruster.position.y = 0.14;
+        root.add(baseRing, thruster);
 
-        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.025, 8, 18), soleMat);
-        collar.rotation.x = Math.PI / 2; collar.position.y = 1.40;
-        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.072, 0.14, 12), skinMat);
-        neck.position.y = 1.44;
-        const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.195, 0.06, 18), new THREE.MeshStandardMaterial({ color: cfg.accent || '#00c8ff', roughness: 0.4 }));
-        belt.position.y = 0.82;
-        root.add(collar, neck, belt);
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 0.78;
+        root.add(bodyGroup);
+
+        const pod = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 20), pearlMat);
+        pod.scale.set(0.95, 1.22, 0.92);
+        pod.castShadow = true;
+        const belt = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.04, 10, 24), shellMat);
+        belt.rotation.x = Math.PI / 2;
+        belt.position.y = -0.06;
+        bodyGroup.add(pod, belt);
 
         const headGroup = new THREE.Group();
-        headGroup.position.set(0, 1.66, 0);
-        root.add(headGroup);
+        headGroup.position.set(0, 0.56, 0);
+        bodyGroup.add(headGroup);
 
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.215, 24, 24), skinMat);
-        head.scale.set(0.94, 1.04, 0.96);
-        head.castShadow = true;
-        headGroup.add(head);
-
-        [-1, 1].forEach((side) => {
-          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), skinMat);
-          ear.scale.set(0.55, 1.0, 0.8);
-          ear.position.set(side * 0.20, -0.01, -0.01);
-          headGroup.add(ear);
-        });
-
-        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), skinMat);
-        nose.scale.set(0.9, 0.85, 1.2);
-        nose.position.set(0, -0.015, 0.208);
-        headGroup.add(nose);
+        const helm = new THREE.Mesh(new THREE.SphereGeometry(0.29, 24, 20), shellMat);
+        helm.scale.set(1.06, 0.94, 0.98);
+        helm.castShadow = true;
+        const visor = new THREE.Mesh(new THREE.SphereGeometry(0.265, 20, 16, -0.85, 1.7, 0.95, 0.95), visorMat);
+        visor.rotation.y = Math.PI / 2;
+        visor.position.z = 0.035;
+        headGroup.add(helm, visor);
 
         [-1, 1].forEach((side) => {
-          const eyeG = new THREE.Group();
-          eyeG.position.set(side * 0.072, 0.025, 0.186);
-          eyeG.rotation.y = side * 0.24;
-
-          const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), eyeWhiteMat);
-          sclera.scale.set(0.95, 1.15, 0.35);
-          const iris = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 12), irisMat);
-          iris.scale.set(0.95, 1.15, 0.35); iris.position.set(0, 0, 0.008);
-          const glint = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 8, 8), eyeWhiteMat);
-          glint.position.set(-0.009, 0.012, 0.018);
-          eyeG.add(sclera, iris, glint);
-          headGroup.add(eyeG);
-
-          const brow = new THREE.Mesh(new RoundedBoxGeometry(0.068, 0.014, 0.014, 2, 0.004), browMat);
-          brow.position.set(side * 0.074, 0.082, 0.185);
-          brow.rotation.z = cfg.determined ? -side * 0.18 : side * 0.08;
-          brow.rotation.y = side * 0.22;
-          headGroup.add(brow);
-
-          const blush = new THREE.Mesh(new THREE.CircleGeometry(0.028, 12), blushMat);
-          blush.position.set(side * 0.105, -0.038, 0.18);
-          blush.rotation.y = side * 0.42;
-          headGroup.add(blush);
+          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), glowMat);
+          eye.scale.set(0.9, 1.35, 0.5);
+          eye.position.set(side * 0.085, 0.01, 0.27);
+          const earPod = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.06, 16), MAT.chrome);
+          earPod.rotation.z = Math.PI / 2;
+          earPod.position.set(side * 0.31, 0.02, 0);
+          const earGlow = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.015, 8, 16), glowMat);
+          earGlow.rotation.y = Math.PI / 2;
+          earGlow.position.set(side * 0.342, 0.02, 0);
+          headGroup.add(eye, earPod, earGlow);
         });
 
-        const smileCurve = new THREE.QuadraticBezierCurve3(
-          new THREE.Vector3(-0.044, -0.066, 0.194),
-          new THREE.Vector3(0, cfg.determined ? -0.068 : -0.092, 0.205),
-          new THREE.Vector3(0.044, -0.066, 0.194)
-        );
-        const smile = new THREE.Mesh(new THREE.TubeGeometry(smileCurve, 10, 0.007, 6, false), new THREE.MeshBasicMaterial({ color: 0x7b3337 }));
-        headGroup.add(smile);
-
-        if (cfg.goatee) {
-          const gt = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 10), hairMat);
-          gt.scale.set(1.0, 0.65, 0.55);
-          gt.position.set(0, -0.145, 0.155);
-          headGroup.add(gt);
+        if (cfg.antenna === 'leaf') {
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.16, 8), MAT.chrome);
+          stem.position.set(0, 0.32, 0);
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), MAT.glowLime);
+          leaf.scale.set(0.55, 1.3, 0.25);
+          leaf.position.set(0.04, 0.42, 0);
+          leaf.rotation.z = -0.45;
+          headGroup.add(stem, leaf);
+        } else {
+          const halo = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.02, 8, 20), glowMat);
+          halo.rotation.x = Math.PI / 2;
+          halo.position.set(0, 0.35, 0);
+          headGroup.add(halo);
         }
 
-        if (cfg.sunglasses) {
-          const glassMat = new THREE.MeshStandardMaterial({ color: 0x061a2e, roughness: 0.05, metalness: 0.8 });
-          [-1, 1].forEach((side) => {
-            const lens = new THREE.Mesh(new RoundedBoxGeometry(0.088, 0.056, 0.018, 2, 0.01), glassMat);
-            lens.position.set(side * 0.074, 0.026, 0.21);
-            lens.rotation.y = side * 0.16;
-            headGroup.add(lens);
-          });
-          const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.012, 0.015), MAT.chrome);
-          bridge.position.set(0, 0.034, 0.214);
-          headGroup.add(bridge);
-        }
+        const makeFin = (side) => {
+          const piv = new THREE.Group();
+          piv.position.set(side * 0.42, 0.06, 0.04);
+          const fin = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.34, 0.16, 3, 0.05), shellMat);
+          fin.position.y = -0.14;
+          const tip = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), glowMat);
+          tip.position.y = -0.30;
+          piv.add(fin, tip);
+          bodyGroup.add(piv);
+          return piv;
+        };
 
-        const style = cfg.hairStyle || 'short';
-        if (style !== 'bald') {
-          const crown = new THREE.Mesh(new THREE.SphereGeometry(0.228, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
-          crown.scale.set(0.98, 1.06, 1.02);
-          crown.position.set(0, 0.018, -0.015);
-          headGroup.add(crown);
-
-          const bangL = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), hairMat);
-          bangL.scale.set(1.2, 0.55, 0.7); bangL.position.set(-0.07, 0.145, 0.14); bangL.rotation.z = 0.28;
-          const bangR = new THREE.Mesh(new THREE.SphereGeometry(0.10, 12, 10), hairMat);
-          bangR.scale.set(1.1, 0.52, 0.7); bangR.position.set(0.08, 0.14, 0.135); bangR.rotation.z = -0.32;
-          headGroup.add(bangL, bangR);
-
-          if (style === 'ponytail') {
-            const tie = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.015, 8, 14), MAT.glowCyan);
-            tie.position.set(0, 0.06, -0.22);
-            const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.18, 8, 12), hairMat);
-            tail.position.set(0, -0.04, -0.27); tail.rotation.x = 0.35;
-            headGroup.add(tie, tail);
-          } else if (style === 'visor') {
-            const band = new THREE.Mesh(new THREE.TorusGeometry(0.215, 0.022, 8, 22), soleMat);
-            band.rotation.x = Math.PI / 2; band.position.y = 0.09;
-            const brim = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.018, 0.18, 2, 0.01), MAT.dropletGlass);
-            brim.position.set(0, 0.085, 0.22); brim.rotation.x = 0.12;
-            headGroup.add(band, brim);
-          } else if (style === 'spiky') {
-            const quiff = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.12, 8, 12), hairMat);
-            quiff.position.set(0, 0.22, 0.06); quiff.rotation.x = 0.65;
-            headGroup.add(quiff);
-          }
-        }
-
-        function makeArm(side) {
-          const sh = new THREE.Group();
-          sh.position.set(side * 0.25, 1.32, 0);
-          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 12), shirtMat);
-          const up = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.18, 8, 10), shirtMat);
-          up.position.y = -0.12; sh.add(cap, up);
-          const el = new THREE.Group(); el.position.y = -0.25; sh.add(el);
-          const fa = new THREE.Mesh(new THREE.CapsuleGeometry(0.044, 0.18, 8, 10), skinMat);
-          fa.position.y = -0.12; el.add(fa);
-          const hd = new THREE.Mesh(new THREE.SphereGeometry(0.054, 12, 12), skinMat);
-          hd.position.y = -0.25; el.add(hd);
-          root.add(sh);
-          return { shoulder: sh, elbow: el };
-        }
-
-        function makeLeg(side) {
-          const hip = new THREE.Group();
-          hip.position.set(side * 0.105, 0.80, 0);
-          const th = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.24, 8, 12), pantsMat);
-          th.position.y = -0.17; hip.add(th);
-          const kn = new THREE.Group(); kn.position.y = -0.34; hip.add(kn);
-          const cf = new THREE.Mesh(new THREE.CapsuleGeometry(0.056, 0.24, 8, 12), skinMat);
-          cf.position.y = -0.17; kn.add(cf);
-          const snUpper = new THREE.Mesh(new RoundedBoxGeometry(0.115, 0.075, 0.22, 3, 0.025), shoeMat);
-          snUpper.position.set(0, -0.34, 0.04);
-          const snSole = new THREE.Mesh(new RoundedBoxGeometry(0.125, 0.032, 0.235, 2, 0.01), soleMat);
-          snSole.position.set(0, -0.382, 0.04);
-          kn.add(snUpper, snSole);
-          root.add(hip);
-          return { hip, knee: kn };
-        }
-
-        return { root, headGroup, leftArm: makeArm(-1), rightArm: makeArm(1), leftLeg: makeLeg(-1), rightLeg: makeLeg(1) };
+        return {
+          root,
+          bodyGroup,
+          headGroup,
+          leftFin: makeFin(-1),
+          rightFin: makeFin(1)
+        };
       }
 
-      // =========================================================================
-      // 6. ZONE 1: GRAND AERO ATRIUM, FOUNTAIN, ELEVATOR & MEZZANINE
-      // =========================================================================
       function createDolphinMesh() {
         const g = new THREE.Group();
         const prof = [
@@ -1594,18 +1603,21 @@
         roofGlass.rotation.y = Math.PI / 2;
         world.add(roofGlass);
 
-        const rim = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 7.2, 0.72, 16, 1, true), MAT.whiteCorian);
+        // Swim-in Central Fountain Basin (Walkable & Jumpable)
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(6.85, 7.25, 0.72, 24, 1, true), MAT.whiteCorian);
         rim.position.set(0, 0.36, 2);
-        const rimCap = new THREE.Mesh(new THREE.TorusGeometry(6.8, 0.28, 10, 32), MAT.chrome);
+        const rimCap = new THREE.Mesh(new THREE.TorusGeometry(6.9, 0.24, 10, 36), MAT.chrome);
         rimCap.rotation.x = Math.PI / 2; rimCap.position.set(0, 0.72, 2);
-        const pool = new THREE.Mesh(new THREE.CircleGeometry(6.65, 24), fountainWaterMat);
-        pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.52, 2);
-        const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.8, 2.2, 16), MAT.whiteCorian);
+        const poolFloor = new THREE.Mesh(new THREE.CircleGeometry(6.8, 28), MAT.darkAurora);
+        poolFloor.rotation.x = -Math.PI / 2; poolFloor.position.set(0, 0.08, 2);
+        const poolWater = new THREE.Mesh(new THREE.CircleGeometry(6.75, 28), fountainWaterMat);
+        poolWater.rotation.x = -Math.PI / 2; poolWater.position.set(0, 0.72, 2);
+        const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.5, 2.2, 16), MAT.whiteCorian);
         pedestal.position.set(0, 1.1, 2);
         const haloRing = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.1, 10, 32), MAT.glowCyan);
         haloRing.position.set(0, 3.6, 2);
-        world.add(rim, rimCap, pool, pedestal, haloRing);
-        addAABB(0, 2, 7.1, 7.1, 2.2);
+        world.add(rim, rimCap, poolFloor, poolWater, pedestal, haloRing);
+        addAABB(0, 2, 1.25, 1.25, 2.4);
 
         const dolphins = [];
         for (let i = 0; i < 3; i++) {
@@ -1676,6 +1688,30 @@
           globeRing.rotation.y = -t * 0.7;
         });
 
+        // Sky Observatory Deck (Y = 18, accessible via Warp or Jump Pad)
+        const skyDeck = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 9.0, 0.5, 28), MAT.whiteCorian);
+        skyDeck.position.set(0, SKY_DECK_Y - 0.25, -2);
+        const skyRail = new THREE.Mesh(new THREE.TorusGeometry(9.2, 0.09, 8, 32), MAT.glowCyan);
+        skyRail.rotation.x = Math.PI / 2; skyRail.position.set(0, SKY_DECK_Y + 1.05, -2);
+        const skyGlass = new THREE.Mesh(new THREE.CylinderGeometry(9.25, 9.25, 1.0, 28, 1, true), MAT.dropletGlass);
+        skyGlass.position.set(0, SKY_DECK_Y + 0.5, -2);
+        const skyTelescope = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.26, 1.6, 12), MAT.chrome);
+        skyTelescope.position.set(0, SKY_DECK_Y + 1.25, -8.5);
+        skyTelescope.rotation.x = -0.35;
+        world.add(skyDeck, skyRail, skyGlass, skyTelescope);
+
+        // Aero Jump-Pad on Mezzanine up to Sky Observatory
+        const pad = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.6, 0.22, 20), MAT.glowLime);
+        pad.position.set(-16, MEZZ_Y + 0.11, -18);
+        const padRing = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.08, 8, 24), MAT.glowCyan);
+        padRing.rotation.x = Math.PI / 2; padRing.position.set(-16, MEZZ_Y + 0.3, -18);
+        world.add(pad, padRing);
+        registerInteract(-16, MEZZ_Y + 1.0, -18, 2.8, 'Sky Deck', () => {
+          player.pos.set(0, SKY_DECK_Y + 1.75, 2);
+          player.vel.set(0, 0, 0);
+          audio.playChime([523.25, 659.25, 783.99, 1046.5]);
+        });
+
         // Rideable Glass Elevator
         const shaft = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.15, 11.5, 24, 1, true), MAT.dropletGlass);
         shaft.position.set(11, 5.75, -12);
@@ -1703,15 +1739,26 @@
           car.position.y = es.y;
         });
 
-        // Botanical Smoothie Counter
+        // Botanical Smoothie Bar (East) & Aero Tech Pods (West)
         const barCounter = new THREE.Mesh(new RoundedBoxGeometry(3.2, 1.15, 10, 3, 0.15), MAT.whiteCorian);
-        barCounter.position.set(19, 0.58, 8);
+        barCounter.position.set(19, 0.58, 12);
         const barTop = new THREE.Mesh(new RoundedBoxGeometry(3.5, 0.12, 10.3, 2, 0.04), MAT.glowLime);
-        barTop.position.set(19, 1.2, 8);
+        barTop.position.set(19, 1.2, 12);
         world.add(barCounter, barTop);
-        addAABB(19, 8, 1.8, 5.2, 2.0);
+        addAABB(19, 12, 1.8, 5.2, 2.0);
 
-        // West & East Portals
+        for (let t = 0; t < 3; t++) {
+          const podTbl = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 0.65, 0.9, 16), MAT.whiteCorian);
+          podTbl.position.set(-19, 0.45, 9 + t * 4.5);
+          const podRing = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.06, 8, 20), MAT.glowCyan);
+          podRing.rotation.x = Math.PI / 2; podRing.position.set(-19, 0.92, 9 + t * 4.5);
+          const holoOrb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 1), MAT.dropletGlass);
+          holoOrb.position.set(-19, 1.35, 9 + t * 4.5);
+          world.add(podTbl, podRing, holoOrb);
+          addAABB(-19, 9 + t * 4.5, 1.25, 1.25, 1.8);
+        }
+
+        // Soft Gradient Transition Portals (West & East)
         const westFloor = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.5, 10), MAT.darkAurora);
         westFloor.position.set(-30.5, -0.25, 0);
         const westRoof = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.6, 10), MAT.darkWall);
@@ -1731,9 +1778,6 @@
         world.add(eastFloor, eastArch);
       }
 
-      // =========================================================================
-      // 7. ZONE 2: REFINED 12-LANE DARK FRUTIGER AERO BOWLING HALL
-      // =========================================================================
       const bowling = {
         active: false,
         phase: 'aim',
@@ -1880,7 +1924,6 @@
         floor.receiveShadow = true;
         hall.add(floor);
 
-        // Smoked-Glass & Obsidian Acoustic Walls + Deep Midnight Ceiling
         const backWall = new THREE.Mesh(new THREE.BoxGeometry(74, 15.5, 0.8), MAT.darkWall);
         backWall.position.set(-71, 7.75, -33.6);
         const frontWall = new THREE.Mesh(new THREE.BoxGeometry(74, 15.5, 0.8), MAT.darkWall);
@@ -1897,7 +1940,6 @@
         ceiling.position.set(-71, 15.2, 0);
         hall.add(backWall, frontWall, westWall, eastWallN, eastWallS, eastHeader, ceiling);
 
-        // Ceiling Acoustic Baffle Ribs with Cyan Edge Strips
         for (let z = -26; z <= 26; z += 8.6) {
           const rib = new THREE.Mesh(new THREE.BoxGeometry(68, 0.55, 0.32), MAT.smokedGlass);
           rib.position.set(-71, 14.5, z);
@@ -1906,7 +1948,6 @@
           hall.add(rib, ribGlow);
         }
 
-        // GLSL Silk Aurora Curtains
         const auroraShaderMat = new THREE.ShaderMaterial({
           uniforms: { uTime: { value: 0 } },
           vertexShader: `
@@ -1947,7 +1988,6 @@
         }
         animHooks.push((dt, t) => { auroraShaderMat.uniforms.uTime.value = t; });
 
-        // 8 Illuminated Aquatic Bubble-Tube Columns
         const colBubbleInst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 8), MAT.glowCyan, 64);
         const colBubbleData = [];
         const colCoords = [
@@ -1984,7 +2024,6 @@
           colBubbleInst.instanceMatrix.needsUpdate = true;
         });
 
-        // 12 Full Side-by-Side Regulation Lanes + Ball Return Consoles & Seating
         const laneCount = 12;
         const pinGeo = createPinGeo();
         const bgPinInst = new THREE.InstancedMesh(pinGeo, MAT.whiteCorian, (laneCount - 1) * 10);
@@ -2014,7 +2053,6 @@
             hall.add(rail);
           });
 
-          // Sleek Pair Ball-Return Rack & Scoring Console between every 2 lanes
           if (i % 2 === 0) {
             const pairX = laneX + 2.5;
             const rack = new THREE.Mesh(new RoundedBoxGeometry(0.55, 0.72, 2.4, 3, 0.14), MAT.smokedGlass);
@@ -2023,7 +2061,6 @@
             rackTrim.position.set(pairX, 0.72, 12.2);
             hall.add(rack, rackTrim);
 
-            // 3 glossy spare bowling balls resting on each ball-return rack
             const ballCols = [0x00e5ff, 0x76ff03, 0xff4081];
             for (let sb = 0; sb < 3; sb++) {
               const sBall = new THREE.Mesh(
@@ -2034,7 +2071,6 @@
               hall.add(sBall);
             }
 
-            // Touch-screen scoring pedestal behind the ball return
             const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, 1.15, 10), MAT.chrome);
             ped.position.set(pairX, 0.58, 14.5);
             const tablet = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.08, 0.65, 2, 0.02), MAT.glowCyan);
@@ -2113,7 +2149,6 @@
           });
         });
 
-        // Smoked-Glass Lounge Booths & Orb Tables
         for (let b = 0; b < 5; b++) {
           const bx = -91 + b * 11;
           const tbl = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.55, 0.85, 18), MAT.smokedGlass);
@@ -2127,7 +2162,6 @@
           hall.add(tbl, top, orb, sofa);
         }
 
-        // Overhead Jumbotron
         bowling.jumboCanvas = document.createElement('canvas');
         bowling.jumboCanvas.width = 1024; bowling.jumboCanvas.height = 256;
         bowling.jumboCtx = bowling.jumboCanvas.getContext('2d');
@@ -2156,9 +2190,6 @@
         registerInteract(-69, 1.0, 10.5, 4.8, 'Bowl', () => enterMinigame('bowling'));
       }
 
-      // =========================================================================
-      // 8. ZONE 3: UNDERWATER AQUARIUM WITH BIOMECHANICALLY ARTICULATED CREATURES
-      // =========================================================================
       function createArticulatedFish(bodyColor, finColor, scale = 1.0) {
         const g = new THREE.Group();
         const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.18, metalness: 0.25, envMapIntensity: 1.3 });
@@ -2183,7 +2214,6 @@
         dorsal.rotation.x = -0.35;
         g.add(dorsal);
 
-        // Articulated Tail Pivot for real caudal S-wave propulsion
         const tailPivot = new THREE.Group();
         tailPivot.position.set(0, 0, -0.36);
         const peduncle = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 8), bodyMat);
@@ -2319,7 +2349,6 @@
           aq.add(rib);
         }
 
-        // End-of-Tunnel Viewing Gallery (Zero overlap)
         const hallFloor = new THREE.Mesh(new THREE.BoxGeometry(18, 0.5, 32), MAT.darkAurora);
         hallFloor.position.set(93, -0.25, 0);
         const hallCeiling = new THREE.Mesh(new THREE.BoxGeometry(18, 0.5, 32), MAT.darkWall);
@@ -2334,7 +2363,6 @@
         tankWater.position.set(62, 8.3, 0);
         aq.add(tankWater);
 
-        // Reef Rocks & Glowing Sea Anemones
         for (let i = 0; i < 20; i++) {
           const side = i % 2 === 0 ? -1 : 1;
           const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5 + (i % 3) * 0.85, 1), MAT.coral);
@@ -2343,7 +2371,6 @@
           aq.add(rock);
         }
 
-        // Boid Schools of Articulated Reef Fish Swimming Around Elliptical Reef Paths (Strictly outside tunnel r=5.6)
         const palette = [
           [0x00e5ff, 0x80f8ff],
           [0xff9100, 0xffd180],
@@ -2376,7 +2403,6 @@
           }
         }
 
-        // 2 Articulated Reef Sharks, 2 Wing-Flapping Manta Rays & 2 Sea Turtles
         const sharks = [createArticulatedShark(1.15), createArticulatedShark(0.95)];
         sharks.forEach((s) => aq.add(s.root));
 
@@ -2388,7 +2414,6 @@
 
         const nextPos = new THREE.Vector3();
         animHooks.push((dt, t) => {
-          // Schooling Fish with tangent heading, banking & caudal tail beat
           fishCreatures.forEach((fc) => {
             const a = fc.phase + t * fc.spd;
             const aNext = a + fc.spd * 0.05;
@@ -2402,7 +2427,6 @@
             fc.fish.tailPivot.rotation.y = Math.sin(t * fc.tailFreq + fc.phase) * 0.42;
           });
 
-          // Reef Sharks gliding overhead in wide figure-8 / oval circuits
           sharks.forEach((sh, idx) => {
             const dir = idx === 0 ? 1 : -1;
             const a = t * 0.24 * dir + idx * Math.PI;
@@ -2417,7 +2441,6 @@
             sh.tailPivot.rotation.y = Math.sin(t * 5.2 + idx) * 0.32;
           });
 
-          // Manta Rays banking smoothly with sinusoidal wing beats
           mantas.forEach((mr, idx) => {
             const a = t * 0.19 + idx * 2.8;
             const aNext = a + 0.04;
@@ -2432,7 +2455,6 @@
             mr.rightWing.rotation.z = -flap;
           });
 
-          // Sea Turtles paddling gracefully near the coral reef
           turtles.forEach((tu, idx) => {
             const side = idx === 0 ? -1 : 1;
             const a = t * 0.16 + idx * 1.7;
@@ -2452,9 +2474,6 @@
         });
       }
 
-      // =========================================================================
-      // 9. ZONE 4: EXPANSIVE WINDOWS BLISS HILLS & ISLAND ARCHERY
-      // =========================================================================
       const archery = {
         active: false,
         stage: 0,
@@ -2475,8 +2494,7 @@
       };
 
       function buildZone4BlissHills() {
-        // Vast 760x760 multi-octave rolling green hills
-        const terrainGeo = new THREE.PlaneGeometry(760, 760, 136, 136);
+        const terrainGeo = new THREE.PlaneGeometry(820, 820, 140, 140);
         terrainGeo.rotateX(-Math.PI / 2);
         const pos = terrainGeo.attributes.position;
         const colors = new Float32Array(pos.count * 3);
@@ -2501,14 +2519,13 @@
         terrain.receiveShadow = true;
         world.add(terrain);
 
-        // 2,800 Instanced Wind-Swaying Grass Tufts & Wildflowers
         const tuftGeo = new THREE.PlaneGeometry(0.95, 0.95);
         const tuftInst = new THREE.InstancedMesh(tuftGeo, MAT.tuft, 2800);
         const tDummy = new THREE.Object3D();
         let tIdx = 0;
         for (let i = 0; i < 3800 && tIdx < 2800; i++) {
-          const tx = (Math.random() - 0.5) * 440;
-          const tz = -35 - Math.random() * 260;
+          const tx = (Math.random() - 0.5) * 480;
+          const tz = -35 - Math.random() * 290;
           if (Math.abs(tx) < 12 && tz > -130 && tz < -40) continue;
           const ty = getTerrainMeshY(tx, tz);
           if (ty < 0) continue;
@@ -2522,15 +2539,14 @@
         tuftInst.count = tIdx;
         world.add(tuftInst);
 
-        // 75 Textured Leafy Meadow Trees across the distant hills
         const trunkGeo = new THREE.CylinderGeometry(0.28, 0.48, 4.8, 8);
         const leafPlane = new THREE.PlaneGeometry(4.5, 4.5);
-        const trunkInst = new THREE.InstancedMesh(trunkGeo, MAT.bark, 75);
-        const leafInst = new THREE.InstancedMesh(leafPlane, MAT.foliage, 75 * 3);
+        const trunkInst = new THREE.InstancedMesh(trunkGeo, MAT.bark, 80);
+        const leafInst = new THREE.InstancedMesh(leafPlane, MAT.foliage, 80 * 3);
         let trIdx = 0, lfIdx = 0;
-        for (let i = 0; i < 190 && trIdx < 75; i++) {
-          const tx = (Math.random() - 0.5) * 440;
-          const tz = -46 - Math.random() * 245;
+        for (let i = 0; i < 210 && trIdx < 80; i++) {
+          const tx = (Math.random() - 0.5) * 480;
+          const tz = -46 - Math.random() * 280;
           if (Math.abs(tx) < 18 && tz > -135 && tz < -35) continue;
           const ty = getTerrainMeshY(tx, tz);
           if (ty < 0.2) continue;
@@ -2552,6 +2568,36 @@
         trunkInst.count = trIdx;
         leafInst.count = lfIdx;
         world.add(trunkInst, leafInst);
+
+        // Solarpunk Wind Turbines & Aero Gazebo on Distant Hills
+        [[-85, -135], [75, -165], [-115, -210], [110, -230]].forEach(([wx, wz], idx) => {
+          const wy = getTerrainMeshY(wx, wz);
+          const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.75, 22, 12), MAT.whiteCorian);
+          mast.position.set(wx, wy + 11, wz);
+          const hub = new THREE.Group();
+          hub.position.set(wx, wy + 21.8, wz + 0.6);
+          for (let b = 0; b < 3; b++) {
+            const blade = new THREE.Mesh(new RoundedBoxGeometry(0.45, 9.5, 0.12, 2, 0.04), MAT.whiteCorian);
+            blade.position.y = 4.6;
+            const pivot = new THREE.Group();
+            pivot.rotation.z = (b / 3) * Math.PI * 2;
+            pivot.add(blade);
+            hub.add(pivot);
+          }
+          world.add(mast, hub);
+          animHooks.push((dt, t) => { hub.rotation.z = t * 0.8 + idx; });
+        });
+
+        // Hilltop Aero Glass Pavilion (X = 64, Z = -112)
+        const pavX = 64, pavZ = -112;
+        const pavY = getBlissHillHeight(pavX, pavZ);
+        const pavBase = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 7.0, 0.45, 24), MAT.marble);
+        pavBase.position.set(pavX, pavY + 0.2, pavZ);
+        const pavDome = new THREE.Mesh(new THREE.SphereGeometry(6.2, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), MAT.dropletGlass);
+        pavDome.position.set(pavX, pavY + 0.4, pavZ);
+        const pavRing = new THREE.Mesh(new THREE.TorusGeometry(6.2, 0.14, 8, 28), MAT.glowLime);
+        pavRing.rotation.x = Math.PI / 2; pavRing.position.set(pavX, pavY + 0.45, pavZ);
+        world.add(pavBase, pavDome, pavRing);
 
         // Bliss Hill Archery Range
         const standY = getBlissHillHeight(0, -48);
@@ -2619,9 +2665,6 @@
         document.getElementById('arch-wind-arrow').style.transform = `rotate(${deg}deg)`;
       }
 
-      // =========================================================================
-      // 10. ZONE 5: SPORTS TERRACE, TABLE TENNIS VS MATT & MARINA CRUISER BAY
-      // =========================================================================
       const pingpong = {
         active: false,
         playerScore: 0,
@@ -2660,7 +2703,7 @@
         ctx.fillStyle = '#80f4ff'; ctx.font = '700 26px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('TABLE TENNIS', 256, 48);
         ctx.fillStyle = '#ffffff'; ctx.font = '700 24px Inter, sans-serif'; ctx.fillText('YOU', 140, 104);
-        ctx.fillStyle = '#ff9100'; ctx.fillText('MATT', 372, 104);
+        ctx.fillStyle = '#ff9100'; ctx.fillText('ORB-7', 372, 104);
         ctx.fillStyle = '#ffffff'; ctx.font = '800 84px Inter, sans-serif'; ctx.fillText(String(pingpong.playerScore), 140, 205);
         ctx.fillStyle = '#ffab40'; ctx.fillText(String(pingpong.mattScore), 372, 205);
         pingpong.scoreTex.needsUpdate = true;
@@ -2680,7 +2723,6 @@
           world.add(rail, cap);
         });
 
-        // Table Tennis Court
         const ttTop = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.1, 3.6), MAT.tableBlue);
         ttTop.position.set(12, 0.78, 38);
         ttTop.receiveShadow = true;
@@ -2722,17 +2764,13 @@
         pingpong.mattPaddle.position.set(12, 1.05, 35.7);
         world.add(pingpong.playerPaddle, pingpong.mattPaddle);
 
-        pingpong.mattNPC = createResortNPC({
-          skin: '#6e452b', hairStyle: 'bald', goatee: true, determined: true,
-          shirt: '#ff6d00', accent: '#ffffff', pants: '#263238', shoes: '#ff9100'
-        });
+        pingpong.mattNPC = createAeroCompanion({ primary: 0xff6d00, glow: 'orange', antenna: 'halo' });
         pingpong.mattNPC.root.position.set(12, 0, 35.2);
         world.add(pingpong.mattNPC.root);
 
         updatePingPongScoreboard();
         registerInteract(12, 1.0, 40.8, 3.8, 'Table Tennis', () => enterMinigame('pingpong'));
 
-        // Teak Marina Pier & Expansive GLSL Ocean
         const pier = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.4, 38, 2, 0.08), MAT.teak);
         pier.position.set(0, 0.05, 72);
         pier.receiveShadow = true;
@@ -2748,12 +2786,11 @@
           });
         }
 
-        const ocean = new THREE.Mesh(new THREE.PlaneGeometry(780, 520, 64, 64), oceanWaterMat);
+        const ocean = new THREE.Mesh(new THREE.PlaneGeometry(820, 560, 64, 64), oceanWaterMat);
         ocean.rotation.x = -Math.PI / 2;
-        ocean.position.set(0, -0.75, 314);
+        ocean.position.set(0, -0.75, 334);
         scene.add(ocean);
 
-        // Luxury Marina Cruiser
         const boat = new THREE.Group();
         const hull = new THREE.Mesh(new RoundedBoxGeometry(2.6, 0.9, 6.2, 3, 0.35), MAT.whiteCorian);
         const stripe = new THREE.Mesh(new RoundedBoxGeometry(2.66, 0.22, 5.8, 2, 0.06), MAT.glowCyan);
@@ -2770,7 +2807,6 @@
 
         registerInteract(0, 0.8, 90, 6.5, 'Cruiser', () => enterMinigame('boat'));
 
-        // Maka Wuhu Volcano Island & Lighthouse (Z = 215)
         const island = new THREE.Group();
         const beach = new THREE.Mesh(new THREE.CylinderGeometry(40, 48, 3.2, 24), MAT.sand);
         beach.position.set(0, 0.8, 0);
@@ -2786,7 +2822,6 @@
         island.position.set(0, -1.0, 215);
         world.add(island);
 
-        // 8 Slalom Rings Around Maka Wuhu Bay
         const ringGeo = new THREE.TorusGeometry(4.2, 0.24, 10, 28);
         for (let i = 0; i < 8; i++) {
           const ang = (i / 8) * Math.PI * 2 - Math.PI / 2;
@@ -2799,7 +2834,6 @@
           boatGame.rings.push({ mesh: ring, hit: false });
         }
 
-        // Circling Aero Blimp
         const blimp = new THREE.Group();
         const envelope = new THREE.Mesh(new THREE.SphereGeometry(4.5, 20, 16), MAT.whiteCorian);
         envelope.scale.set(1, 0.85, 2.4);
@@ -2818,73 +2852,91 @@
         });
       }
 
-      // =========================================================================
-      // 11. POPULATE RESORT NPCS
-      // =========================================================================
       const npcAgents = [];
 
       function populateResortNPCs() {
         const specs = [
-          { x: -11, z: 12, walk: true, skin: '#f5c7a3', hairStyle: 'ponytail', hairColor: '#3a2216', shirt: '#00b0ff', accent: '#ffffff' },
-          { x: 10, z: 10, walk: true, skin: '#d89b72', hairStyle: 'spiky', hairColor: '#1b1b1b', shirt: '#76ff03', accent: '#004d40' },
-          { x: -16, z: -6, walk: true, skin: '#fbe0c8', hairStyle: 'visor', hairColor: '#c48636', shirt: '#ff4081', accent: '#ffffff' },
-          { x: 14, z: -4, walk: true, skin: '#8d5a3b', hairStyle: 'short', hairColor: '#141414', shirt: '#ff9100', accent: '#ffffff', sunglasses: true },
-          { x: 17, z: 8, walk: false, rotY: -Math.PI / 2, skin: '#f6cba4', hairStyle: 'ponytail', hairColor: '#5c3317', shirt: '#00e5ff', accent: '#76ff03' },
-          { x: -64, z: 14, walk: false, rotY: Math.PI, skin: '#e8b38e', hairStyle: 'spiky', hairColor: '#222222', shirt: '#00e5ff', accent: '#021226' },
-          { x: -75, z: 15, walk: false, rotY: Math.PI, skin: '#f5c7a3', hairStyle: 'ponytail', hairColor: '#8d4a26', shirt: '#76ff03', accent: '#021226' },
-          { x: 52, z: -1.5, walk: false, rotY: -0.4, skin: '#fbe0c8', hairStyle: 'short', hairColor: '#3e2723', shirt: '#2979ff', accent: '#80d8ff' },
-          { x: 91, z: 3, walk: false, rotY: Math.PI / 2, skin: '#c68a5c', hairStyle: 'visor', hairColor: '#1c1c1c', shirt: '#00e676', accent: '#ffffff' },
-          { x: 8, z: 38, walk: false, rotY: Math.PI / 2, skin: '#f5c7a3', hairStyle: 'ponytail', hairColor: '#2c1e16', shirt: '#ffea00', accent: '#006064' },
-          { x: -8, z: 46, walk: false, rotY: 0, skin: '#a9714b', hairStyle: 'short', hairColor: '#111111', shirt: '#00b8d4', accent: '#ffffff', sunglasses: true }
+          { x: -11, z: 12, walk: true, primary: 0x00b0ff, glow: 'cyan', antenna: 'halo' },
+          { x: 10, z: 10, walk: true, primary: 0x76ff03, glow: 'lime', antenna: 'leaf' },
+          { x: -16, z: -6, walk: true, primary: 0x00e5ff, glow: 'cyan', antenna: 'leaf' },
+          { x: 14, z: -4, walk: true, primary: 0xff9100, glow: 'orange', antenna: 'halo' },
+          { x: 17, z: 12, walk: false, rotY: -Math.PI / 2, primary: 0x00e676, glow: 'lime', antenna: 'leaf' },
+          { x: -64, z: 14, walk: false, rotY: Math.PI, primary: 0x00e5ff, glow: 'cyan', antenna: 'halo' },
+          { x: -75, z: 15, walk: false, rotY: Math.PI, primary: 0x76ff03, glow: 'lime', antenna: 'leaf' },
+          { x: 52, z: -1.5, walk: false, rotY: -0.4, primary: 0x2979ff, glow: 'cyan', antenna: 'halo' },
+          { x: 91, z: 3, walk: false, rotY: Math.PI / 2, primary: 0x00e676, glow: 'lime', antenna: 'leaf' },
+          { x: 8, z: 38, walk: false, rotY: Math.PI / 2, primary: 0xffea00, glow: 'orange', antenna: 'halo' },
+          { x: -8, z: 46, walk: false, rotY: 0, primary: 0x00b8d4, glow: 'cyan', antenna: 'leaf' }
         ];
 
         specs.forEach((cfg, idx) => {
-          const npc = createResortNPC(cfg);
-          npc.root.position.set(cfg.x, 0, cfg.z);
-          if (cfg.rotY !== undefined) npc.root.rotation.y = cfg.rotY;
-          world.add(npc.root);
-          npcAgents.push({ npc, walk: !!cfg.walk, homeX: cfg.x, homeZ: cfg.z, phase: idx * 1.15 });
+          const bot = createAeroCompanion(cfg);
+          bot.root.position.set(cfg.x, 0, cfg.z);
+          if (cfg.rotY !== undefined) bot.root.rotation.y = cfg.rotY;
+          world.add(bot.root);
+          npcAgents.push({ bot, walk: !!cfg.walk, homeX: cfg.x, homeZ: cfg.z, phase: idx * 1.15 });
         });
 
         animHooks.push((dt, t) => {
           npcAgents.forEach((a) => {
-            const { npc } = a;
+            const { bot } = a;
+            bot.bodyGroup.position.y = 0.78 + Math.sin(t * 3.2 + a.phase) * 0.06;
             if (a.walk) {
               const ang = t * 0.42 + a.phase;
               const nx = a.homeX + Math.cos(ang) * 4.2;
               const nz = a.homeZ + Math.sin(ang) * 4.2;
-              npc.root.rotation.y = Math.atan2(nx - npc.root.position.x, nz - npc.root.position.z);
-              npc.root.position.x = nx;
-              npc.root.position.z = nz;
-              const sw = Math.sin(t * 5.5 + a.phase) * 0.48;
-              npc.leftLeg.hip.rotation.x = sw;
-              npc.rightLeg.hip.rotation.x = -sw;
-              npc.leftArm.shoulder.rotation.x = -sw * 0.7;
-              npc.rightArm.shoulder.rotation.x = sw * 0.7;
+              bot.root.rotation.y = Math.atan2(nx - bot.root.position.x, nz - bot.root.position.z);
+              bot.root.position.x = nx;
+              bot.root.position.z = nz;
+              bot.bodyGroup.rotation.x = 0.12;
+              const sw = Math.sin(t * 4.8 + a.phase) * 0.35;
+              bot.leftFin.rotation.x = -sw;
+              bot.rightFin.rotation.x = sw;
             } else {
-              const dist = Math.hypot(camera.position.x - npc.root.position.x, camera.position.z - npc.root.position.z);
+              const dist = Math.hypot(camera.position.x - bot.root.position.x, camera.position.z - bot.root.position.z);
               if (dist < 6.5) {
-                npc.rightArm.shoulder.rotation.z = -2.4 + Math.sin(t * 9) * 0.35;
+                bot.rightFin.rotation.z = -2.1 + Math.sin(t * 8) * 0.32;
               } else {
-                npc.rightArm.shoulder.rotation.z *= 0.9;
+                bot.rightFin.rotation.z *= 0.9;
               }
-              npc.headGroup.rotation.y = Math.sin(t * 1.1 + a.phase) * 0.22;
+              bot.headGroup.rotation.y = Math.sin(t * 1.1 + a.phase) * 0.24;
             }
           });
         });
       }
 
-      // =========================================================================
-      // 12. BUILD WORLD & ZONE THEME SWITCHER
-      // =========================================================================
+      function populateHiddenEasterEggs() {
+        registerEasterEgg('egg-fountain', 'Aqua Pearl', 0, 1.05, 6.2, 0x00f7ff);
+        registerEasterEgg('egg-bowling', 'Aurora Core', -103, 1.35, -28, 0x76ff03);
+        registerEasterEgg('egg-reef', 'Abyssal Orb', 99, 1.35, -12, 0x00e5ff);
+        registerEasterEgg('egg-hills', 'Bliss Prism', 64, getBlissHillHeight(64, -112) + 1.35, -112, 0xffd54f);
+        registerEasterEgg('egg-sky', 'Zenith Star', 0, SKY_DECK_Y + 1.35, -7.2, 0xff9100);
+      }
+
       buildZone1Atrium();
       buildZone2DarkBowlingHall();
       buildZone3Aquarium();
       buildZone4BlissHills();
       buildZone5SportsAndMarina();
       populateResortNPCs();
+      populateHiddenEasterEggs();
 
       let currentZoneKey = '';
+      const envLerp = {
+        darkMix: 0,
+        targetDark: 0,
+        fogCol: new THREE.Color(0x9beeff),
+        targetFogCol: new THREE.Color(0x9beeff),
+        hemiSky: new THREE.Color(0xe8faff),
+        targetHemiSky: new THREE.Color(0xe8faff),
+        hemiGnd: new THREE.Color(0x5ce034),
+        targetHemiGnd: new THREE.Color(0x5ce034),
+        targetFogDensity: 0.0014,
+        targetSun: 1.65,
+        targetHemi: 0.85,
+        targetHallLights: 0
+      };
+
       function setZoneTheme(zoneKey, title, icon) {
         if (currentZoneKey === zoneKey) return;
         currentZoneKey = zoneKey;
@@ -2896,29 +2948,40 @@
         document.body.classList.toggle('dark-aero', isDark);
         document.getElementById('zone-name').textContent = title;
         document.getElementById('zone-icon').className = `ph-bold ${icon} text-lg`;
-        audio.setZone(zoneKey);
 
         scene.environment = isDark ? darkEnvRT.texture : envRT.texture;
         scene.background = isDark ? rawDarkSkyTex : rawSkyTex;
-        scene.fog.color.setHex(isBowling ? 0x020814 : isAquarium ? 0x031f38 : 0x9beeff);
-        scene.fog.density = isBowling ? 0.0082 : isAquarium ? 0.005 : 0.0014;
 
-        sunLight.intensity = isBowling ? 0.06 : isAquarium ? 0.35 : 1.65;
-        hemiLight.intensity = isBowling ? 0.14 : isAquarium ? 0.35 : 0.85;
-        hemiLight.color.setHex(isBowling ? 0x0a2e52 : 0xe8faff);
-        hemiLight.groundColor.setHex(isBowling ? 0x020914 : 0x5ce034);
-        renderer.toneMappingExposure = isBowling ? 1.05 : 1.12;
-
-        darkHallLights.forEach((entry) => {
-          entry.light.intensity = isBowling ? entry.targetInt : 0;
-        });
+        envLerp.targetFogCol.setHex(isBowling ? 0x020814 : isAquarium ? 0x031f38 : 0x9beeff);
+        envLerp.targetFogDensity = isBowling ? 0.0082 : isAquarium ? 0.005 : 0.0014;
+        envLerp.targetSun = isBowling ? 0.06 : isAquarium ? 0.35 : 1.65;
+        envLerp.targetHemi = isBowling ? 0.14 : isAquarium ? 0.35 : 0.85;
+        envLerp.targetHemiSky.setHex(isBowling ? 0x0a2e52 : 0xe8faff);
+        envLerp.targetHemiGnd.setHex(isBowling ? 0x020914 : 0x5ce034);
+        envLerp.targetHallLights = isBowling ? 1 : 0;
 
         document.querySelectorAll('#zone-dock [data-warp]').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.warp === zoneKey);
         });
       }
 
-      function detectZone(x, z) {
+      function updateEnvironmentTransition(dt) {
+        const k = Math.min(1, dt * 3.2);
+        scene.fog.color.lerp(envLerp.targetFogCol, k);
+        scene.fog.density += (envLerp.targetFogDensity - scene.fog.density) * k;
+        sunLight.intensity += (envLerp.targetSun - sunLight.intensity) * k;
+        hemiLight.intensity += (envLerp.targetHemi - hemiLight.intensity) * k;
+        hemiLight.color.lerp(envLerp.targetHemiSky, k);
+        hemiLight.groundColor.lerp(envLerp.targetHemiGnd, k);
+
+        darkHallLights.forEach((entry) => {
+          const target = entry.targetInt * envLerp.targetHallLights;
+          entry.light.intensity += (target - entry.light.intensity) * k;
+        });
+      }
+
+      function detectZone(x, z, y = 1.75) {
+        if (y > 15.5) return setZoneTheme('observatory', 'Sky', 'ph-compass');
         if (x < -31) return setZoneTheme('bowling', 'Lanes', 'ph-bowling-ball');
         if (x > 31) return setZoneTheme('aquarium', 'Reef', 'ph-fish-simple');
         if (z < -28) return setZoneTheme('bliss', 'Hills', 'ph-mountains');
@@ -2927,9 +2990,6 @@
         return setZoneTheme('atrium', 'Atrium', 'ph-buildings');
       }
 
-      // =========================================================================
-      // 13. PLAYER CONTROLLER, FAST-TRAVEL & MINIGAME ENGINE
-      // =========================================================================
       let started = false;
       let activeMode = 'explore';
       const player = {
@@ -2937,7 +2997,8 @@
         vel: new THREE.Vector3(),
         yaw: 0,
         pitch: -0.05,
-        onGround: true
+        onGround: true,
+        inWater: false
       };
       const keys = {};
       let isDraggingLook = false;
@@ -2948,19 +3009,20 @@
       function warpTo(zoneKey) {
         if (activeMode !== 'explore') exitMinigame();
         const spawns = {
-          atrium:   { x: 0, y: 1.75, z: 16, yaw: 0 },
-          bowling:  { x: -69, y: 1.75, z: 12, yaw: 0 },
-          aquarium: { x: 40, y: 1.75, z: 0, yaw: -Math.PI / 2 },
-          bliss:    { x: 0, y: getBlissHillHeight(0, -45) + 1.75, z: -45, yaw: 0 },
-          terrace:  { x: 10, y: 1.75, z: 44, yaw: 0 },
-          marina:   { x: 0, y: 2.0, z: 86, yaw: Math.PI }
+          atrium:      { x: 0, y: 1.75, z: 16, yaw: 0 },
+          bowling:     { x: -69, y: 1.75, z: 12, yaw: 0 },
+          aquarium:    { x: 40, y: 1.75, z: 0, yaw: -Math.PI / 2 },
+          bliss:       { x: 0, y: getBlissHillHeight(0, -45) + 1.75, z: -45, yaw: 0 },
+          terrace:     { x: 10, y: 1.75, z: 44, yaw: 0 },
+          marina:      { x: 0, y: 2.0, z: 86, yaw: Math.PI },
+          observatory: { x: 0, y: SKY_DECK_Y + 1.75, z: 2, yaw: 0 }
         };
         const s = spawns[zoneKey] || spawns.atrium;
         player.pos.set(s.x, s.y, s.z);
         player.vel.set(0, 0, 0);
         player.yaw = s.yaw;
         player.pitch = -0.04;
-        detectZone(s.x, s.z);
+        detectZone(s.x, s.z, s.y);
         audio.playChime([523.25, 659.25, 783.99]);
       }
 
@@ -3228,7 +3290,7 @@
         const mattTargetX = THREE.MathUtils.clamp(pingpong.ballPos.x, 10.75, 13.25);
         pingpong.mattPaddle.position.x += (mattTargetX - pingpong.mattPaddle.position.x) * Math.min(1, dt * 7.5);
         pingpong.mattNPC.root.position.x = pingpong.mattPaddle.position.x;
-        pingpong.mattNPC.rightArm.shoulder.rotation.x = -0.8 + Math.sin(performance.now() * 0.008) * 0.35;
+        pingpong.mattNPC.rightFin.rotation.x = -0.8 + Math.sin(performance.now() * 0.008) * 0.35;
 
         pingpong.ballVel.y -= 13.5 * dt;
         pingpong.ballPos.addScaledVector(pingpong.ballVel, dt);
@@ -3274,7 +3336,7 @@
       function checkPingPongMatch() {
         updatePingPongScoreboard();
         if (pingpong.playerScore >= 6 || pingpong.mattScore >= 6) {
-          showToast(pingpong.playerScore >= 6 ? 'Victory' : 'Matt Wins');
+          showToast(pingpong.playerScore >= 6 ? 'Victory' : 'ORB-7 Wins');
           pingpong.playerScore = 0;
           pingpong.mattScore = 0;
           updatePingPongScoreboard();
@@ -3421,9 +3483,6 @@
         });
       }
 
-      // =========================================================================
-      // 14. INPUT EVENTS & UI BINDINGS
-      // =========================================================================
       function startExperience(jumpZone = null) {
         started = true;
         audio.init();
@@ -3431,16 +3490,14 @@
         document.getElementById('hud-layer').classList.remove('hidden');
         document.getElementById('crosshair').classList.remove('hidden');
         if (jumpZone) warpTo(jumpZone);
-        else detectZone(player.pos.x, player.pos.z);
-        if (renderer.domElement.requestPointerLock) {
-          try { renderer.domElement.requestPointerLock(); } catch (_) {}
-        }
+        else detectZone(player.pos.x, player.pos.z, player.pos.y);
       }
 
       document.getElementById('btn-enter').addEventListener('click', () => startExperience());
       document.querySelectorAll('[data-start-zone]').forEach((btn) => {
         btn.addEventListener('click', () => startExperience(btn.dataset.startZone));
       });
+      document.getElementById('btn-music').addEventListener('click', () => audio.cycleTrack());
       document.getElementById('btn-audio').addEventListener('click', () => { audio.init(); audio.toggle(); });
 
       const qualities = [
@@ -3475,6 +3532,11 @@
         keys[e.code] = true;
         if (!started) return;
 
+        if (e.code === 'Tab') {
+          e.preventDefault();
+          if (document.pointerLockElement) document.exitPointerLock();
+          return;
+        }
         if (e.code === 'Escape' && activeMode !== 'explore') {
           exitMinigame();
           return;
@@ -3497,6 +3559,7 @@
           if (e.code === 'Digit4') warpTo('bliss');
           if (e.code === 'Digit5') warpTo('terrace');
           if (e.code === 'Digit6') warpTo('marina');
+          if (e.code === 'Digit7') warpTo('observatory');
         }
       });
 
@@ -3522,18 +3585,18 @@
           return;
         }
         if (activeMode === 'explore') {
-          if (document.pointerLockElement !== renderer.domElement) {
-            isDraggingLook = true;
-            lastMouseX = e.clientX;
-            lastMouseY = e.clientY;
-            if (renderer.domElement.requestPointerLock) {
-              try { renderer.domElement.requestPointerLock(); } catch (_) {}
-            }
-          } else if (activeInteract) {
+          isDraggingLook = true;
+          lastMouseX = e.clientX;
+          lastMouseY = e.clientY;
+          if (e.button === 2 && renderer.domElement.requestPointerLock) {
+            try { renderer.domElement.requestPointerLock(); } catch (_) {}
+          } else if (activeInteract && e.detail === 2) {
             activeInteract.onTrigger();
           }
         }
       });
+
+      renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 
       window.addEventListener('mouseup', () => {
         isDraggingLook = false;
@@ -3547,7 +3610,7 @@
 
         if (!started) return;
         if (activeMode === 'explore' || activeMode === 'archery') {
-          const sens = activeMode === 'archery' ? 0.0014 : 0.0022;
+          const sens = activeMode === 'archery' ? 0.0014 : 0.0024;
           if (document.pointerLockElement === renderer.domElement) {
             player.yaw -= e.movementX * sens;
             player.pitch = THREE.MathUtils.clamp(player.pitch - e.movementY * sens, -1.35, 1.35);
@@ -3556,9 +3619,9 @@
             const dy = e.clientY - lastMouseY;
             lastMouseX = e.clientX;
             lastMouseY = e.clientY;
-            if (Math.abs(dx) < 80 && Math.abs(dy) < 80) {
-              player.yaw -= dx * sens * 1.4;
-              player.pitch = THREE.MathUtils.clamp(player.pitch - dy * sens * 1.4, -1.35, 1.35);
+            if (Math.abs(dx) < 90 && Math.abs(dy) < 90) {
+              player.yaw -= dx * sens * 1.45;
+              player.pitch = THREE.MathUtils.clamp(player.pitch - dy * sens * 1.45, -1.35, 1.35);
             }
           }
         }
@@ -3570,16 +3633,23 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      // =========================================================================
-      // 15. MAIN 60 FPS RENDER & PHYSICS LOOP
-      // =========================================================================
       const clock = new THREE.Clock();
       let fpsFrames = 0, fpsTimer = 0;
 
       function updateExplore(dt) {
         const fwd = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
         const side = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
-        const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? 15.0 : 8.8;
+        const turn = (keys['KeyQ'] ? 1 : 0) - (keys['KeyE'] && !activeInteract ? 1 : 0);
+        if (turn !== 0) player.yaw += turn * 1.9 * dt;
+
+        const feetY = player.pos.y - 1.75;
+        const inFountain = isInsideAtriumFountain(player.pos.x, player.pos.z) && feetY < 0.78;
+        if (inFountain && !player.inWater) audio.playSplash();
+        player.inWater = inFountain;
+        document.getElementById('water-tint').classList.toggle('active', inFountain);
+
+        const baseSpeed = inFountain ? 5.6 : 8.8;
+        const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? baseSpeed * 1.65 : baseSpeed;
 
         const move = new THREE.Vector3(side, 0, -fwd);
         if (move.lengthSq() > 0) {
@@ -3589,16 +3659,20 @@
         player.vel.x = THREE.MathUtils.lerp(player.vel.x, move.x * speed, Math.min(1, dt * 12));
         player.vel.z = THREE.MathUtils.lerp(player.vel.z, move.z * speed, Math.min(1, dt * 12));
 
-        if (keys['Space'] && player.onGround) {
-          player.vel.y = 7.8;
-          player.onGround = false;
+        if (keys['Space']) {
+          if (inFountain) {
+            player.vel.y = 6.8;
+            player.onGround = false;
+          } else if (player.onGround) {
+            player.vel.y = 8.4;
+            player.onGround = false;
+          }
         }
-        player.vel.y -= 20.0 * dt;
+        player.vel.y -= (inFountain ? 6.5 : 20.0) * dt;
 
         let nx = THREE.MathUtils.clamp(player.pos.x + player.vel.x * dt, -106, 100);
         let nz = THREE.MathUtils.clamp(player.pos.z + player.vel.z * dt, -260, 91);
 
-        const feetY = player.pos.y - 1.75;
         for (const c of colliders) {
           if (feetY < c.maxY && nx > c.minX && nx < c.maxX && nz > c.minZ && nz < c.maxZ) {
             nx = player.pos.x;
@@ -3612,18 +3686,22 @@
         player.pos.y += player.vel.y * dt;
 
         const floorY = getFloorY(player.pos.x, player.pos.z, feetY);
-        if (player.pos.y <= floorY + 1.75) {
-          player.pos.y = floorY + 1.75;
+        const eyeTarget = inFountain ? 1.15 : 1.75;
+        if (player.pos.y <= floorY + eyeTarget) {
+          player.pos.y = floorY + eyeTarget;
           player.vel.y = 0;
           player.onGround = true;
         }
 
         camera.position.copy(player.pos);
+        if (inFountain) {
+          camera.position.y += Math.sin(clock.elapsedTime * 3.6) * 0.06;
+        }
         const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), player.pitch);
         const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), player.yaw);
         camera.quaternion.copy(qy).multiply(qx);
 
-        detectZone(player.pos.x, player.pos.z);
+        detectZone(player.pos.x, player.pos.z, player.pos.y);
 
         let nearest = null, minD = Infinity;
         for (const z of interactZones) {
@@ -3654,6 +3732,8 @@
         oceanWaterMat.uniforms.uTime.value = t;
         fountainWaterMat.uniforms.uTime.value = t;
         aquariumWaterMat.uniforms.uTime.value = t;
+
+        updateEnvironmentTransition(dt);
 
         for (let i = 0; i < animHooks.length; i++) {
           animHooks[i](dt, t);

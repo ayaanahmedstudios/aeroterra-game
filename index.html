@@ -265,7 +265,7 @@
       </div>
       <div id="egg-pill" class="hidden liquid-glass rounded-full px-3.5 py-2 flex items-center gap-1.5 text-xs font-bold">
         <i class="ph-fill ph-sparkle text-amber-400 text-sm"></i>
-        <span id="egg-count">0/8</span>
+        <span id="egg-count">0/12</span>
       </div>
     </div>
 
@@ -303,13 +303,17 @@
           <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
           <span id="dlg-speaker" class="text-xs font-extrabold tracking-tight">Aero</span>
         </div>
-        <button id="dlg-close" class="liquid-pill w-7 h-7 rounded-full flex items-center justify-center text-xs">
-          <i class="ph-bold ph-x"></i>
+        <button id="dlg-close" class="liquid-pill px-2.5 h-7 rounded-full flex items-center gap-1 text-[11px] font-bold">
+          <span>X</span>
         </button>
       </div>
-      <p id="dlg-text" class="text-sm font-medium leading-snug mb-3"></p>
-      <div class="flex justify-end">
-        <button id="dlg-next" class="liquid-pill px-4 py-1.5 rounded-full text-xs font-bold">Next</button>
+      <p id="dlg-text" class="text-sm font-medium leading-snug mb-2.5"></p>
+      <div class="track h-1 rounded-full overflow-hidden mb-2.5">
+        <div id="dlg-timer-bar" class="h-full bg-cyan-400" style="width:100%"></div>
+      </div>
+      <div class="flex items-center justify-between text-[11px] font-semibold opacity-75">
+        <span>E Next • X Close</span>
+        <button id="dlg-next" class="liquid-pill px-4 py-1 rounded-full text-xs font-bold opacity-100">Next</button>
       </div>
     </div>
 
@@ -317,30 +321,33 @@
       AeroTerra
     </div>
 
-    <div id="zone-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 liquid-glass rounded-full p-1.5 flex items-center gap-1 pointer-events-auto max-w-[96vw] overflow-x-auto">
-      <button data-warp="atrium" class="dock-item active rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-buildings"></i><span>Atrium</span>
+    <div id="zone-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 liquid-glass rounded-full p-1.5 flex items-center gap-1 pointer-events-auto max-w-[97vw] overflow-x-auto">
+      <button data-warp="atrium" class="dock-item active rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">1</span><i class="ph-bold ph-buildings"></i><span>Atrium</span>
       </button>
-      <button data-warp="galleria" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-storefront"></i><span>Mall</span>
+      <button data-warp="galleria" class="dock-item rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">2</span><i class="ph-bold ph-storefront"></i><span>Mall</span>
       </button>
-      <button data-warp="bowling" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-bowling-ball"></i><span>Lanes</span>
+      <button data-warp="grandpromenade" class="dock-item rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">3</span><i class="ph-bold ph-tree-palm"></i><span>Plaza</span>
       </button>
-      <button data-warp="aquarium" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-fish-simple"></i><span>Reef</span>
+      <button data-warp="bowling" class="dock-item rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">4</span><i class="ph-bold ph-bowling-ball"></i><span>Lanes</span>
       </button>
-      <button data-warp="bliss" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-mountains"></i><span>Hills</span>
+      <button data-warp="aquarium" class="dock-item rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">5</span><i class="ph-bold ph-fish-simple"></i><span>Reef</span>
       </button>
-      <button data-warp="terrace" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-ping-pong"></i><span>Court</span>
+      <button data-warp="bliss" class="dock-item rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">6</span><i class="ph-bold ph-mountains"></i><span>Hills</span>
       </button>
-      <button data-warp="marina" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-boat"></i><span>Bay</span>
+      <button data-warp="terrace" class="dock-item rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">7</span><i class="ph-bold ph-ping-pong"></i><span>Court</span>
       </button>
-      <button data-warp="observatory" class="dock-item rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-compass"></i><span>Sky</span>
+      <button data-warp="marina" class="dock-item rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">8</span><i class="ph-bold ph-boat"></i><span>Bay</span>
+      </button>
+      <button data-warp="observatory" class="dock-item rounded-full px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <span class="opacity-55 text-[10px]">9</span><i class="ph-bold ph-compass"></i><span>Sky</span>
       </button>
     </div>
   </div>
@@ -434,12 +441,12 @@
           <div>Mouse or Drag</div>
         </div>
         <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
-          <div class="opacity-65 mb-0.5">Jump / Swim</div>
-          <div>Space</div>
+          <div class="opacity-65 mb-0.5">Warp Zones</div>
+          <div>Keys 1 – 9</div>
         </div>
         <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
-          <div class="opacity-65 mb-0.5">Interact / Cursor</div>
-          <div>E or Click • Tab</div>
+          <div class="opacity-65 mb-0.5">Talk / Dismiss</div>
+          <div>E • X or Q</div>
         </div>
       </div>
     </div>
@@ -622,9 +629,9 @@
 
       const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x9beeff, 0.0012);
+      scene.fog = new THREE.FogExp2(0x9beeff, 0.00085);
 
-      const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.25, 1150);
+      const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.25, 1650);
       camera.position.set(0, 1.75, 16);
 
       const TextureStudio = {
@@ -810,8 +817,8 @@
           }
 
           return {
-            map: this.configure(new THREE.CanvasTexture(c), 58, 58, true),
-            normal: this.createNormalFromHeight(h, 2.6, 58, 58)
+            map: this.configure(new THREE.CanvasTexture(c), 88, 88, true),
+            normal: this.createNormalFromHeight(h, 2.6, 88, 88)
           };
         },
 
@@ -867,9 +874,9 @@
           }
 
           return {
-            map: this.configure(new THREE.CanvasTexture(c), 14, 14, true),
-            normal: this.createNormalFromHeight(h, 2.2, 14, 14),
-            rough: this.configure(new THREE.CanvasTexture(r), 14, 14, false)
+            map: this.configure(new THREE.CanvasTexture(c), 16, 16, true),
+            normal: this.createNormalFromHeight(h, 2.2, 16, 16),
+            rough: this.configure(new THREE.CanvasTexture(r), 16, 16, false)
           };
         },
 
@@ -1255,11 +1262,11 @@
           ctx.fill();
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = '800 34px Inter, sans-serif';
+          ctx.font = '800 32px Inter, sans-serif';
           ctx.textAlign = 'left';
           ctx.fillText(title, 96, 62);
           ctx.fillStyle = accentHex;
-          ctx.font = '600 18px Inter, sans-serif';
+          ctx.font = '600 17px Inter, sans-serif';
           ctx.fillText(subtitle, 96, 94);
 
           const tex = new THREE.CanvasTexture(c);
@@ -1475,13 +1482,36 @@
       }
 
       let activeDialogue = null;
-      function openDialogue(speaker, lines) {
-        activeDialogue = { speaker, lines, index: 0 };
+      function openDialogue(speaker, lines, anchorPos = null) {
+        activeDialogue = {
+          speaker,
+          lines,
+          index: 0,
+          timer: 6.5,
+          maxTimer: 6.5,
+          anchorPos
+        };
         document.getElementById('dlg-speaker').textContent = speaker;
         document.getElementById('dlg-text').textContent = lines[0];
         document.getElementById('dlg-next').textContent = lines.length > 1 ? 'Next' : 'Done';
+        document.getElementById('dlg-timer-bar').style.width = '100%';
         document.getElementById('dialogue-card').classList.remove('hidden');
         audio.playChime([523.25, 659.25]);
+      }
+
+      function advanceDialogue() {
+        if (!activeDialogue) return;
+        activeDialogue.index++;
+        if (activeDialogue.index >= activeDialogue.lines.length) {
+          closeDialogue();
+          return;
+        }
+        activeDialogue.timer = activeDialogue.maxTimer;
+        document.getElementById('dlg-text').textContent = activeDialogue.lines[activeDialogue.index];
+        document.getElementById('dlg-next').textContent =
+          activeDialogue.index === activeDialogue.lines.length - 1 ? 'Done' : 'Next';
+        document.getElementById('dlg-timer-bar').style.width = '100%';
+        audio.playTone(620, 0.08, 'triangle', 0.14);
       }
 
       function closeDialogue() {
@@ -1490,18 +1520,7 @@
       }
 
       document.getElementById('dlg-close').addEventListener('click', closeDialogue);
-      document.getElementById('dlg-next').addEventListener('click', () => {
-        if (!activeDialogue) return;
-        activeDialogue.index++;
-        if (activeDialogue.index >= activeDialogue.lines.length) {
-          closeDialogue();
-          return;
-        }
-        document.getElementById('dlg-text').textContent = activeDialogue.lines[activeDialogue.index];
-        document.getElementById('dlg-next').textContent =
-          activeDialogue.index === activeDialogue.lines.length - 1 ? 'Done' : 'Next';
-        audio.playTone(620, 0.08, 'triangle', 0.14);
-      });
+      document.getElementById('dlg-next').addEventListener('click', advanceDialogue);
 
       const foundEggs = new Set();
       function registerEasterEgg(id, label, x, y, z, colorHex = 0xffd54f) {
@@ -1535,32 +1554,32 @@
           foundEggs.add(id);
           g.visible = false;
           document.getElementById('egg-pill').classList.remove('hidden');
-          document.getElementById('egg-count').textContent = `${foundEggs.size}/8`;
+          document.getElementById('egg-count').textContent = `${foundEggs.size}/12`;
           audio.playChime([523.25, 659.25, 783.99, 1046.5, 1318.5]);
-          showToast(`${label} (${foundEggs.size}/8)`);
+          showToast(`${label} (${foundEggs.size}/12)`);
         });
       }
 
       function getBlissHillHeight(x, z) {
         if (z > 54) return -3.8;
-        if (x >= -36 && x <= 36 && z >= -98 && z <= -78) {
-          const blend = THREE.MathUtils.clamp((-78 - z) / 20, 0, 1);
+        if (x >= -44 && x <= 44 && z >= -184 && z <= -162) {
+          const blend = THREE.MathUtils.clamp((-162 - z) / 22, 0, 1);
           const smooth = blend * blend * (3 - 2 * blend);
-          const raw = Math.sin(x * 0.018) * 4.5 + Math.cos(z * 0.018) * 5.0 + Math.sin((x + z) * 0.035) * 1.8 + 4.2;
+          const raw = Math.sin(x * 0.015) * 4.5 + Math.cos(z * 0.015) * 5.0 + Math.sin((x + z) * 0.03) * 1.8 + 4.2;
           return raw * smooth;
         }
-        const h1 = Math.sin(x * 0.013 + 0.35) * Math.cos(z * 0.014) * 16.5;
-        const h2 = Math.sin(x * 0.031 - z * 0.026) * 4.6;
-        const h3 = Math.cos((x + z) * 0.055) * 1.3;
-        const dist = Math.hypot(x, z + 50);
-        const rim = THREE.MathUtils.clamp((dist - 220) * 0.14, 0, 34);
-        return Math.max(0.35, h1 + h2 + h3 + 8.0 + rim);
+        const h1 = Math.sin(x * 0.011 + 0.35) * Math.cos(z * 0.012) * 18.5;
+        const h2 = Math.sin(x * 0.026 - z * 0.022) * 5.2;
+        const h3 = Math.cos((x + z) * 0.048) * 1.4;
+        const dist = Math.hypot(x, z + 110);
+        const rim = THREE.MathUtils.clamp((dist - 360) * 0.14, 0, 42);
+        return Math.max(0.35, h1 + h2 + h3 + 8.5 + rim);
       }
 
       function getTerrainMeshY(x, z) {
         if (z > 53) return -4.2;
         if (x > -29 && x < 29 && z > -27 && z < 55) return -2.6;
-        if (x > -42 && x < 42 && z > -80 && z < -25) return -2.6;
+        if (x > -54 && x < 54 && z > -164 && z < -25) return -2.6;
         if (x > -110 && x < -27 && z > -35 && z < 35) return -2.6;
         if (x > 27 && x < 158 && z > -34 && z < 34) return -2.6;
         return getBlissHillHeight(x, z);
@@ -1572,7 +1591,11 @@
       }
 
       function isInsideStarbucksKoi(x, z) {
-        return x >= 18 && x <= 38 && z >= -74 && z <= -62;
+        return x >= 24 && x <= 48 && z >= -74 && z <= -62;
+      }
+
+      function isInsideGrandCascade(x, z) {
+        return Math.hypot(x, z + 120) < 9.2 && Math.hypot(x, z + 120) > 1.8;
       }
 
       function getFloorY(x, z, feetY) {
@@ -1586,10 +1609,11 @@
 
         if (isInsideAtriumFountain(x, z) && feetY < 1.2) return 0.12;
         if (isInsideStarbucksKoi(x, z) && feetY < 1.2) return 0.12;
+        if (isInsideGrandCascade(x, z) && feetY < 1.2) return 0.12;
 
         if (z > 52 && z <= 91 && Math.abs(x) <= 3.8) return 0.25;
         if (x >= -27 && x <= 27 && z >= -27 && z <= 54) return 0;
-        if (x >= -40 && x <= 40 && z >= -78 && z <= -27) return 0;
+        if (x >= -52 && x <= 52 && z >= -162 && z <= -27) return 0;
         if (x >= -108 && x <= -27 && z >= -34 && z <= 34) return 0;
         if (x >= 27 && x <= 156 && z >= -32 && z <= 32) return 0;
         return getBlissHillHeight(x, z);
@@ -1938,31 +1962,31 @@
         const gal = new THREE.Group();
         world.add(gal);
 
-        const floor = new THREE.Mesh(new THREE.BoxGeometry(80, 0.5, 52), MAT.marble);
-        floor.position.set(0, -0.25, -53);
+        const floor = new THREE.Mesh(new THREE.BoxGeometry(104, 0.5, 135), MAT.marble);
+        floor.position.set(0, -0.25, -94.5);
         floor.receiveShadow = true;
         gal.add(floor);
 
-        for (let z = -74; z <= -32; z += 10.5) {
-          const arch = new THREE.Mesh(new THREE.TorusGeometry(39.5, 0.44, 10, 40, Math.PI), MAT.whiteCorian);
+        for (let z = -156; z <= -32; z += 11.2) {
+          const arch = new THREE.Mesh(new THREE.TorusGeometry(51.5, 0.48, 10, 44, Math.PI), MAT.whiteCorian);
           arch.position.set(0, 0, z);
-          const glow = new THREE.Mesh(new THREE.TorusGeometry(38.9, 0.14, 8, 40, Math.PI), MAT.glowLime);
+          const glow = new THREE.Mesh(new THREE.TorusGeometry(50.8, 0.15, 8, 44, Math.PI), z < -82 ? MAT.glowCyan : MAT.glowLime);
           glow.position.set(0, 0, z);
           gal.add(arch, glow);
         }
-        const skylight = new THREE.Mesh(new THREE.CylinderGeometry(39.2, 39.2, 48, 32, 1, true, 0, Math.PI), MAT.dropletGlass);
+        const skylight = new THREE.Mesh(new THREE.CylinderGeometry(51.2, 51.2, 130, 34, 1, true, 0, Math.PI), MAT.dropletGlass);
         skylight.rotation.z = Math.PI / 2;
         skylight.rotation.y = Math.PI / 2;
-        skylight.position.set(0, 0, -53);
+        skylight.position.set(0, 0, -94.5);
         gal.add(skylight);
 
-        createWallAquarium(0, 2.4, -77.5, 11.5, 3.0, 0.7, 0);
+        createWallAquarium(-16, 2.4, -161.5, 12.5, 3.0, 0.7, 0);
+        createWallAquarium(16, 2.4, -161.5, 12.5, 3.0, 0.7, 0);
 
         const buildStoreRoom = (cx, cz, w, d, doorSide, title, sub, accentHex, glowMat) => {
-          const hw = w / 2, hd = d / 2, h = 6.2;
-          const backZ = doorSide === 'east' ? cz : cz;
+          const hw = w / 2, hd = d / 2, h = 6.4;
           const backWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, h, d), MAT.whiteCorian);
-          backWall.position.set(doorSide === 'east' ? cx - hw : cx + hw, h / 2, backZ);
+          backWall.position.set(doorSide === 'east' ? cx - hw : cx + hw, h / 2, cz);
           const wallN = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.45), MAT.whiteCorian);
           wallN.position.set(cx, h / 2, cz - hd);
           const wallS = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.45), MAT.whiteCorian);
@@ -1971,7 +1995,7 @@
           ceiling.position.set(cx, h, cz);
 
           const frontX = doorSide === 'east' ? cx + hw : cx - hw;
-          const panelD = (d - 4.8) / 2;
+          const panelD = (d - 5.2) / 2;
           const frontN = new THREE.Mesh(new THREE.BoxGeometry(0.32, h, panelD), MAT.dropletGlass);
           frontN.position.set(frontX, h / 2, cz - hd + panelD / 2);
           const frontS = new THREE.Mesh(new THREE.BoxGeometry(0.32, h, panelD), MAT.dropletGlass);
@@ -1981,7 +2005,7 @@
 
           const signTex = TextureStudio.createStoreSign(title, sub, accentHex);
           const signMesh = new THREE.Mesh(
-            new THREE.PlaneGeometry(7.2, 1.65),
+            new THREE.PlaneGeometry(7.6, 1.7),
             new THREE.MeshBasicMaterial({ map: signTex })
           );
           signMesh.position.set(frontX + (doorSide === 'east' ? 0.26 : -0.26), h - 0.9, cz);
@@ -1998,83 +2022,150 @@
           addAABB(frontX, cz + hd - panelD / 2, 0.3, panelD / 2, h);
         };
 
-        // 1. Apple Aero Flagship (West-South, X = -28, Z = -40)
-        buildStoreRoom(-28, -40, 22, 18, 'east', 'APPLE AERO', 'AQUA GLASS & CHROME STUDIO', '#00f7ff', MAT.glowCyan);
+        // 1. Apple Aero Flagship (X = -38, Z = -42)
+        buildStoreRoom(-38, -42, 24, 20, 'east', 'APPLE AERO', 'AQUA GLASS & CHROME STUDIO', '#00f7ff', MAT.glowCyan);
         for (let r = 0; r < 2; r++) {
-          const tbl = new THREE.Mesh(new RoundedBoxGeometry(2.2, 0.88, 6.2, 3, 0.12), MAT.teak);
-          tbl.position.set(-28 + r * 4.8, 0.44, -40);
+          const tbl = new THREE.Mesh(new RoundedBoxGeometry(2.2, 0.88, 6.8, 3, 0.12), MAT.teak);
+          tbl.position.set(-37 + r * 5.2, 0.44, -42);
           gal.add(tbl);
-          addAABB(-28 + r * 4.8, -40, 1.15, 3.15, 1.2);
+          addAABB(-37 + r * 5.2, -42, 1.15, 3.45, 1.2);
           for (let d = 0; d < 3; d++) {
             const dev = new THREE.Mesh(new RoundedBoxGeometry(0.65, 0.06, 0.95, 2, 0.02), MAT.chrome);
-            dev.position.set(-28 + r * 4.8, 0.92, -42 + d * 2.0);
+            dev.position.set(-37 + r * 5.2, 0.92, -44 + d * 2.0);
             const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.86), MAT.glowCyan);
             scr.rotation.x = -Math.PI / 2;
-            scr.position.set(-28 + r * 4.8, 0.955, -42 + d * 2.0);
+            scr.position.set(-37 + r * 5.2, 0.955, -44 + d * 2.0);
             gal.add(dev, scr);
           }
         }
-        const appleGlyph = new THREE.Mesh(new THREE.SphereGeometry(0.85, 20, 20), MAT.glowCyan);
-        appleGlyph.position.set(-37.5, 3.2, -40);
+        const appleGlyph = new THREE.Mesh(new THREE.SphereGeometry(0.95, 20, 20), MAT.glowCyan);
+        appleGlyph.position.set(-48, 3.2, -42);
         gal.add(appleGlyph);
 
-        // 2. Nintendo Wuhu Pavilion (West-North, X = -28, Z = -64)
-        buildStoreRoom(-28, -64, 22, 18, 'east', 'NINTENDO WUHU', 'RESORT & CHANNEL PAVILION', '#76ff03', MAT.glowLime);
-        const wiiPed = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.5, 0.5, 24), MAT.whiteCorian);
-        wiiPed.position.set(-29, 0.25, -64);
-        const balanceBoard = new THREE.Mesh(new RoundedBoxGeometry(2.4, 0.18, 1.4, 3, 0.06), MAT.whiteCorian);
-        balanceBoard.position.set(-29, 0.58, -64);
+        // 2. Nintendo Wuhu Pavilion (X = -38, Z = -68)
+        buildStoreRoom(-38, -68, 24, 20, 'east', 'NINTENDO WUHU', 'RESORT & CHANNEL PAVILION', '#76ff03', MAT.glowLime);
+        const wiiPed = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.7, 0.5, 24), MAT.whiteCorian);
+        wiiPed.position.set(-39, 0.25, -68);
+        const balanceBoard = new THREE.Mesh(new RoundedBoxGeometry(2.6, 0.18, 1.5, 3, 0.06), MAT.whiteCorian);
+        balanceBoard.position.set(-39, 0.58, -68);
         const boardRing = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.04, 8, 20), MAT.glowCyan);
-        boardRing.rotation.x = Math.PI / 2; boardRing.position.set(-29, 0.68, -64);
+        boardRing.rotation.x = Math.PI / 2; boardRing.position.set(-39, 0.68, -68);
         const wiiMote = new THREE.Mesh(new RoundedBoxGeometry(0.32, 1.65, 0.24, 3, 0.06), MAT.whiteCorian);
-        wiiMote.position.set(-35, 2.4, -64);
+        wiiMote.position.set(-46, 2.4, -68);
         wiiMote.rotation.z = -0.25;
         gal.add(wiiPed, balanceBoard, boardRing, wiiMote);
         animHooks.push((dt, t) => { wiiMote.rotation.y = t * 0.9; });
 
-        // 3. Sony Vaio & Cyber-Shot Lab (East-South, X = 28, Z = -40)
-        buildStoreRoom(28, -40, 22, 18, 'west', 'SONY VAIO LAB', 'XMB AURORA & CYBER-SHOT', '#00e5ff', MAT.glowCyan);
+        // 3. Sony Vaio Lab (X = 38, Z = -42)
+        buildStoreRoom(38, -42, 24, 20, 'west', 'SONY VAIO LAB', 'XMB AURORA & CYBER-SHOT', '#00e5ff', MAT.glowCyan);
         for (let p = 0; p < 3; p++) {
           const col = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 1.05, 18), MAT.smokedGlass);
-          col.position.set(27 + p * 3.8, 0.52, -40 + (p % 2 === 0 ? -3.2 : 3.2));
+          col.position.set(36 + p * 4.2, 0.52, -42 + (p % 2 === 0 ? -3.4 : 3.4));
           const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.65, 18), MAT.chrome);
           lens.rotation.x = Math.PI / 2;
-          lens.position.set(27 + p * 3.8, 1.42, -40 + (p % 2 === 0 ? -3.2 : 3.2));
+          lens.position.set(36 + p * 4.2, 1.42, -42 + (p % 2 === 0 ? -3.4 : 3.4));
           const glassElem = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), MAT.dropletGlass);
-          glassElem.position.set(27 + p * 3.8, 1.42, -39.65 + (p % 2 === 0 ? -3.2 : 3.2));
+          glassElem.position.set(36 + p * 4.2, 1.42, -41.65 + (p % 2 === 0 ? -3.4 : 3.4));
           gal.add(col, lens, glassElem);
         }
 
-        // 4. Starbucks Reserve & Koi Conservatory (East-North, X = 28, Z = -64)
-        buildStoreRoom(28, -64, 22, 18, 'west', 'STARBUCKS RESERVE', 'BOTANICAL KOI CONSERVATORY', '#00e676', MAT.glowLime);
-        const koiRim = new THREE.Mesh(new THREE.BoxGeometry(19.6, 0.65, 11.6), MAT.whiteCorian);
-        koiRim.position.set(28, 0.32, -68);
-        const koiWater = new THREE.Mesh(new THREE.PlaneGeometry(19.0, 11.0, 16, 16), fountainWaterMat);
+        // 4. Starbucks Reserve & Koi Conservatory (X = 38, Z = -68)
+        buildStoreRoom(38, -68, 24, 20, 'west', 'STARBUCKS RESERVE', 'BOTANICAL KOI CONSERVATORY', '#00e676', MAT.glowLime);
+        const koiRim = new THREE.Mesh(new THREE.BoxGeometry(24.0, 0.65, 12.0), MAT.whiteCorian);
+        koiRim.position.set(36, 0.32, -68);
+        const koiWater = new THREE.Mesh(new THREE.PlaneGeometry(23.4, 11.4, 16, 16), fountainWaterMat);
         koiWater.rotation.x = -Math.PI / 2;
-        koiWater.position.set(28, 0.66, -68);
+        koiWater.position.set(36, 0.66, -68);
         gal.add(koiRim, koiWater);
 
         const koiFish = [];
-        for (let k = 0; k < 8; k++) {
+        for (let k = 0; k < 10; k++) {
           const kf = createArticulatedFish(k % 2 === 0 ? 0xff6d00 : 0xffffff, 0xffab40, 0.72);
           gal.add(kf.root);
-          koiFish.push({ fish: kf, phase: k * 0.85, rx: 6.5 + (k % 3) * 0.8, rz: 3.4 + (k % 2) * 0.7 });
+          koiFish.push({ fish: kf, phase: k * 0.72, rx: 8.5 + (k % 3) * 0.8, rz: 3.6 + (k % 2) * 0.7 });
         }
         const kNext = new THREE.Vector3();
         animHooks.push((dt, t) => {
           koiFish.forEach((kf) => {
             const a = t * 0.45 + kf.phase;
-            const x = 28 + Math.cos(a) * kf.rx;
+            const x = 36 + Math.cos(a) * kf.rx;
             const z = -68 + Math.sin(a) * kf.rz;
-            kNext.set(28 + Math.cos(a + 0.05) * kf.rx, 0.42, -68 + Math.sin(a + 0.05) * kf.rz);
+            kNext.set(36 + Math.cos(a + 0.05) * kf.rx, 0.42, -68 + Math.sin(a + 0.05) * kf.rz);
             kf.fish.root.position.set(x, 0.42, z);
             kf.fish.root.lookAt(kNext);
             kf.fish.tailPivot.rotation.y = Math.sin(t * 7.5 + kf.phase) * 0.42;
           });
         });
 
-        // Central Galleria Lounge Islands
-        for (let z = -62; z <= -38; z += 12) {
+        // 5. Sega Sonic Hydro-Arcade (X = -38, Z = -96)
+        buildStoreRoom(-38, -96, 24, 20, 'east', 'SEGA HYDRO ARCADE', 'DREAMCAST & AERO RACING', '#2979ff', MAT.glowCyan);
+        for (let c = 0; c < 4; c++) {
+          const cab = new THREE.Mesh(new RoundedBoxGeometry(1.1, 2.2, 1.2, 3, 0.1), MAT.whiteCorian);
+          cab.position.set(-45, 1.1, -102 + c * 3.8);
+          const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.68), c % 2 === 0 ? MAT.glowCyan : MAT.glowLime);
+          scr.position.set(-44.42, 1.48, -102 + c * 3.8);
+          scr.rotation.y = Math.PI / 2;
+          gal.add(cab, scr);
+          addAABB(-45, -102 + c * 3.8, 0.6, 0.65, 2.2);
+        }
+
+        // 6. Muji Terra Sanctuary (X = -38, Z = -124)
+        buildStoreRoom(-38, -124, 24, 20, 'east', 'MUJI TERRA', 'BAMBOO & SOLAR BOTANICA', '#76ff03', MAT.glowLime);
+        for (let b = 0; b < 5; b++) {
+          const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 5.4, 10), MAT.glowLime);
+          stalk.position.set(-46 + (b % 2) * 1.4, 2.7, -130 + b * 2.8);
+          const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85, 1), MAT.coral);
+          stone.position.set(-37, 0.6, -128 + b * 2.2);
+          gal.add(stalk, stone);
+        }
+
+        // 7. Microsoft Longhorn Gallery (X = 38, Z = -96)
+        buildStoreRoom(38, -96, 24, 20, 'west', 'LONGHORN GALLERY', 'AURORA GLASS & PLEX ARCHIVE', '#00f7ff', MAT.glowCyan);
+        const lhCube = new THREE.Mesh(new RoundedBoxGeometry(2.2, 2.2, 2.2, 4, 0.25), MAT.dropletGlass);
+        lhCube.position.set(39, 2.3, -96);
+        const lhCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.85, 0), MAT.glowCyan);
+        lhCore.position.set(39, 2.3, -96);
+        gal.add(lhCube, lhCore);
+        animHooks.push((dt, t) => {
+          lhCube.rotation.y = t * 0.4;
+          lhCore.rotation.y = -t * 0.85;
+          lhCore.rotation.x = t * 0.5;
+        });
+
+        // 8. Panasonic Hydro-Spa (X = 38, Z = -124)
+        buildStoreRoom(38, -124, 24, 20, 'west', 'PANASONIC OASIS', 'OXYGEN & MIST LOUNGE', '#00e676', MAT.glowLime);
+        for (let l = 0; l < 3; l++) {
+          const lounger = new THREE.Mesh(new RoundedBoxGeometry(2.6, 0.65, 1.1, 3, 0.22), MAT.whiteCorian);
+          lounger.position.set(41, 0.32, -130 + l * 5.2);
+          const halo = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.05, 8, 22), MAT.glowCyan);
+          halo.position.set(41, 2.1, -130 + l * 5.2);
+          gal.add(lounger, halo);
+        }
+
+        // Grand Cascade Rotunda in Center Plaza (X = 0, Z = -120)
+        const casRim = new THREE.Mesh(new THREE.CylinderGeometry(9.4, 9.8, 0.72, 32, 1, true), MAT.whiteCorian);
+        casRim.position.set(0, 0.36, -120);
+        const casCap = new THREE.Mesh(new THREE.TorusGeometry(9.45, 0.24, 10, 36), MAT.chrome);
+        casCap.rotation.x = Math.PI / 2; casCap.position.set(0, 0.72, -120);
+        const casFloor = new THREE.Mesh(new THREE.CircleGeometry(9.35, 32), MAT.darkAurora);
+        casFloor.rotation.x = -Math.PI / 2; casFloor.position.set(0, 0.08, -120);
+        const casWater = new THREE.Mesh(new THREE.CircleGeometry(9.3, 32), fountainWaterMat);
+        casWater.rotation.x = -Math.PI / 2; casWater.position.set(0, 0.72, -120);
+        const casSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.8, 6.2, 20), MAT.whiteCorian);
+        casSpire.position.set(0, 3.1, -120);
+        const casRing1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.12, 10, 32), MAT.glowLime);
+        casRing1.position.set(0, 5.4, -120);
+        const casRing2 = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.1, 10, 32), MAT.glowCyan);
+        casRing2.position.set(0, 5.4, -120);
+        gal.add(casRim, casCap, casFloor, casWater, casSpire, casRing1, casRing2);
+        addAABB(0, -120, 1.75, 1.75, 6.2);
+        animHooks.push((dt, t) => {
+          casRing1.rotation.y = t * 0.55;
+          casRing2.rotation.x = t * 0.75;
+        });
+
+        for (let z = -148; z <= -38; z += 22) {
+          if (Math.abs(z + 120) < 16) continue;
           const planter = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.0, 0.75, 22), MAT.whiteCorian);
           planter.position.set(0, 0.38, z);
           const turf = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.15, 20), MAT.islandGrass);
@@ -2810,7 +2901,7 @@
         drawPower: 0,
         windX: 1.8,
         windZ: 0.4,
-        origin: new THREE.Vector3(0, 0, -98),
+        origin: new THREE.Vector3(0, 0, -184),
         targetGroup: null,
         fruitMesh: null,
         fruitHit: false,
@@ -2820,7 +2911,7 @@
       };
 
       function buildZone4BlissHills() {
-        const terrainGeo = new THREE.PlaneGeometry(920, 920, 220, 220);
+        const terrainGeo = new THREE.PlaneGeometry(1480, 1480, 240, 240);
         terrainGeo.rotateX(-Math.PI / 2);
         const pos = terrainGeo.attributes.position;
         const colors = new Float32Array(pos.count * 3);
@@ -2832,7 +2923,7 @@
           const vx = pos.getX(i), vz = pos.getZ(i);
           const h = getTerrainMeshY(vx, vz);
           pos.setY(i, h);
-          const t = THREE.MathUtils.clamp((h - 0.5) / 22, 0, 1);
+          const t = THREE.MathUtils.clamp((h - 0.5) / 24, 0, 1);
           tmpC.copy(cLow).lerp(cHigh, t);
           colors[i * 3] = tmpC.r;
           colors[i * 3 + 1] = tmpC.g;
@@ -2846,13 +2937,13 @@
         world.add(terrain);
 
         const tuftGeo = new THREE.PlaneGeometry(0.95, 0.95);
-        const tuftInst = new THREE.InstancedMesh(tuftGeo, MAT.tuft, 3200);
+        const tuftInst = new THREE.InstancedMesh(tuftGeo, MAT.tuft, 4200);
         const tDummy = new THREE.Object3D();
         let tIdx = 0;
-        for (let i = 0; i < 4400 && tIdx < 3200; i++) {
-          const tx = (Math.random() - 0.5) * 560;
-          const tz = -84 - Math.random() * 320;
-          if (Math.abs(tx) < 12 && tz > -180 && tz < -90) continue;
+        for (let i = 0; i < 5800 && tIdx < 4200; i++) {
+          const tx = (Math.random() - 0.5) * 900;
+          const tz = -170 - Math.random() * 540;
+          if (Math.abs(tx) < 12 && tz > -265 && tz < -176) continue;
           const ty = getTerrainMeshY(tx, tz);
           if (ty < 0) continue;
           tDummy.position.set(tx, ty + 0.4, tz);
@@ -2867,13 +2958,13 @@
 
         const trunkGeo = new THREE.CylinderGeometry(0.28, 0.48, 4.8, 8);
         const leafPlane = new THREE.PlaneGeometry(4.5, 4.5);
-        const trunkInst = new THREE.InstancedMesh(trunkGeo, MAT.bark, 95);
-        const leafInst = new THREE.InstancedMesh(leafPlane, MAT.foliage, 95 * 3);
+        const trunkInst = new THREE.InstancedMesh(trunkGeo, MAT.bark, 130);
+        const leafInst = new THREE.InstancedMesh(leafPlane, MAT.foliage, 130 * 3);
         let trIdx = 0, lfIdx = 0;
-        for (let i = 0; i < 260 && trIdx < 95; i++) {
-          const tx = (Math.random() - 0.5) * 560;
-          const tz = -92 - Math.random() * 310;
-          if (Math.abs(tx) < 18 && tz > -185 && tz < -85) continue;
+        for (let i = 0; i < 360 && trIdx < 130; i++) {
+          const tx = (Math.random() - 0.5) * 900;
+          const tz = -178 - Math.random() * 520;
+          if (Math.abs(tx) < 18 && tz > -270 && tz < -170) continue;
           const ty = getTerrainMeshY(tx, tz);
           if (ty < 0.2) continue;
           const scTree = 0.9 + Math.random() * 0.75;
@@ -2895,7 +2986,7 @@
         leafInst.count = lfIdx;
         world.add(trunkInst, leafInst);
 
-        [[-95, -185], [85, -205], [-135, -260], [130, -280]].forEach(([wx, wz], idx) => {
+        [[-110, -270], [105, -290], [-185, -390], [175, -420], [-240, -520], [230, -550]].forEach(([wx, wz], idx) => {
           const wy = getTerrainMeshY(wx, wz);
           const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.75, 22, 12), MAT.whiteCorian);
           mast.position.set(wx, wy + 11, wz);
@@ -2913,7 +3004,7 @@
           animHooks.push((dt, t) => { hub.rotation.z = t * 0.8 + idx; });
         });
 
-        const pavX = 68, pavZ = -168;
+        const pavX = 82, pavZ = -265;
         const pavY = getBlissHillHeight(pavX, pavZ);
         const pavBase = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 7.0, 0.45, 24), MAT.marble);
         pavBase.position.set(pavX, pavY + 0.2, pavZ);
@@ -2923,8 +3014,7 @@
         pavRing.rotation.x = Math.PI / 2; pavRing.position.set(pavX, pavY + 0.45, pavZ);
         world.add(pavBase, pavDome, pavRing);
 
-        // Distant Horizon Eco-Spire Landmark (X = -125, Z = -315)
-        const spX = -125, spZ = -315;
+        const spX = -165, spZ = -480;
         const spY = getBlissHillHeight(spX, spZ);
         const spBase = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 11.0, 2.5, 24), MAT.marble);
         spBase.position.set(spX, spY + 1.25, spZ);
@@ -2940,17 +3030,17 @@
           spRing2.rotation.x = t * 0.85;
         });
 
-        const standY = getBlissHillHeight(0, -98);
-        archery.origin.set(0, standY + 1.65, -98);
+        const standY = getBlissHillHeight(0, -184);
+        archery.origin.set(0, standY + 1.65, -184);
 
         const standDeck = new THREE.Mesh(new RoundedBoxGeometry(5.5, 0.4, 4.5, 2, 0.08), MAT.teak);
-        standDeck.position.set(0, standY + 0.15, -98);
+        standDeck.position.set(0, standY + 0.15, -184);
         world.add(standDeck);
 
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.2, 8), MAT.chrome);
-        pole.position.set(3.4, standY + 2.1, -99.5);
+        pole.position.set(3.4, standY + 2.1, -185.5);
         archery.flagMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.65), MAT.glowOrange);
-        archery.flagMesh.position.set(4.15, standY + 3.85, -99.5);
+        archery.flagMesh.position.set(4.15, standY + 3.85, -185.5);
         world.add(pole, archery.flagMesh);
 
         archery.targetGroup = new THREE.Group();
@@ -2975,14 +3065,14 @@
         world.add(archery.targetGroup);
 
         positionArcheryStage(0);
-        registerInteract(0, standY + 1.2, -98, 4.0, 'Archery', () => enterMinigame('archery'));
+        registerInteract(0, standY + 1.2, -184, 4.0, 'Archery', () => enterMinigame('archery'));
 
         animHooks.push((dt, t) => {
           archery.flagMesh.rotation.y = Math.atan2(archery.windZ, archery.windX) + Math.sin(t * 7) * 0.18;
           if (archery.stage === 2) {
             const dist = archery.distances[2];
             const tx = Math.sin(t * 1.15) * 4.5;
-            const tz = -98 - dist;
+            const tz = -184 - dist;
             archery.targetGroup.position.set(tx, getBlissHillHeight(tx, tz), tz);
           }
         });
@@ -2991,7 +3081,7 @@
       function positionArcheryStage(stIdx) {
         archery.stage = stIdx;
         const dist = archery.distances[stIdx];
-        const tz = -98 - dist;
+        const tz = -184 - dist;
         archery.targetGroup.position.set(0, getBlissHillHeight(0, tz), tz);
         archery.fruitMesh.visible = stIdx === 2;
         archery.fruitHit = false;
@@ -3126,9 +3216,9 @@
           });
         }
 
-        const ocean = new THREE.Mesh(new THREE.PlaneGeometry(980, 680, 110, 110), oceanWaterMat);
+        const ocean = new THREE.Mesh(new THREE.PlaneGeometry(1480, 960, 120, 120), oceanWaterMat);
         ocean.rotation.x = -Math.PI / 2;
-        ocean.position.set(0, -0.75, 394);
+        ocean.position.set(0, -0.75, 534);
         scene.add(ocean);
 
         const boat = new THREE.Group();
@@ -3147,7 +3237,6 @@
 
         registerInteract(0, 0.8, 90, 6.5, 'Cruiser', () => enterMinigame('boat'));
 
-        // Sunlit Wuhu Atoll & Lighthouse (No Volcano)
         const island = new THREE.Group();
         const beach = new THREE.Mesh(new THREE.CylinderGeometry(42, 50, 3.2, 28), MAT.sand);
         beach.position.set(0, 0.8, 0);
@@ -3166,7 +3255,6 @@
         island.position.set(0, -1.0, 215);
         world.add(island);
 
-        // Distant Coral Atoll Sanctuary in the Far Bay (X = 165, Z = 320)
         const farAtoll = new THREE.Group();
         const fBeach = new THREE.Mesh(new THREE.CylinderGeometry(28, 34, 2.6, 24), MAT.sand);
         fBeach.position.set(0, 0.6, 0);
@@ -3176,8 +3264,20 @@
         const fArch = new THREE.Mesh(new THREE.TorusGeometry(9.5, 0.35, 10, 32, Math.PI), MAT.glowLime);
         fArch.position.set(0, 8.5, 0);
         farAtoll.add(fBeach, fGrass, fArch);
-        farAtoll.position.set(165, -1.0, 320);
+        farAtoll.position.set(185, -1.0, 360);
         world.add(farAtoll);
+
+        const westAtoll = new THREE.Group();
+        const wBeach = new THREE.Mesh(new THREE.CylinderGeometry(26, 32, 2.6, 24), MAT.sand);
+        wBeach.position.set(0, 0.6, 0);
+        const wGrass = new THREE.Mesh(new THREE.SphereGeometry(20, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), MAT.islandGrass);
+        wGrass.scale.set(1, 0.38, 1);
+        wGrass.position.set(0, 1.8, 0);
+        const wRing = new THREE.Mesh(new THREE.TorusGeometry(7.5, 0.3, 10, 32), MAT.glowCyan);
+        wRing.position.set(0, 11.5, 0);
+        westAtoll.add(wBeach, wGrass, wRing);
+        westAtoll.position.set(-220, -1.0, 440);
+        world.add(westAtoll);
 
         const ringGeo = new THREE.TorusGeometry(4.2, 0.24, 10, 28);
         for (let i = 0; i < 8; i++) {
@@ -3200,7 +3300,8 @@
         world.add(blimp);
 
         animHooks.push((dt, t) => {
-          blimp.position.set(Math.cos(t * 0.12) * 110, 46 + Math.sin(t * 0.6) * 2, 150 + Math.sin(t * 0.12) * 75);
+          wRing.rotation.y = t * 0.65;
+          blimp.position.set(Math.cos(t * 0.12) * 140, 48 + Math.sin(t * 0.6) * 2, 180 + Math.sin(t * 0.12) * 95);
           blimp.rotation.y = -t * 0.12;
           if (!boatGame.active) {
             boat.position.y = -0.35 + Math.sin(t * 2.2) * 0.12;
@@ -3216,8 +3317,8 @@
           {
             name: 'Lumina',
             lines: [
-              'Welcome to AeroTerra. Dive right into the central dolphin fountain whenever you want to cool off.',
-              'The North Galleria is open—Apple Aero, Nintendo Wuhu, Sony Vaio, and the Koi Conservatory are just ahead.'
+              'Welcome to AeroTerra. Dive into the central dolphin fountain whenever you want to cool off.',
+              'The Galleria stretches north with eight full flagship pavilions and the Grand Cascade Plaza.'
             ],
             x: -11, z: 12, walk: true, primary: 0x00b0ff, glow: 'cyan', antenna: 'halo'
           },
@@ -3225,21 +3326,21 @@
             name: 'Sprout',
             lines: [
               'Every hillside north of the Galleria is tuned to eternal spring.',
-              'Have you spotted the Sky Observatory deck floating above the Atrium?'
+              'Press 1 through 9 at any time to warp straight across AeroTerra.'
             ],
             x: 10, z: 10, walk: true, primary: 0x76ff03, glow: 'lime', antenna: 'leaf'
           },
           {
             name: 'Breeze',
             lines: [
-              'Use the music pill at the top right to switch between Resort, Sports, Menu, and Mii themes.'
+              'Switch between Resort, Sports, Menu, and Mii soundtracks from the top-right pill.'
             ],
             x: -16, z: -6, walk: true, primary: 0x00e5ff, glow: 'cyan', antenna: 'leaf'
           },
           {
             name: 'Nova',
             lines: [
-              'Eight glowing Aero Pearls are hidden across the mall, reef, hills, and bay.'
+              'Twelve glowing Aero Pearls are hidden across the stores, reef, hills, and bay.'
             ],
             x: 14, z: -4, walk: true, primary: 0xff9100, glow: 'orange', antenna: 'halo'
           },
@@ -3253,31 +3354,58 @@
           {
             name: 'Cupertino',
             lines: [
-              'Welcome to Apple Aero. Transparent polycarbonate and brushed aluminum never go out of style.',
-              'Check behind the display tables for a hidden Aqua Relic.'
+              'Welcome to Apple Aero. Transparent polycarbonate and brushed aluminum never go out of style.'
             ],
-            x: -22, z: -36, walk: false, rotY: Math.PI / 2, primary: 0x00e5ff, glow: 'cyan', antenna: 'halo'
+            x: -31, z: -38, walk: false, rotY: Math.PI / 2, primary: 0x00e5ff, glow: 'cyan', antenna: 'halo'
           },
           {
             name: 'Wuhu',
             lines: [
               'Step onto the Balance Board! Head south to the Terrace for Table Tennis or the Pier for the Cruiser.'
             ],
-            x: -22, z: -60, walk: false, rotY: Math.PI / 2, primary: 0x76ff03, glow: 'lime', antenna: 'leaf'
+            x: -31, z: -64, walk: false, rotY: Math.PI / 2, primary: 0x76ff03, glow: 'lime', antenna: 'leaf'
           },
           {
             name: 'Vaio',
             lines: [
               'Our XMB aurora wave shaders run in a single pass at a locked 60 frames per second.'
             ],
-            x: 22, z: -36, walk: false, rotY: -Math.PI / 2, primary: 0x2979ff, glow: 'cyan', antenna: 'halo'
+            x: 31, z: -38, walk: false, rotY: -Math.PI / 2, primary: 0x2979ff, glow: 'cyan', antenna: 'halo'
           },
           {
             name: 'Koi',
             lines: [
-              'You can wade right into the Starbucks Reserve Koi pond—the fish love company!'
+              'Wade right into the Starbucks Reserve Koi pond—the fish love company!'
             ],
-            x: 22, z: -60, walk: false, rotY: -Math.PI / 2, primary: 0x00e676, glow: 'lime', antenna: 'leaf'
+            x: 31, z: -64, walk: false, rotY: -Math.PI / 2, primary: 0x00e676, glow: 'lime', antenna: 'leaf'
+          },
+          {
+            name: 'Dreamcast',
+            lines: [
+              'Welcome to Sega Hydro Arcade. Every cabinet is tuned to blue-sky coastal racing.'
+            ],
+            x: -31, z: -92, walk: false, rotY: Math.PI / 2, primary: 0x2979ff, glow: 'cyan', antenna: 'halo'
+          },
+          {
+            name: 'Bamboo',
+            lines: [
+              'Muji Terra pairs natural acoustic stillness with glowing solar glass.'
+            ],
+            x: -31, z: -120, walk: false, rotY: Math.PI / 2, primary: 0x76ff03, glow: 'lime', antenna: 'leaf'
+          },
+          {
+            name: 'Plex',
+            lines: [
+              'Inside the Longhorn Gallery sits the translucent aurora core from Build 4074.'
+            ],
+            x: 31, z: -92, walk: false, rotY: -Math.PI / 2, primary: 0x00f7ff, glow: 'cyan', antenna: 'halo'
+          },
+          {
+            name: 'Oasis',
+            lines: [
+              'Take a dip in the Grand Cascade Rotunda right outside in the center plaza.'
+            ],
+            x: 31, z: -120, walk: false, rotY: -Math.PI / 2, primary: 0x00e676, glow: 'lime', antenna: 'leaf'
           },
           {
             name: 'Midnight',
@@ -3289,7 +3417,7 @@
           {
             name: 'Coral',
             lines: [
-              'We doubled the Abyssal Reef tunnel—walk all the way east to the panoramic viewing rotunda.'
+              'Walk all the way east through the underwater reef tunnel to the panoramic viewing rotunda.'
             ],
             x: 52, z: -1.5, walk: false, rotY: -0.4, primary: 0x2979ff, glow: 'cyan', antenna: 'halo'
           },
@@ -3310,7 +3438,7 @@
           {
             name: 'Skipper',
             lines: [
-              'Take the Cruiser out past Wuhu Atoll—and look southeast for the distant Coral Arch!'
+              'Take the Cruiser out past Wuhu Atoll—and explore both far-bay coral islands!'
             ],
             x: -4.2, z: 86, walk: false, rotY: Math.PI / 2, primary: 0x00b8d4, glow: 'cyan', antenna: 'leaf'
           }
@@ -3322,7 +3450,9 @@
           if (cfg.rotY !== undefined) bot.root.rotation.y = cfg.rotY;
           world.add(bot.root);
           npcAgents.push({ bot, walk: !!cfg.walk, homeX: cfg.x, homeZ: cfg.z, phase: idx * 1.15 });
-          registerInteract(cfg.x, 1.2, cfg.z, 3.6, `Talk: ${cfg.name}`, () => openDialogue(cfg.name, cfg.lines));
+          registerInteract(cfg.x, 1.2, cfg.z, 3.6, `Talk: ${cfg.name}`, () =>
+            openDialogue(cfg.name, cfg.lines, bot.root.position)
+          );
         });
 
         animHooks.push((dt, t) => {
@@ -3355,12 +3485,16 @@
 
       function populateHiddenEasterEggs() {
         registerEasterEgg('egg-fountain', 'Aqua Pearl', 0, 1.05, 6.2, 0x00f7ff);
-        registerEasterEgg('egg-apple', 'Polycarbonate Cube', -36, 1.35, -46, 0x00e5ff);
-        registerEasterEgg('egg-koi', 'Koi Lotus', 34, 1.15, -71, 0x76ff03);
+        registerEasterEgg('egg-apple', 'Polycarbonate Cube', -47, 1.35, -49, 0x00e5ff);
+        registerEasterEgg('egg-koi', 'Koi Lotus', 46, 1.15, -72, 0x76ff03);
+        registerEasterEgg('egg-arcade', 'Dreamcast Swirl', -47, 1.35, -103, 0x2979ff);
+        registerEasterEgg('egg-longhorn', 'Build 4074 Relic', 47, 1.35, -103, 0x00f7ff);
+        registerEasterEgg('egg-cascade', 'Cascade Core', 0, 1.05, -126, 0x76ff03);
         registerEasterEgg('egg-bowling', 'Aurora Core', -103, 1.35, -28, 0x76ff03);
         registerEasterEgg('egg-reef', 'Abyssal Orb', 150, 1.35, -22, 0x00e5ff);
-        registerEasterEgg('egg-hills', 'Bliss Prism', 68, getBlissHillHeight(68, -168) + 1.35, -168, 0xffd54f);
-        registerEasterEgg('egg-spire', 'Horizon Beacon', -125, getBlissHillHeight(-125, -315) + 3.6, -315, 0x00f7ff);
+        registerEasterEgg('egg-hills', 'Bliss Prism', 82, getBlissHillHeight(82, -265) + 1.35, -265, 0xffd54f);
+        registerEasterEgg('egg-spire', 'Horizon Beacon', -165, getBlissHillHeight(-165, -480) + 3.6, -480, 0x00f7ff);
+        registerEasterEgg('egg-atoll', 'Wuhu Crest', 0, 17.5, 215, 0x00e5ff);
         registerEasterEgg('egg-sky', 'Zenith Star', 0, SKY_DECK_Y + 1.35, -7.2, 0xff9100);
       }
 
@@ -3381,7 +3515,7 @@
         targetHemiSky: new THREE.Color(0xe8faff),
         hemiGnd: new THREE.Color(0x5ce034),
         targetHemiGnd: new THREE.Color(0x5ce034),
-        targetFogDensity: 0.0012,
+        targetFogDensity: 0.00085,
         targetSun: 1.65,
         targetHemi: 0.85,
         targetHallLights: 0
@@ -3403,7 +3537,7 @@
         scene.background = isDark ? rawDarkSkyTex : rawSkyTex;
 
         envLerp.targetFogCol.setHex(isBowling ? 0x020814 : isAquarium ? 0x031f38 : 0x9beeff);
-        envLerp.targetFogDensity = isBowling ? 0.0082 : isAquarium ? 0.0046 : 0.0012;
+        envLerp.targetFogDensity = isBowling ? 0.0082 : isAquarium ? 0.0046 : 0.00085;
         envLerp.targetSun = isBowling ? 0.06 : isAquarium ? 0.35 : 1.65;
         envLerp.targetHemi = isBowling ? 0.14 : isAquarium ? 0.35 : 0.85;
         envLerp.targetHemiSky.setHex(isBowling ? 0x0a2e52 : 0xe8faff);
@@ -3434,7 +3568,8 @@
         if (y > 15.5) return setZoneTheme('observatory', 'Sky', 'ph-compass');
         if (x < -31 && z >= -34) return setZoneTheme('bowling', 'Lanes', 'ph-bowling-ball');
         if (x > 31 && z >= -32) return setZoneTheme('aquarium', 'Reef', 'ph-fish-simple');
-        if (z < -78) return setZoneTheme('bliss', 'Hills', 'ph-mountains');
+        if (z < -162) return setZoneTheme('bliss', 'Hills', 'ph-mountains');
+        if (z < -84) return setZoneTheme('grandpromenade', 'Plaza', 'ph-tree-palm');
         if (z < -27) return setZoneTheme('galleria', 'Mall', 'ph-storefront');
         if (z > 53) return setZoneTheme('marina', 'Bay', 'ph-boat');
         if (z > 27) return setZoneTheme('terrace', 'Court', 'ph-ping-pong');
@@ -3461,14 +3596,15 @@
         if (activeMode !== 'explore') exitMinigame();
         closeDialogue();
         const spawns = {
-          atrium:      { x: 0, y: 1.75, z: 16, yaw: 0 },
-          galleria:    { x: 0, y: 1.75, z: -34, yaw: 0 },
-          bowling:     { x: -69, y: 1.75, z: 12, yaw: 0 },
-          aquarium:    { x: 40, y: 1.75, z: 0, yaw: -Math.PI / 2 },
-          bliss:       { x: 0, y: getBlissHillHeight(0, -94) + 1.75, z: -94, yaw: 0 },
-          terrace:     { x: 10, y: 1.75, z: 44, yaw: 0 },
-          marina:      { x: 0, y: 2.0, z: 86, yaw: Math.PI },
-          observatory: { x: 0, y: SKY_DECK_Y + 1.75, z: 2, yaw: 0 }
+          atrium:         { x: 0, y: 1.75, z: 16, yaw: 0 },
+          galleria:       { x: 0, y: 1.75, z: -42, yaw: 0 },
+          grandpromenade: { x: 0, y: 1.75, z: -102, yaw: 0 },
+          bowling:        { x: -69, y: 1.75, z: 12, yaw: 0 },
+          aquarium:       { x: 40, y: 1.75, z: 0, yaw: -Math.PI / 2 },
+          bliss:          { x: 0, y: getBlissHillHeight(0, -176) + 1.75, z: -176, yaw: 0 },
+          terrace:        { x: 10, y: 1.75, z: 44, yaw: 0 },
+          marina:         { x: 0, y: 2.0, z: 86, yaw: Math.PI },
+          observatory:    { x: 0, y: SKY_DECK_Y + 1.75, z: 2, yaw: 0 }
         };
         const s = spawns[zoneKey] || spawns.atrium;
         player.pos.set(s.x, s.y, s.z);
@@ -3867,7 +4003,7 @@
               continue;
             }
           }
-          if (a.mesh.position.y < getBlissHillHeight(a.mesh.position.x, a.mesh.position.z) || a.mesh.position.z < -200) {
+          if (a.mesh.position.y < getBlissHillHeight(a.mesh.position.x, a.mesh.position.z) || a.mesh.position.z < -290) {
             world.remove(a.mesh);
             archery.flyingArrows.splice(i, 1);
             checkArcheryAdvance();
@@ -3903,8 +4039,8 @@
 
         boatGame.pos.x += Math.sin(boatGame.yaw) * boatGame.speed * dt;
         boatGame.pos.z += Math.cos(boatGame.yaw) * boatGame.speed * dt;
-        boatGame.pos.z = Math.max(66, Math.min(420, boatGame.pos.z));
-        boatGame.pos.x = Math.max(-260, Math.min(260, boatGame.pos.x));
+        boatGame.pos.z = Math.max(66, Math.min(520, boatGame.pos.z));
+        boatGame.pos.x = Math.max(-340, Math.min(340, boatGame.pos.x));
 
         const dx = boatGame.pos.x, dz = boatGame.pos.z - 215;
         const distIsland = Math.hypot(dx, dz);
@@ -3989,6 +4125,18 @@
         btn.addEventListener('click', () => warpTo(btn.dataset.warp));
       });
 
+      const digitMap = {
+        Digit1: 'atrium',
+        Digit2: 'galleria',
+        Digit3: 'grandpromenade',
+        Digit4: 'bowling',
+        Digit5: 'aquarium',
+        Digit6: 'bliss',
+        Digit7: 'terrace',
+        Digit8: 'marina',
+        Digit9: 'observatory'
+      };
+
       window.addEventListener('keydown', (e) => {
         keys[e.code] = true;
         if (!started) return;
@@ -3998,9 +4146,26 @@
           if (document.pointerLockElement) document.exitPointerLock();
           return;
         }
-        if (e.code === 'Escape') {
-          if (activeDialogue) { closeDialogue(); return; }
-          if (activeMode !== 'explore') { exitMinigame(); return; }
+        if (digitMap[e.code]) {
+          e.preventDefault();
+          warpTo(digitMap[e.code]);
+          return;
+        }
+        if (activeDialogue) {
+          if (e.code === 'KeyX' || e.code === 'KeyQ' || e.code === 'Escape') {
+            e.preventDefault();
+            closeDialogue();
+            return;
+          }
+          if (e.code === 'KeyE' || e.code === 'Enter') {
+            e.preventDefault();
+            advanceDialogue();
+            return;
+          }
+        }
+        if (e.code === 'Escape' && activeMode !== 'explore') {
+          exitMinigame();
+          return;
         }
         if (activeMode === 'bowling' && e.code === 'Space') {
           e.preventDefault();
@@ -4012,22 +4177,8 @@
           if (bowling.phase === 'aim') bowling.charging = true;
           return;
         }
-        if (activeMode === 'explore') {
-          if (e.code === 'KeyE') {
-            if (activeDialogue) {
-              document.getElementById('dlg-next').click();
-            } else if (activeInteract) {
-              activeInteract.onTrigger();
-            }
-          }
-          if (e.code === 'Digit1') warpTo('atrium');
-          if (e.code === 'Digit2') warpTo('galleria');
-          if (e.code === 'Digit3') warpTo('bowling');
-          if (e.code === 'Digit4') warpTo('aquarium');
-          if (e.code === 'Digit5') warpTo('bliss');
-          if (e.code === 'Digit6') warpTo('terrace');
-          if (e.code === 'Digit7') warpTo('marina');
-          if (e.code === 'Digit8') warpTo('observatory');
+        if (activeMode === 'explore' && e.code === 'KeyE' && activeInteract) {
+          activeInteract.onTrigger();
         }
       });
 
@@ -4055,7 +4206,11 @@
         }
         if (activeMode === 'explore') {
           if (document.pointerLockElement === renderer.domElement) {
-            if (activeInteract) activeInteract.onTrigger();
+            if (activeDialogue) {
+              advanceDialogue();
+            } else if (activeInteract) {
+              activeInteract.onTrigger();
+            }
             return;
           }
           isDraggingLook = true;
@@ -4108,17 +4263,21 @@
       function updateExplore(dt) {
         const fwd = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
         const side = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
-        const turn = (keys['KeyQ'] ? 1 : 0) - (keys['KeyE'] && !activeInteract ? 1 : 0);
+        const turn = (keys['KeyQ'] && !activeDialogue ? 1 : 0) - (keys['KeyE'] && !activeInteract && !activeDialogue ? 1 : 0);
         if (turn !== 0) player.yaw += turn * 1.9 * dt;
 
         const feetY = player.pos.y - 1.75;
-        const inWater = (isInsideAtriumFountain(player.pos.x, player.pos.z) || isInsideStarbucksKoi(player.pos.x, player.pos.z)) && feetY < 0.78;
+        const inWater = (
+          isInsideAtriumFountain(player.pos.x, player.pos.z) ||
+          isInsideStarbucksKoi(player.pos.x, player.pos.z) ||
+          isInsideGrandCascade(player.pos.x, player.pos.z)
+        ) && feetY < 0.78;
         if (inWater && !player.inWater) audio.playSplash();
         player.inWater = inWater;
         document.getElementById('water-tint').classList.toggle('active', inWater);
 
-        const baseSpeed = inWater ? 5.6 : 9.2;
-        const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? baseSpeed * 1.65 : baseSpeed;
+        const baseSpeed = inWater ? 5.8 : 9.6;
+        const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? baseSpeed * 1.7 : baseSpeed;
 
         const move = new THREE.Vector3(side, 0, -fwd);
         if (move.lengthSq() > 0) {
@@ -4139,8 +4298,8 @@
         }
         player.vel.y -= (inWater ? 6.5 : 20.0) * dt;
 
-        let nx = THREE.MathUtils.clamp(player.pos.x + player.vel.x * dt, -154, 154);
-        let nz = THREE.MathUtils.clamp(player.pos.z + player.vel.z * dt, -340, 91);
+        let nx = THREE.MathUtils.clamp(player.pos.x + player.vel.x * dt, -340, 340);
+        let nz = THREE.MathUtils.clamp(player.pos.z + player.vel.z * dt, -620, 91);
 
         for (const c of colliders) {
           if (feetY < c.maxY && nx > c.minX && nx < c.maxX && nz > c.minZ && nz < c.maxZ) {
@@ -4171,6 +4330,19 @@
         camera.quaternion.copy(qy).multiply(qx);
 
         detectZone(player.pos.x, player.pos.z, player.pos.y);
+
+        if (activeDialogue) {
+          activeDialogue.timer -= dt;
+          const pct = Math.max(0, (activeDialogue.timer / activeDialogue.maxTimer) * 100);
+          document.getElementById('dlg-timer-bar').style.width = `${pct}%`;
+          if (activeDialogue.anchorPos) {
+            const distToNpc = Math.hypot(player.pos.x - activeDialogue.anchorPos.x, player.pos.z - activeDialogue.anchorPos.z);
+            if (distToNpc > 7.5) closeDialogue();
+          }
+          if (activeDialogue && activeDialogue.timer <= 0) {
+            advanceDialogue();
+          }
+        }
 
         let nearest = null, minD = Infinity;
         for (const z of interactZones) {

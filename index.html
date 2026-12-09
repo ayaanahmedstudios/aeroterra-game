@@ -3,20 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Wuhu Aero Resort &amp; Eco-Mall</title>
+  <title>AeroTerra</title>
 
-  <!-- Google Fonts: Inter (Full Optical Weight Set) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%234ade80'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='128' cy='128' r='104' fill='url(%23g)'/%3E%3Cellipse cx='96' cy='84' rx='42' ry='22' transform='rotate(-28 96 84)' fill='rgba(255,255,255,0.65)'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Phosphor Icons (Zero Emojis) -->
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Three.js ESM Import Map -->
   <script type="importmap">
     {
       "imports": {
@@ -28,28 +24,27 @@
 
   <style>
     :root {
-      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      /* Light Frutiger Aero Tokens */
-      --aero-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(232, 250, 255, 0.68) 48%, rgba(186, 238, 255, 0.58) 50%, rgba(232, 251, 255, 0.82) 100%);
-      --aero-border: rgba(255, 255, 255, 0.94);
-      --aero-shadow: 0 10px 30px rgba(0, 52, 108, 0.22), 0 0 0 1px rgba(0, 175, 255, 0.22), inset 0 1px 2px rgba(255, 255, 255, 1);
-      --aero-text: #06213d;
-      --aero-muted: #0b538a;
-      --aero-pill-bg: rgba(255, 255, 255, 0.80);
-      --aero-accent: #0095eb;
+      --lg-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(220, 248, 255, 0.34) 100%);
+      --lg-surface-hover: linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.26) 52%, rgba(225, 250, 255, 0.48) 100%);
+      --lg-border: rgba(255, 255, 255, 0.68);
+      --lg-specular: inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(0, 110, 180, 0.14);
+      --lg-shadow: 0 12px 34px rgba(4, 38, 78, 0.18), 0 2px 8px rgba(0, 45, 90, 0.08);
+      --lg-text: #06203a;
+      --lg-sub: rgba(6, 32, 58, 0.68);
+      --lg-active-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(215, 246, 255, 0.85) 100%);
+      --lg-active-text: #0066b8;
     }
 
     body.dark-aero {
-      /* Authentic Dark Frutiger Aero (Obsidian Vista Glass + Bioluminescent Cyan/Emerald) */
-      --aero-bg: linear-gradient(180deg, rgba(16, 30, 52, 0.88) 0%, rgba(7, 15, 29, 0.82) 48%, rgba(2, 7, 16, 0.90) 50%, rgba(7, 22, 40, 0.90) 100%);
-      --aero-border: rgba(56, 236, 255, 0.42);
-      --aero-shadow: 0 14px 38px rgba(0, 4, 14, 0.78), 0 0 22px rgba(0, 229, 255, 0.16), inset 0 1px 1px rgba(175, 248, 255, 0.34);
-      --aero-text: #eafcff;
-      --aero-muted: #72efff;
-      --aero-pill-bg: rgba(6, 18, 36, 0.78);
-      --aero-accent: #00f0ff;
+      --lg-surface: linear-gradient(155deg, rgba(24, 48, 82, 0.46) 0%, rgba(6, 16, 32, 0.54) 52%, rgba(12, 42, 74, 0.44) 100%);
+      --lg-surface-hover: linear-gradient(155deg, rgba(32, 64, 108, 0.58) 0%, rgba(10, 24, 46, 0.64) 52%, rgba(18, 58, 98, 0.56) 100%);
+      --lg-border: rgba(120, 242, 255, 0.36);
+      --lg-specular: inset 0 1.5px 1px rgba(190, 250, 255, 0.42), inset 0 -1px 1px rgba(0, 0, 0, 0.45);
+      --lg-shadow: 0 16px 40px rgba(0, 4, 14, 0.65), 0 0 24px rgba(0, 229, 255, 0.14);
+      --lg-text: #ecfeff;
+      --lg-sub: rgba(186, 248, 255, 0.72);
+      --lg-active-bg: linear-gradient(180deg, rgba(0, 232, 255, 0.32) 0%, rgba(0, 150, 210, 0.28) 100%);
+      --lg-active-text: #7ef9ff;
     }
 
     * {
@@ -65,13 +60,12 @@
       height: 100%;
       overflow: hidden;
       background: #025896;
-      font-family: var(--font-body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      letter-spacing: -0.011em;
-      color: var(--aero-text);
+      letter-spacing: -0.012em;
+      color: var(--lg-text);
     }
 
     #viewport {
@@ -80,82 +74,73 @@
       z-index: 1;
     }
 
-    .font-display {
-      font-family: var(--font-display);
-      letter-spacing: -0.026em;
+    /* GPU-Light Liquid Glass Surface (Max 2 layers, crisp specular rim) */
+    .liquid-glass {
+      position: relative;
+      background: var(--lg-surface);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-shadow), var(--lg-specular);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      color: var(--lg-text);
+      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.18s ease, box-shadow 0.25s ease;
     }
 
-    h1, h2, h3 {
-      letter-spacing: -0.03em;
+    .liquid-pill {
+      background: var(--lg-surface);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-shadow), var(--lg-specular);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      color: var(--lg-text);
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
+    .liquid-pill:hover {
+      background: var(--lg-surface-hover);
+      transform: translateY(-1px);
     }
 
-    .aero-glass {
-      background: var(--aero-bg);
-      border: 1px solid var(--aero-border);
-      box-shadow: var(--aero-shadow);
-      backdrop-filter: blur(16px) saturate(145%);
-      -webkit-backdrop-filter: blur(16px) saturate(145%);
-      color: var(--aero-text);
-      transition: background 0.45s ease, border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+    .liquid-pill:active {
+      transform: scale(0.97);
     }
 
-    .aero-btn {
-      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(168,236,255,0.72) 48%, rgba(56,200,255,0.72) 50%, rgba(188,248,255,0.88) 100%);
-      border: 1px solid rgba(255,255,255,0.95);
-      box-shadow: 0 6px 18px rgba(0, 74, 148, 0.28), inset 0 1px 1px rgba(255,255,255,1);
-      color: #042544;
+    .liquid-cta {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(185, 242, 255, 0.84) 48%, rgba(88, 214, 255, 0.82) 52%, rgba(205, 250, 255, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 10px 28px rgba(0, 96, 184, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 1);
+      color: #032544;
       font-weight: 700;
-      transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.18s ease;
       cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
     }
 
-    .aero-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(0, 128, 224, 0.36), inset 0 1px 2px rgba(255,255,255,1);
+    .liquid-cta:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1.5px);
     }
 
-    .aero-btn:active {
-      transform: translateY(0px) scale(0.98);
+    .liquid-cta:active {
+      transform: scale(0.97);
     }
 
-    body.dark-aero .aero-btn {
-      background: linear-gradient(180deg, rgba(32, 92, 134, 0.88) 0%, rgba(8, 38, 66, 0.85) 48%, rgba(2, 18, 36, 0.94) 50%, rgba(12, 66, 98, 0.90) 100%);
-      border-color: rgba(70, 240, 255, 0.55);
-      color: #e8fcff;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 230, 255, 0.2), inset 0 1px 1px rgba(170, 248, 255, 0.38);
-    }
-
-    .dock-btn {
-      background: var(--aero-pill-bg);
+    .dock-item {
+      color: var(--lg-text);
       border: 1px solid transparent;
-      color: var(--aero-text);
-      transition: all 0.18s ease;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
 
-    .dock-btn:hover {
-      background: rgba(0, 178, 255, 0.2);
-      border-color: var(--aero-border);
-      transform: translateY(-1px);
+    .dock-item:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
-    .dock-btn.active-zone {
-      background: linear-gradient(180deg, #5ce6ff 0%, #0095eb 52%, #0077cc 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 4px 14px rgba(0, 149, 235, 0.42), inset 0 1px 1px rgba(255,255,255,0.75);
-    }
-
-    body.dark-aero .dock-btn.active-zone {
-      background: linear-gradient(180deg, #00e5ff 0%, #008eb3 52%, #006680 100%);
-      color: #001420;
-      border-color: rgba(160, 252, 255, 0.85);
-      box-shadow: 0 0 16px rgba(0, 229, 255, 0.5);
+    .dock-item.active {
+      background: var(--lg-active-bg);
+      color: var(--lg-active-text);
+      border-color: var(--lg-border);
+      box-shadow: 0 4px 14px rgba(0, 80, 160, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.75);
     }
 
     #crosshair {
@@ -163,345 +148,279 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 9999px;
-      border: 2px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 0 8px rgba(0, 180, 255, 0.65);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 2px rgba(0, 60, 120, 0.25), 0 0 10px rgba(0, 210, 255, 0.6);
       pointer-events: none;
       z-index: 15;
-      transition: transform 0.15s ease, width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
-    #crosshair.active-target {
-      width: 18px;
-      height: 18px;
-      border-color: #76ff03;
-      box-shadow: 0 0 12px rgba(118, 255, 3, 0.8);
+    #crosshair.ready {
+      width: 16px;
+      height: 16px;
+      background: transparent;
+      border: 2px solid #76ff03;
+      box-shadow: 0 0 12px rgba(118, 255, 3, 0.85);
     }
 
-    #crosshair.archery-reticle {
-      width: 28px;
-      height: 28px;
-      border-width: 2px;
-      border-color: #ffea00;
-      box-shadow: 0 0 12px rgba(255, 234, 0, 0.75);
+    #crosshair.bow {
+      width: 26px;
+      height: 26px;
+      background: transparent;
+      border: 2px solid #ffd600;
+      box-shadow: 0 0 12px rgba(255, 214, 0, 0.8);
     }
 
-    .meter-track {
-      background: rgba(0, 24, 48, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    .track {
+      background: rgba(0, 20, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.3);
     }
 
-    .meter-fill {
-      background: linear-gradient(90deg, #00e5ff 0%, #76ff03 65%, #ffd600 100%);
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.8);
+    @keyframes floatPill {
+      0%, 100% { transform: translate(-50%, 0px); }
+      50% { transform: translate(-50%, -4px); }
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .float-slow {
-      animation: floatSlow 3.4s ease-in-out infinite;
+    .float-pill {
+      animation: floatPill 3.2s ease-in-out infinite;
     }
   </style>
 </head>
 <body>
-  <!-- 3D WebGL Viewport -->
   <div id="viewport"></div>
-
-  <!-- Center Crosshair -->
   <div id="crosshair" class="hidden"></div>
 
-  <!-- Error Fallback Box (Only shown if WebGL fails) -->
   <div id="error-box" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-950/90 text-white">
-    <div class="max-w-lg w-full rounded-2xl border border-cyan-400/40 bg-slate-900 p-6 shadow-2xl">
-      <h2 class="text-xl font-bold text-cyan-300 mb-2">3D Renderer Notice</h2>
-      <p id="error-msg" class="text-sm text-slate-200 leading-relaxed mb-4"></p>
-      <button onclick="location.reload()" class="aero-btn px-4 py-2 rounded-xl text-sm">Reload Experience</button>
+    <div class="max-w-md w-full rounded-3xl border border-cyan-400/40 bg-slate-900 p-6">
+      <div class="text-lg font-bold text-cyan-300 mb-2">Renderer Error</div>
+      <p id="error-msg" class="text-sm text-slate-200 mb-4"></p>
+      <button onclick="location.reload()" class="liquid-cta px-5 py-2.5 rounded-2xl text-sm">Reload</button>
     </div>
   </div>
 
-  <!-- START SCREEN OVERLAY (Live 3D Resort Orbit visible behind) -->
-  <div id="start-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 sm:p-6 bg-sky-950/25 backdrop-blur-[4px]">
-    <div class="aero-glass max-w-2xl w-full rounded-3xl p-6 sm:p-9 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase mb-4 bg-white/70 text-sky-800 border border-white/90 shadow-sm">
-        <i class="ph-bold ph-sparkle text-cyan-600"></i>
-        <span>Frutiger Aero Interactive 3D Resort</span>
+  <!-- MINIMAL LIQUID GLASS START OVERLAY -->
+  <div id="start-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-sky-950/15 backdrop-blur-[3px]">
+    <div class="liquid-glass max-w-md w-full rounded-[32px] p-7 sm:p-9 text-center">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl flex items-center justify-center bg-gradient-to-br from-cyan-300/60 to-emerald-300/60 border border-white/80 shadow-inner">
+        <i class="ph-fill ph-planet text-2xl text-sky-900"></i>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight mb-3 text-slate-900">
-        Wuhu Aero Resort &amp; Eco-Mall
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-6 text-slate-900">
+        AeroTerra
       </h1>
-      <p class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto leading-relaxed mb-6 font-medium">
-        Explore five interconnected Frutiger Aero realms: the sunlit Grand Atrium, a 12-lane Dark Frutiger Aero Bowling Hall, an underwater Reef Aquarium Tunnel, rolling Windows Bliss green hills, and the Marina Cruiser Bay.
-      </p>
 
-      <!-- 4 Playable Activities Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7 text-left">
-        <div class="rounded-2xl p-3 bg-white/60 border border-white/85">
-          <div class="flex items-center gap-1.5 text-sky-700 font-bold text-xs mb-1">
-            <i class="ph-bold ph-bowling-ball text-base"></i> Bowling
-          </div>
-          <p class="text-[11px] text-slate-600 leading-snug">12 Dark Aero lanes, oil-hook physics &amp; 10 frames.</p>
-        </div>
-        <div class="rounded-2xl p-3 bg-white/60 border border-white/85">
-          <div class="flex items-center gap-1.5 text-sky-700 font-bold text-xs mb-1">
-            <i class="ph-bold ph-ping-pong text-base"></i> Table Tennis
-          </div>
-          <p class="text-[11px] text-slate-600 leading-snug">Live 3D rally vs. Matt with spin &amp; Flame Smash.</p>
-        </div>
-        <div class="rounded-2xl p-3 bg-white/60 border border-white/85">
-          <div class="flex items-center gap-1.5 text-sky-700 font-bold text-xs mb-1">
-            <i class="ph-bold ph-target text-base"></i> Archery
-          </div>
-          <p class="text-[11px] text-slate-600 leading-snug">3 Bliss Hill stages, live wind physics &amp; bonus fruit.</p>
-        </div>
-        <div class="rounded-2xl p-3 bg-white/60 border border-white/85">
-          <div class="flex items-center gap-1.5 text-sky-700 font-bold text-xs mb-1">
-            <i class="ph-bold ph-boat text-base"></i> Cruiser
-          </div>
-          <p class="text-[11px] text-slate-600 leading-snug">8-ring slalom around Maka Wuhu Volcano Bay.</p>
-        </div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button id="btn-enter-resort" class="aero-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl text-base inline-flex items-center justify-center gap-2.5">
-          <i class="ph-bold ph-compass text-lg"></i>
-          <span>Enter Resort</span>
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-enter" class="liquid-cta w-full py-3.5 rounded-2xl text-base flex items-center justify-center gap-2">
+          <i class="ph-bold ph-play"></i>
+          <span>Enter</span>
         </button>
-        <button id="btn-enter-bowling" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl text-sm font-semibold bg-slate-900/90 text-cyan-200 border border-cyan-400/40 hover:bg-slate-900 transition cursor-pointer inline-flex items-center justify-center gap-2">
-          <i class="ph-bold ph-moon-stars text-cyan-300"></i>
-          <span>Jump to Dark Bowling Hall</span>
-        </button>
-      </div>
-
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-600">
-        <span><strong class="text-slate-800">WASD / Arrows</strong> Move</span>
-        <span><strong class="text-slate-800">Mouse / Drag</strong> Look</span>
-        <span><strong class="text-slate-800">E / Click</strong> Play &amp; Interact</span>
-        <span><strong class="text-slate-800">1–6</strong> Fast Travel</span>
+        <div class="grid grid-cols-4 gap-2 pt-1">
+          <button data-start-zone="bowling" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1" title="Bowling">
+            <i class="ph-bold ph-bowling-ball text-base"></i>
+            <span>Lanes</span>
+          </button>
+          <button data-start-zone="aquarium" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1" title="Aquarium">
+            <i class="ph-bold ph-fish-simple text-base"></i>
+            <span>Reef</span>
+          </button>
+          <button data-start-zone="bliss" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1" title="Archery">
+            <i class="ph-bold ph-target text-base"></i>
+            <span>Hills</span>
+          </button>
+          <button data-start-zone="marina" class="liquid-pill py-2.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-1" title="Marina">
+            <i class="ph-bold ph-boat text-base"></i>
+            <span>Bay</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MAIN HUD (Visible while exploring) -->
+  <!-- MINIMAL LIQUID GLASS EXPLORE HUD -->
   <div id="hud-layer" class="hidden fixed inset-0 z-20 pointer-events-none">
-    <!-- Top Left: Zone Compass Pill -->
-    <div class="fixed top-3 left-3 sm:top-5 sm:left-5 flex items-center gap-3 pointer-events-auto">
-      <div class="aero-glass rounded-2xl px-4 py-2.5 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center bg-cyan-500/15 border border-white/50 text-sky-600 dark:text-cyan-300">
-          <i id="zone-icon" class="ph-bold ph-buildings text-xl"></i>
-        </div>
-        <div>
-          <div id="zone-name" class="font-display font-bold text-sm sm:text-base leading-tight">Grand Aero Atrium</div>
-          <div id="zone-sub" class="text-[11px] sm:text-xs font-medium opacity-80 leading-tight mt-0.5">Sunlit Eco-Mall &amp; Bio-Fountain</div>
-        </div>
+    <!-- Top Left: Zone Badge -->
+    <div class="fixed top-4 left-4 pointer-events-auto">
+      <div class="liquid-glass rounded-full px-4 py-2 flex items-center gap-2.5">
+        <i id="zone-icon" class="ph-bold ph-buildings text-lg"></i>
+        <span id="zone-name" class="font-bold text-sm tracking-tight">Atrium</span>
       </div>
     </div>
 
-    <!-- Top Right: Audio, Graphics Quality, Controls & FPS -->
-    <div class="fixed top-3 right-3 sm:top-5 sm:right-5 flex items-center gap-2 pointer-events-auto">
-      <div class="aero-glass rounded-2xl px-3 py-2 text-xs font-semibold tabular hidden sm:flex items-center gap-1.5">
-        <i class="ph-bold ph-gauge text-cyan-500"></i>
-        <span id="fps-readout">60 FPS</span>
+    <!-- Top Right: Controls -->
+    <div class="fixed top-4 right-4 flex items-center gap-2 pointer-events-auto">
+      <div class="liquid-glass rounded-full px-3.5 py-2 text-xs font-semibold hidden sm:flex items-center gap-1.5">
+        <span id="fps-readout">60</span>
+        <span class="opacity-60">FPS</span>
       </div>
-      <button id="btn-audio" class="aero-glass rounded-2xl p-2.5 hover:scale-105 transition cursor-pointer" title="Toggle Ambient Audio">
-        <i id="audio-icon" class="ph-bold ph-speaker-high text-lg"></i>
+      <button id="btn-audio" class="liquid-pill rounded-full w-9 h-9 flex items-center justify-center" aria-label="Audio">
+        <i id="audio-icon" class="ph-bold ph-speaker-high text-base"></i>
       </button>
-      <button id="btn-quality" class="aero-glass rounded-2xl px-3 py-2 text-xs font-semibold hover:scale-105 transition cursor-pointer flex items-center gap-1.5" title="Cycle Graphics Quality">
-        <i class="ph-bold ph-sliders-horizontal text-base"></i>
-        <span id="quality-label">Balanced</span>
+      <button id="btn-quality" class="liquid-pill rounded-full px-3.5 h-9 text-xs font-semibold flex items-center gap-1.5">
+        <i class="ph-bold ph-sparkle text-sm"></i>
+        <span id="quality-label">High</span>
       </button>
-      <button id="btn-help" class="aero-glass rounded-2xl p-2.5 hover:scale-105 transition cursor-pointer" title="Controls & Help">
-        <i class="ph-bold ph-question text-lg"></i>
-      </button>
-    </div>
-
-    <!-- Context-Sensitive Interaction Prompt -->
-    <div id="interact-prompt" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 pointer-events-auto">
-      <button id="interact-btn" class="aero-glass float-slow rounded-full px-5 py-2.5 flex items-center gap-2.5 text-sm font-bold cursor-pointer">
-        <span class="px-2 py-0.5 rounded-md bg-cyan-500 text-white text-xs font-extrabold">E</span>
-        <span id="interact-label">Interact</span>
+      <button id="btn-help" class="liquid-pill rounded-full w-9 h-9 flex items-center justify-center" aria-label="Controls">
+        <i class="ph-bold ph-keyboard text-base"></i>
       </button>
     </div>
 
-    <!-- Toast Notification Banner -->
-    <div id="toast-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 aero-glass rounded-full px-5 py-2 text-xs sm:text-sm font-bold tracking-tight">
-      Welcome to Wuhu Aero Resort
+    <!-- Context Action Pill -->
+    <div id="interact-prompt" class="hidden fixed bottom-20 left-1/2 float-pill pointer-events-auto">
+      <button id="interact-btn" class="liquid-glass rounded-full px-5 py-2.5 flex items-center gap-2.5 text-sm font-bold cursor-pointer">
+        <span class="w-5 h-5 rounded-full bg-cyan-500 text-white text-[11px] font-extrabold flex items-center justify-center">E</span>
+        <span id="interact-label">Play</span>
+      </button>
     </div>
 
-    <!-- Bottom Center: Quick-Travel Zone Dock (Keys 1-6) -->
-    <div id="zone-dock" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 aero-glass rounded-2xl p-1.5 flex items-center gap-1 pointer-events-auto max-w-[96vw] overflow-x-auto">
-      <button data-warp="atrium" class="dock-btn active-zone rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-buildings"></i><span>1. Atrium</span>
+    <!-- Toast Pill -->
+    <div id="toast-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 liquid-glass rounded-full px-4 py-1.5 text-xs font-bold">
+      AeroTerra
+    </div>
+
+    <!-- Bottom Liquid Glass Zone Dock -->
+    <div id="zone-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 liquid-glass rounded-full p-1.5 flex items-center gap-1 pointer-events-auto max-w-[95vw] overflow-x-auto">
+      <button data-warp="atrium" class="dock-item active rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <i class="ph-bold ph-buildings"></i><span>Atrium</span>
       </button>
-      <button data-warp="bowling" class="dock-btn rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-bowling-ball"></i><span>2. Dark Lanes</span>
+      <button data-warp="bowling" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <i class="ph-bold ph-bowling-ball"></i><span>Lanes</span>
       </button>
-      <button data-warp="aquarium" class="dock-btn rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-fish-simple"></i><span>3. Aquarium</span>
+      <button data-warp="aquarium" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <i class="ph-bold ph-fish-simple"></i><span>Reef</span>
       </button>
-      <button data-warp="bliss" class="dock-btn rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-mountains"></i><span>4. Bliss Hills</span>
+      <button data-warp="bliss" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <i class="ph-bold ph-mountains"></i><span>Hills</span>
       </button>
-      <button data-warp="terrace" class="dock-btn rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-ping-pong"></i><span>5. Terrace</span>
+      <button data-warp="terrace" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <i class="ph-bold ph-ping-pong"></i><span>Court</span>
       </button>
-      <button data-warp="marina" class="dock-btn rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-        <i class="ph-bold ph-boat"></i><span>6. Marina</span>
+      <button data-warp="marina" class="dock-item rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <i class="ph-bold ph-boat"></i><span>Bay</span>
       </button>
     </div>
   </div>
 
-  <!-- MINIGAME HUD OVERLAYS -->
-  <!-- 1. Midnight Aurora Bowling HUD -->
-  <div id="hud-bowling" class="hidden fixed inset-x-0 bottom-5 z-30 flex flex-col items-center gap-2.5 px-4 pointer-events-none">
-    <div class="aero-glass rounded-2xl px-5 py-3 w-full max-w-2xl pointer-events-auto">
-      <div class="flex items-center justify-between gap-3 mb-2">
-        <div class="flex items-center gap-2">
-          <i class="ph-bold ph-bowling-ball text-cyan-300 text-lg"></i>
-          <span class="font-display font-bold text-sm">Midnight Aurora Bowling — Lane 06</span>
+  <!-- 1. BOWLING HUD -->
+  <div id="hud-bowling" class="hidden fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 pointer-events-none">
+    <div class="liquid-glass rounded-3xl p-4 w-full max-w-2xl pointer-events-auto">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <i class="ph-bold ph-bowling-ball text-cyan-300 text-base"></i>
+          <span>Lane 06</span>
+          <span class="opacity-60">• A/D Aim • Q/E Spin • Hold Space/Click</span>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="bowl-status" class="text-xs font-semibold text-lime-300">A/D Aim • Q/E Spin • Hold SPACE/Click to Roll</span>
-          <button id="btn-exit-bowling" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">Exit [ESC]</button>
-        </div>
+        <button id="btn-exit-bowling" class="liquid-pill px-3 py-1 rounded-full text-xs font-bold">Exit</button>
       </div>
-      <div id="bowl-frames" class="grid grid-cols-10 gap-1 text-center text-[11px] mb-2.5"></div>
-      <div class="grid grid-cols-3 gap-3 items-center text-xs">
+      <div id="bowl-frames" class="grid grid-cols-10 gap-1 text-center text-[11px] mb-3"></div>
+      <div class="grid grid-cols-3 gap-3 text-xs">
         <div>
-          <div class="flex justify-between font-semibold mb-1"><span>Lane Offset</span><span id="bowl-offset-val">0.00m</span></div>
-          <div class="meter-track h-2.5 rounded-full overflow-hidden"><div id="bowl-offset-bar" class="h-full bg-cyan-400" style="width:50%"></div></div>
+          <div class="flex justify-between font-semibold mb-1"><span class="opacity-75">Pos</span><span id="bowl-offset-val">0.00</span></div>
+          <div class="track h-2 rounded-full overflow-hidden"><div id="bowl-offset-bar" class="h-full bg-cyan-400" style="width:50%"></div></div>
         </div>
         <div>
-          <div class="flex justify-between font-semibold mb-1"><span>Hook Spin</span><span id="bowl-spin-val">0%</span></div>
-          <div class="meter-track h-2.5 rounded-full overflow-hidden"><div id="bowl-spin-bar" class="h-full bg-emerald-400" style="width:50%"></div></div>
+          <div class="flex justify-between font-semibold mb-1"><span class="opacity-75">Spin</span><span id="bowl-spin-val">0%</span></div>
+          <div class="track h-2 rounded-full overflow-hidden"><div id="bowl-spin-bar" class="h-full bg-emerald-400" style="width:50%"></div></div>
         </div>
         <div>
-          <div class="flex justify-between font-semibold mb-1"><span>Power</span><span id="bowl-power-val">0%</span></div>
-          <div class="meter-track h-2.5 rounded-full overflow-hidden"><div id="bowl-power-bar" class="meter-fill h-full" style="width:0%"></div></div>
+          <div class="flex justify-between font-semibold mb-1"><span class="opacity-75">Power</span><span id="bowl-power-val">0%</span></div>
+          <div class="track h-2 rounded-full overflow-hidden"><div id="bowl-power-bar" class="h-full bg-gradient-to-r from-cyan-400 via-lime-400 to-amber-300" style="width:0%"></div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. Resort Table Tennis HUD -->
-  <div id="hud-pingpong" class="hidden fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 pointer-events-none">
-    <div class="aero-glass rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-4 max-w-xl w-full pointer-events-auto">
-      <div class="flex items-center gap-4">
-        <div class="text-center">
-          <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">YOU</div>
-          <div id="pp-you" class="text-2xl font-extrabold tabular">0</div>
-        </div>
-        <div class="text-xs font-bold opacity-50">VS</div>
-        <div class="text-center">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-orange-600">MATT</div>
-          <div id="pp-matt" class="text-2xl font-extrabold tabular text-orange-600">0</div>
-        </div>
-      </div>
-      <div class="text-xs font-semibold">
-        <div id="pp-msg" class="text-sky-700 font-bold">Move mouse to return • Click for Flame Smash!</div>
-        <div class="opacity-75">First to 6 points wins</div>
-      </div>
-      <button id="btn-exit-pp" class="aero-btn px-3.5 py-1.5 rounded-xl text-xs">Exit [ESC]</button>
-    </div>
-  </div>
-
-  <!-- 3. Bliss Hill Archery HUD -->
-  <div id="hud-archery" class="hidden fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 pointer-events-none">
-    <div class="aero-glass rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-4 max-w-2xl w-full pointer-events-auto">
-      <div class="flex items-center gap-4">
-        <div>
-          <div class="text-[10px] font-bold uppercase opacity-70">Stage</div>
-          <div id="arch-stage" class="text-base font-extrabold">1 / 3 (30m)</div>
-        </div>
-        <div>
-          <div class="text-[10px] font-bold uppercase opacity-70">Score</div>
-          <div id="arch-score" class="text-base font-extrabold tabular text-sky-700">0</div>
-        </div>
-        <div>
-          <div class="text-[10px] font-bold uppercase opacity-70">Arrows</div>
-          <div id="arch-arrows" class="text-base font-extrabold tabular">3</div>
-        </div>
-        <div class="flex items-center gap-2 pl-2 border-l border-white/50">
-          <i id="arch-wind-arrow" class="ph-bold ph-arrow-right text-lg text-sky-600 transition-transform"></i>
-          <div>
-            <div class="text-[10px] font-bold uppercase opacity-70">Wind</div>
-            <div id="arch-wind-val" class="text-xs font-bold tabular">1.8 m/s</div>
-          </div>
-        </div>
-      </div>
+  <!-- 2. TABLE TENNIS HUD -->
+  <div id="hud-pingpong" class="hidden fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 pointer-events-none">
+    <div class="liquid-glass rounded-full px-5 py-2.5 flex items-center justify-between gap-5 max-w-md w-full pointer-events-auto">
       <div class="flex items-center gap-3">
-        <div class="w-24">
-          <div class="text-[10px] font-bold uppercase opacity-70 mb-0.5">Draw</div>
-          <div class="meter-track h-2 rounded-full overflow-hidden"><div id="arch-draw-bar" class="meter-fill h-full" style="width:0%"></div></div>
-        </div>
-        <button id="btn-exit-archery" class="aero-btn px-3.5 py-1.5 rounded-xl text-xs">Exit [ESC]</button>
+        <span class="text-xs font-bold opacity-70">YOU</span>
+        <span id="pp-you" class="text-xl font-extrabold">0</span>
+        <span class="opacity-40">:</span>
+        <span id="pp-matt" class="text-xl font-extrabold text-orange-500">0</span>
+        <span class="text-xs font-bold text-orange-500">MATT</span>
+      </div>
+      <span id="pp-msg" class="text-xs font-semibold opacity-80">Click Smash</span>
+      <button id="btn-exit-pp" class="liquid-pill px-3.5 py-1 rounded-full text-xs font-bold">Exit</button>
+    </div>
+  </div>
+
+  <!-- 3. ARCHERY HUD -->
+  <div id="hud-archery" class="hidden fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 pointer-events-none">
+    <div class="liquid-glass rounded-full px-5 py-2.5 flex items-center justify-between gap-4 max-w-xl w-full pointer-events-auto text-xs font-bold">
+      <div class="flex items-center gap-4">
+        <span id="arch-stage">1/3 • 30m</span>
+        <span><span class="opacity-65">PTS</span> <span id="arch-score" class="text-sm font-extrabold">0</span></span>
+        <span><span class="opacity-65">ARROWS</span> <span id="arch-arrows" class="text-sm font-extrabold">3</span></span>
+        <span class="flex items-center gap-1">
+          <i id="arch-wind-arrow" class="ph-bold ph-arrow-right text-sm"></i>
+          <span id="arch-wind-val">1.8m/s</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <div class="track w-20 h-2 rounded-full overflow-hidden"><div id="arch-draw-bar" class="h-full bg-amber-400" style="width:0%"></div></div>
+        <button id="btn-exit-archery" class="liquid-pill px-3.5 py-1 rounded-full">Exit</button>
       </div>
     </div>
   </div>
 
-  <!-- 4. Marina Cruiser Boat HUD -->
-  <div id="hud-boat" class="hidden fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 pointer-events-none">
-    <div class="aero-glass rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-4 max-w-2xl w-full pointer-events-auto">
-      <div class="flex items-center gap-5">
-        <div>
-          <div class="text-[10px] font-bold uppercase opacity-70">Rings</div>
-          <div id="boat-rings" class="text-lg font-extrabold tabular">0 / 8</div>
-        </div>
-        <div>
-          <div class="text-[10px] font-bold uppercase opacity-70">Speed</div>
-          <div id="boat-speed" class="text-lg font-extrabold tabular text-sky-700">0 kt</div>
-        </div>
-        <div>
-          <div class="text-[10px] font-bold uppercase opacity-70">Time</div>
-          <div id="boat-time" class="text-lg font-extrabold tabular">0.0s</div>
-        </div>
+  <!-- 4. BOAT HUD -->
+  <div id="hud-boat" class="hidden fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 pointer-events-none">
+    <div class="liquid-glass rounded-full px-5 py-2.5 flex items-center justify-between gap-5 max-w-lg w-full pointer-events-auto text-xs font-bold">
+      <div class="flex items-center gap-4">
+        <span><span class="opacity-65">RINGS</span> <span id="boat-rings" class="text-sm font-extrabold">0/8</span></span>
+        <span id="boat-speed" class="text-sm font-extrabold">0 kt</span>
+        <span id="boat-time" class="opacity-80">0.0s</span>
       </div>
-      <div class="text-xs font-semibold opacity-80">W/S Throttle • A/D Steer • SHIFT Boost</div>
-      <button id="btn-exit-boat" class="aero-btn px-3.5 py-1.5 rounded-xl text-xs">Dock [ESC]</button>
+      <button id="btn-exit-boat" class="liquid-pill px-3.5 py-1 rounded-full">Dock</button>
     </div>
   </div>
 
-  <!-- Help Modal -->
-  <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-sm">
-    <div class="aero-glass max-w-md w-full rounded-3xl p-6">
+  <!-- COMPACT CONTROLS MODAL -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/35 backdrop-blur-sm">
+    <div class="liquid-glass max-w-sm w-full rounded-3xl p-6">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="font-display font-bold text-lg flex items-center gap-2">
-          <i class="ph-bold ph-game-controller text-cyan-500"></i> Resort Controls
-        </h2>
-        <button id="btn-close-help" class="p-1.5 rounded-xl hover:bg-black/10 cursor-pointer">
-          <i class="ph-bold ph-x text-lg"></i>
+        <span class="font-bold text-base">Controls</span>
+        <button id="btn-close-help" class="liquid-pill w-8 h-8 rounded-full flex items-center justify-center">
+          <i class="ph-bold ph-x"></i>
         </button>
       </div>
-      <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
-        <p><strong>Move:</strong> <kbd class="px-1.5 py-0.5 rounded bg-black/10 font-bold">W A S D</kbd> or Arrow keys. Hold <kbd class="px-1.5 py-0.5 rounded bg-black/10 font-bold">Shift</kbd> to jog, <kbd class="px-1.5 py-0.5 rounded bg-black/10 font-bold">Space</kbd> to jump.</p>
-        <p><strong>Look Around:</strong> Click the canvas to lock cursor, or simply click-and-drag anywhere to look around smoothly.</p>
-        <p><strong>Interact / Play Minigames:</strong> Walk up to Lane 06, Table Tennis, Archery Range, Marina Boat, or the Glass Elevator and press <kbd class="px-1.5 py-0.5 rounded bg-black/10 font-bold">E</kbd> (or click the floating prompt).</p>
-        <p><strong>Fast Travel:</strong> Press keys <kbd class="px-1.5 py-0.5 rounded bg-black/10 font-bold">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-black/10 font-bold">6</kbd> or click the bottom dock.</p>
+      <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold">
+        <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
+          <div class="opacity-65 mb-0.5">Move</div>
+          <div>WASD / Arrows</div>
+        </div>
+        <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
+          <div class="opacity-65 mb-0.5">Look</div>
+          <div>Mouse / Drag</div>
+        </div>
+        <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
+          <div class="opacity-65 mb-0.5">Interact</div>
+          <div>E / Click</div>
+        </div>
+        <div class="rounded-2xl p-3 bg-white/20 border border-white/30">
+          <div class="opacity-65 mb-0.5">Fast Travel</div>
+          <div>Keys 1 – 6</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MAIN 3D ENGINE MODULE -->
   <script type="module">
     import * as THREE from 'three';
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
     function showFatalError(msg) {
-      const box = document.getElementById('error-box');
-      const el = document.getElementById('error-msg');
-      el.textContent = msg;
-      box.classList.remove('hidden');
+      document.getElementById('error-msg').textContent = msg;
+      document.getElementById('error-box').classList.remove('hidden');
     }
 
     try {
       // =========================================================================
-      // 1. AUDIO ENGINE (GENERATIVE FRUTIGER AERO & DARK AERO SYNTH)
+      // 1. GENERATIVE FRUTIGER AERO & DARK AERO SYNTH AUDIO
       // =========================================================================
       class AeroAudio {
         constructor() {
@@ -520,23 +439,21 @@
           if (!AC) return;
           this.ctx = new AC();
           this.master = this.ctx.createGain();
-          this.master.gain.value = 0.16;
+          this.master.gain.value = 0.14;
           this.master.connect(this.ctx.destination);
           this.startAmbience();
         }
         toggle() {
           this.enabled = !this.enabled;
           if (this.master && this.ctx) {
-            this.master.gain.setTargetAtTime(this.enabled ? 0.16 : 0.0, this.ctx.currentTime, 0.08);
+            this.master.gain.setTargetAtTime(this.enabled ? 0.14 : 0.0, this.ctx.currentTime, 0.08);
           }
           document.getElementById('audio-icon').className = this.enabled
-            ? 'ph-bold ph-speaker-high text-lg'
-            : 'ph-bold ph-speaker-slash text-lg';
+            ? 'ph-bold ph-speaker-high text-base'
+            : 'ph-bold ph-speaker-slash text-base';
         }
-        setZone(z) {
-          this.zone = z;
-        }
-        playTone(freq, dur = 0.25, type = 'sine', vol = 0.22, slideTo = null) {
+        setZone(z) { this.zone = z; }
+        playTone(freq, dur = 0.24, type = 'sine', vol = 0.2, slideTo = null) {
           if (!this.ctx || !this.enabled) return;
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
@@ -553,13 +470,11 @@
           osc.stop(now + dur + 0.03);
         }
         playChime(notes = [523.25, 659.25, 783.99, 1046.5]) {
-          notes.forEach((n, i) => setTimeout(() => this.playTone(n, 0.42, 'triangle', 0.18), i * 80));
+          notes.forEach((n, i) => setTimeout(() => this.playTone(n, 0.38, 'triangle', 0.16), i * 75));
         }
-        playHit() {
-          this.playTone(320, 0.08, 'triangle', 0.28, 180);
-        }
+        playHit() { this.playTone(340, 0.07, 'triangle', 0.25, 190); }
         playPinCrash() {
-          [210, 340, 480, 620].forEach((f, i) => setTimeout(() => this.playTone(f, 0.14, 'square', 0.12, f * 0.6), i * 22));
+          [220, 360, 510, 640].forEach((f, i) => setTimeout(() => this.playTone(f, 0.13, 'square', 0.11, f * 0.62), i * 20));
         }
         startAmbience() {
           if (this.timer) return;
@@ -580,15 +495,15 @@
             const isDark = this.zone === 'bowling' || this.zone === 'aquarium';
             const chord = (isDark ? darkChords : lightChords)[this.step % 4];
             const note = chord[Math.floor(Math.random() * chord.length)] * (isDark ? 1 : 2);
-            this.playTone(note, 1.8, isDark ? 'sine' : 'triangle', 0.06);
+            this.playTone(note, 1.7, isDark ? 'sine' : 'triangle', 0.055);
             this.step++;
-          }, 1950);
+          }, 1900);
         }
       }
       const audio = new AeroAudio();
 
       // =========================================================================
-      // 2. RENDERER, SCENE, CAMERA & HIGH-CRAFT PROCEDURAL PBR TEXTURE STUDIO
+      // 2. RENDERER, SCENE, CAMERA & HIGH-DETAIL PROCEDURAL PBR TEXTURES
       // =========================================================================
       const viewport = document.getElementById('viewport');
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -602,9 +517,9 @@
 
       const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x9beeff, 0.0018);
+      scene.fog = new THREE.FogExp2(0x9beeff, 0.0014);
 
-      const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.25, 620);
+      const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.25, 860);
       camera.position.set(0, 1.75, 16);
 
       const TextureStudio = {
@@ -633,12 +548,11 @@
               const bl = sample(x - 1, y + 1), b = sample(x, y + 1), br = sample(x + 1, y + 1);
               const dx = (tr + 2 * r + br - (tl + 2 * l + bl)) * strength;
               const dy = (bl + 2 * b + br - (tl + 2 * t + tr)) * strength;
-              const nz = 1.0;
-              const invLen = 1 / Math.hypot(dx, dy, nz);
+              const invLen = 1 / Math.hypot(dx, dy, 1.0);
               const idx = (y * w + x) * 4;
               dst[idx] = Math.round((-dx * invLen * 0.5 + 0.5) * 255);
               dst[idx + 1] = Math.round((-dy * invLen * 0.5 + 0.5) * 255);
-              dst[idx + 2] = Math.round((nz * invLen * 0.5 + 0.5) * 255);
+              dst[idx + 2] = Math.round((invLen * 0.5 + 0.5) * 255);
               dst[idx + 3] = 255;
             }
           }
@@ -651,23 +565,24 @@
           c.width = 1024; c.height = 512;
           const ctx = c.getContext('2d');
           const g = ctx.createLinearGradient(0, 0, 0, 512);
-          g.addColorStop(0.0, '#0052cc');
-          g.addColorStop(0.25, '#00b8ff');
-          g.addColorStop(0.47, '#bff6ff');
-          g.addColorStop(0.51, '#6ce65c');
-          g.addColorStop(0.76, '#2da842');
-          g.addColorStop(1.0, '#00355a');
+          g.addColorStop(0.0, '#004ec4');
+          g.addColorStop(0.24, '#00b4ff');
+          g.addColorStop(0.47, '#c8f8ff');
+          g.addColorStop(0.51, '#68e358');
+          g.addColorStop(0.76, '#2ba43f');
+          g.addColorStop(1.0, '#003256');
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, 1024, 512);
 
-          for (let i = 0; i < 48; i++) {
-            const cx = (i / 48) * 1024 + (Math.random() - 0.5) * 38;
-            const cy = 148 + Math.random() * 82;
-            const rx = 46 + Math.random() * 74;
-            const ry = 18 + Math.random() * 24;
-            const cg = ctx.createRadialGradient(cx, cy - ry * 0.35, 4, cx, cy, rx);
-            cg.addColorStop(0, 'rgba(255,255,255,0.96)');
-            cg.addColorStop(0.55, 'rgba(235,250,255,0.48)');
+          // Crisp sunlit cumulus clouds (Windows XP Bliss style)
+          for (let i = 0; i < 42; i++) {
+            const cx = (i / 42) * 1024 + (Math.random() - 0.5) * 32;
+            const cy = 142 + Math.random() * 80;
+            const rx = 52 + Math.random() * 76;
+            const ry = 20 + Math.random() * 24;
+            const cg = ctx.createRadialGradient(cx, cy - ry * 0.35, 5, cx, cy, rx);
+            cg.addColorStop(0, 'rgba(255,255,255,0.98)');
+            cg.addColorStop(0.55, 'rgba(235,251,255,0.52)');
             cg.addColorStop(1, 'rgba(255,255,255,0)');
             ctx.fillStyle = cg;
             ctx.beginPath();
@@ -675,14 +590,14 @@
             ctx.fill();
           }
 
-          const sg = ctx.createRadialGradient(740, 118, 6, 740, 118, 150);
+          const sg = ctx.createRadialGradient(740, 118, 6, 740, 118, 160);
           sg.addColorStop(0, '#ffffff');
-          sg.addColorStop(0.2, 'rgba(255,255,220,0.95)');
-          sg.addColorStop(0.5, 'rgba(155,245,255,0.36)');
+          sg.addColorStop(0.22, 'rgba(255,255,225,0.96)');
+          sg.addColorStop(0.52, 'rgba(155,245,255,0.38)');
           sg.addColorStop(1, 'rgba(255,255,255,0)');
           ctx.fillStyle = sg;
           ctx.beginPath();
-          ctx.arc(740, 118, 150, 0, Math.PI * 2);
+          ctx.arc(740, 118, 160, 0, Math.PI * 2);
           ctx.fill();
 
           const tex = new THREE.CanvasTexture(c);
@@ -705,9 +620,9 @@
           ctx.fillRect(0, 0, 1024, 512);
 
           const bands = [
-            { y: 170, col1: 'rgba(0, 255, 190, 0.55)', col2: 'rgba(0, 160, 255, 0.0)', h: 95 },
-            { y: 215, col1: 'rgba(0, 220, 255, 0.58)', col2: 'rgba(20, 80, 255, 0.0)', h: 115 },
-            { y: 260, col1: 'rgba(65, 255, 110, 0.34)', col2: 'rgba(0, 200, 255, 0.0)', h: 85 }
+            { y: 170, col1: 'rgba(0, 255, 190, 0.58)', col2: 'rgba(0, 160, 255, 0.0)', h: 95 },
+            { y: 215, col1: 'rgba(0, 224, 255, 0.62)', col2: 'rgba(20, 80, 255, 0.0)', h: 115 },
+            { y: 260, col1: 'rgba(65, 255, 120, 0.36)', col2: 'rgba(0, 200, 255, 0.0)', h: 85 }
           ];
           bands.forEach((b, idx) => {
             for (let x = 0; x < 1024; x += 6) {
@@ -720,15 +635,6 @@
               ctx.fillRect(x, b.y + wave - b.h, 8, b.h * 2);
             }
           });
-
-          for (let i = 0; i < 60; i++) {
-            const bx = Math.random() * 1024, by = 40 + Math.random() * 240, r = 4 + Math.random() * 22;
-            const bg = ctx.createRadialGradient(bx, by, 1, bx, by, r);
-            bg.addColorStop(0, 'rgba(180, 252, 255, 0.45)');
-            bg.addColorStop(1, 'rgba(0, 180, 255, 0)');
-            ctx.fillStyle = bg;
-            ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill();
-          }
 
           const tex = new THREE.CanvasTexture(c);
           tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -743,32 +649,34 @@
           c.height = h.height = 512;
           const ctx = c.getContext('2d'), hCtx = h.getContext('2d');
 
-          ctx.fillStyle = '#3c9e1e'; ctx.fillRect(0, 0, 512, 512);
-          hCtx.fillStyle = '#606060'; hCtx.fillRect(0, 0, 512, 512);
+          ctx.fillStyle = '#3ca11d'; ctx.fillRect(0, 0, 512, 512);
+          hCtx.fillStyle = '#686868'; hCtx.fillRect(0, 0, 512, 512);
 
-          for (let i = 0; i < 120; i++) {
-            const x = Math.random() * 512, y = Math.random() * 512, r = 18 + Math.random() * 54;
+          // Organic meadow patches so large hillsides look lush and non-repetitive
+          for (let i = 0; i < 140; i++) {
+            const x = Math.random() * 512, y = Math.random() * 512, r = 18 + Math.random() * 56;
             const light = i % 2 === 0;
             const gr = ctx.createRadialGradient(x, y, 2, x, y, r);
-            gr.addColorStop(0, light ? 'rgba(166, 244, 62, 0.58)' : 'rgba(20, 96, 20, 0.52)');
-            gr.addColorStop(1, 'rgba(60, 158, 30, 0)');
+            gr.addColorStop(0, light ? 'rgba(168, 246, 62, 0.56)' : 'rgba(22, 98, 22, 0.48)');
+            gr.addColorStop(1, 'rgba(60, 161, 29, 0)');
             ctx.fillStyle = gr;
             ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
 
             const hg = hCtx.createRadialGradient(x, y, 2, x, y, r);
             hg.addColorStop(0, light ? '#d8d8d8' : '#262626');
-            hg.addColorStop(1, 'rgba(96, 96, 96, 0)');
+            hg.addColorStop(1, 'rgba(104, 104, 104, 0)');
             hCtx.fillStyle = hg;
             hCtx.beginPath(); hCtx.arc(x, y, r, 0, Math.PI * 2); hCtx.fill();
           }
 
+          // Dense multi-tone grass blades
           const greens = ['#8cf238', '#62d422', '#267818', '#b8ff52', '#1d5e14'];
-          for (let i = 0; i < 4200; i++) {
+          for (let i = 0; i < 5200; i++) {
             const x = Math.random() * 512, y = Math.random() * 512;
             const len = 8 + Math.random() * 18;
             const tilt = (Math.random() - 0.5) * 9;
             ctx.strokeStyle = greens[i % greens.length];
-            ctx.lineWidth = 2.2;
+            ctx.lineWidth = 2.1;
             ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + tilt, y - len); ctx.stroke();
 
             hCtx.strokeStyle = i % 2 === 0 ? '#f0f0f0' : '#202020';
@@ -776,15 +684,16 @@
             hCtx.beginPath(); hCtx.moveTo(x, y); hCtx.lineTo(x + tilt, y - len); hCtx.stroke();
           }
 
-          for (let i = 0; i < 160; i++) {
+          // Wildflower flecks
+          for (let i = 0; i < 180; i++) {
             const fx = Math.random() * 512, fy = Math.random() * 512;
             ctx.fillStyle = i % 3 === 0 ? '#fff59d' : '#ffffff';
-            ctx.beginPath(); ctx.arc(fx, fy, 2.4, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(fx, fy, 2.3, 0, Math.PI * 2); ctx.fill();
           }
 
           return {
-            map: this.configure(new THREE.CanvasTexture(c), 26, 26, true),
-            normal: this.createNormalFromHeight(h, 2.8, 26, 26)
+            map: this.configure(new THREE.CanvasTexture(c), 42, 42, true),
+            normal: this.createNormalFromHeight(h, 2.8, 42, 42)
           };
         },
 
@@ -796,20 +705,20 @@
           c.height = h.height = r.height = 512;
           const ctx = c.getContext('2d'), hCtx = h.getContext('2d'), rCtx = r.getContext('2d');
 
-          ctx.fillStyle = '#e4f5fb'; ctx.fillRect(0, 0, 512, 512);
+          ctx.fillStyle = '#e6f6fc'; ctx.fillRect(0, 0, 512, 512);
           hCtx.fillStyle = '#dcdcdc'; hCtx.fillRect(0, 0, 512, 512);
-          rCtx.fillStyle = '#303030'; rCtx.fillRect(0, 0, 512, 512);
+          rCtx.fillStyle = '#2c2c2c'; rCtx.fillRect(0, 0, 512, 512);
 
           for (let ty = 0; ty < 4; ty++) {
             for (let tx = 0; tx < 4; tx++) {
-              ctx.fillStyle = (tx + ty) % 2 === 0 ? 'rgba(255,255,255,0.45)' : 'rgba(170,226,246,0.28)';
+              ctx.fillStyle = (tx + ty) % 2 === 0 ? 'rgba(255,255,255,0.48)' : 'rgba(170,226,246,0.28)';
               ctx.fillRect(tx * 128, ty * 128, 128, 128);
             }
           }
 
-          for (let v = 0; v < 22; v++) {
-            ctx.strokeStyle = v % 2 === 0 ? 'rgba(0, 148, 198, 0.34)' : 'rgba(38, 196, 178, 0.36)';
-            ctx.lineWidth = 2.5 + Math.random() * 5.5;
+          for (let v = 0; v < 24; v++) {
+            ctx.strokeStyle = v % 2 === 0 ? 'rgba(0, 148, 198, 0.32)' : 'rgba(38, 196, 178, 0.34)';
+            ctx.lineWidth = 2.5 + Math.random() * 5;
             ctx.beginPath();
             let vx = Math.random() * 512, vy = Math.random() * 512;
             ctx.moveTo(vx, vy);
@@ -822,7 +731,7 @@
           }
 
           const chips = ['#66ccf0', '#4cdcb8', '#ffffff', '#2aa4d8', '#b8ecff'];
-          for (let i = 0; i < 520; i++) {
+          for (let i = 0; i < 540; i++) {
             ctx.fillStyle = chips[i % chips.length];
             ctx.beginPath();
             ctx.arc(Math.random() * 512, Math.random() * 512, 2.2 + Math.random() * 3.8, 0, Math.PI * 2);
@@ -840,9 +749,9 @@
           }
 
           return {
-            map: this.configure(new THREE.CanvasTexture(c), 12, 12, true),
-            normal: this.createNormalFromHeight(h, 2.2, 12, 12),
-            rough: this.configure(new THREE.CanvasTexture(r), 12, 12, false)
+            map: this.configure(new THREE.CanvasTexture(c), 14, 14, true),
+            normal: this.createNormalFromHeight(h, 2.2, 14, 14),
+            rough: this.configure(new THREE.CanvasTexture(r), 14, 14, false)
           };
         },
 
@@ -923,11 +832,11 @@
 
           ctx.fillStyle = '#030812'; ctx.fillRect(0, 0, 512, 512);
           hCtx.fillStyle = '#dcdcdc'; hCtx.fillRect(0, 0, 512, 512);
-          rCtx.fillStyle = '#141414'; rCtx.fillRect(0, 0, 512, 512);
+          rCtx.fillStyle = '#121212'; rCtx.fillRect(0, 0, 512, 512);
 
           for (let ty = 0; ty < 4; ty++) {
             for (let tx = 0; tx < 4; tx++) {
-              ctx.fillStyle = (tx + ty) % 2 === 0 ? '#061121' : '#030a16';
+              ctx.fillStyle = (tx + ty) % 2 === 0 ? '#061224' : '#030a16';
               ctx.fillRect(tx * 128, ty * 128, 128, 128);
             }
           }
@@ -968,7 +877,7 @@
 
           const bg = ctx.createLinearGradient(0, 0, 0, 512);
           bg.addColorStop(0, '#02060f');
-          bg.addColorStop(0.55, '#041224');
+          bg.addColorStop(0.55, '#041328');
           bg.addColorStop(1, '#020711');
           ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
           hCtx.fillStyle = '#909090'; hCtx.fillRect(0, 0, 512, 512);
@@ -991,12 +900,6 @@
             ctx.stroke();
           }
 
-          for (let i = 0; i < 18; i++) {
-            const bx = Math.random() * 512, by = Math.random() * 512, r = 8 + Math.random() * 24;
-            ctx.strokeStyle = 'rgba(110, 246, 255, 0.28)'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.stroke();
-          }
-
           return {
             map: this.configure(new THREE.CanvasTexture(c), 4, 1, true),
             normal: this.createNormalFromHeight(h, 2.0, 4, 1)
@@ -1015,7 +918,7 @@
           const boards = 39, bw = 256 / boards;
           for (let i = 0; i < boards; i++) {
             const s = ((i * 7) % 5) * 8 - 16;
-            ctx.fillStyle = `rgb(${198 + s}, ${144 + s}, ${82 + s})`;
+            ctx.fillStyle = `rgb(${204 + s}, ${148 + s}, ${84 + s})`;
             ctx.fillRect(i * bw, 0, bw, 1024);
             ctx.fillStyle = 'rgba(65, 32, 8, 0.34)';
             ctx.fillRect(i * bw, 0, 1.3, 1024);
@@ -1023,14 +926,16 @@
             hCtx.fillRect(i * bw, 0, 1.2, 1024);
           }
 
+          // Oiled front 62% mirror sheen vs dry hooked backend 38%
           const rg = rCtx.createLinearGradient(0, 1024, 0, 0);
-          rg.addColorStop(0.0, '#121212');
-          rg.addColorStop(0.62, '#1d1d1d');
-          rg.addColorStop(0.76, '#666666');
-          rg.addColorStop(1.0, '#7a7a7a');
+          rg.addColorStop(0.0, '#101010');
+          rg.addColorStop(0.62, '#1a1a1a');
+          rg.addColorStop(0.76, '#626262');
+          rg.addColorStop(1.0, '#787878');
           rCtx.fillStyle = rg;
           rCtx.fillRect(0, 0, 256, 1024);
 
+          // Foul line & target arrows
           ctx.fillStyle = '#00f5ff';
           ctx.fillRect(0, 860, 256, 12);
           ctx.fillStyle = '#00f0ff';
@@ -1039,6 +944,12 @@
             ctx.beginPath();
             ctx.moveTo(ax, ay - 22); ctx.lineTo(ax - 7, ay + 6); ctx.lineTo(ax + 7, ay + 6);
             ctx.closePath(); ctx.fill();
+          }
+          // Approach range dots
+          for (let d = 0; d < 7; d++) {
+            ctx.beginPath();
+            ctx.arc(32 + d * 32, 920, 4.5, 0, Math.PI * 2);
+            ctx.fill();
           }
           return {
             map: this.configure(new THREE.CanvasTexture(c), 1, 1, true),
@@ -1074,9 +985,9 @@
           const ctx = c.getContext('2d');
           ctx.clearRect(0, 0, 256, 256);
           const shades = ['#269c1e', '#46cf28', '#74ed34', '#1d7a1d', '#98f74a'];
-          for (let i = 0; i < 52; i++) {
-            const ang = (i / 52) * Math.PI * 2;
-            const dist = 14 + Math.random() * 78;
+          for (let i = 0; i < 56; i++) {
+            const ang = (i / 56) * Math.PI * 2;
+            const dist = 12 + Math.random() * 82;
             const lx = 128 + Math.cos(ang) * dist;
             const ly = 128 + Math.sin(ang) * dist;
             ctx.save();
@@ -1154,7 +1065,7 @@
           const ctx = c.getContext('2d'), hCtx = h.getContext('2d');
           ctx.fillStyle = '#245d6e'; ctx.fillRect(0, 0, 256, 256);
           hCtx.fillStyle = '#808080'; hCtx.fillRect(0, 0, 256, 256);
-          for (let i = 0; i < 220; i++) {
+          for (let i = 0; i < 240; i++) {
             const x = Math.random() * 256, y = Math.random() * 256, r = 4 + Math.random() * 14;
             ctx.fillStyle = i % 3 === 0 ? '#163c48' : i % 3 === 1 ? '#3f8a9c' : '#2f7282';
             ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
@@ -1207,7 +1118,6 @@
         }
       };
 
-      // Pre-bake Light Aero & Dark Aero PMREM Environments once at startup
       const rawSkyTex = TextureStudio.createAeroSky();
       const rawDarkSkyTex = TextureStudio.createDarkAeroEnv();
       const pmremGen = new THREE.PMREMGenerator(renderer);
@@ -1233,7 +1143,6 @@
       const volcanoMaps = TextureStudio.createSandAndRock('#4c5f70', '#2f3d4a', 5);
       const archeryTex = TextureStudio.createArcheryTarget();
 
-      // Lighting
       const hemiLight = new THREE.HemisphereLight(0xe8faff, 0x5ce034, 0.85);
       scene.add(hemiLight);
 
@@ -1262,7 +1171,7 @@
       });
 
       // =========================================================================
-      // 3. REALISTIC SINGLE-PASS GLSL WATER SHADERS & SHARED MATERIALS
+      // 3. GLSL WATER SHADERS & SHARED PBR MATERIALS
       // =========================================================================
       function createWaterMaterial(deepHex, shallowHex, opacity = 0.88, waveAmp = 0.24) {
         return new THREE.ShaderMaterial({
@@ -1326,7 +1235,7 @@
 
       const oceanWaterMat = createWaterMaterial(0x006ca8, 0x1ee6dc, 0.92, 0.32);
       const fountainWaterMat = createWaterMaterial(0x0088c8, 0x42f8ee, 0.84, 0.06);
-      const aquariumWaterMat = createWaterMaterial(0x024675, 0x00d9e8, 0.36, 0.08);
+      const aquariumWaterMat = createWaterMaterial(0x024675, 0x00d9e8, 0.34, 0.08);
       aquariumWaterMat.depthWrite = false;
 
       const MAT = {
@@ -1389,7 +1298,7 @@
       };
 
       // =========================================================================
-      // 4. WORLD CONTAINERS, COLLIDERS, INTERACTABLES & NON-FLICKERING HEIGHTS
+      // 4. WORLD COLLIDERS, INTERACTABLES & NON-FLICKERING TERRAIN HEIGHTS
       // =========================================================================
       const world = new THREE.Group();
       scene.add(world);
@@ -1414,25 +1323,26 @@
         el.textContent = msg;
         el.classList.remove('hidden');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
       }
 
+      // Expansive Windows XP Bliss rolling meadow hills with smooth blend at Atrium north border
       function getBlissHillHeight(x, z) {
         if (z > 54) return -3.8;
-        if (x >= -34 && x <= 34 && z >= -42 && z <= -27) {
-          const blend = THREE.MathUtils.clamp((-27 - z) / 15, 0, 1);
-          const raw = Math.sin(x * 0.032) * 3.8 + Math.cos(z * 0.028) * 4.4 + Math.sin((x + z) * 0.055) * 2.0 + 3.2;
-          return raw * blend;
+        if (x >= -34 && x <= 34 && z >= -44 && z <= -27) {
+          const blend = THREE.MathUtils.clamp((-27 - z) / 17, 0, 1);
+          const smooth = blend * blend * (3 - 2 * blend);
+          const raw = Math.sin(x * 0.024) * 5.2 + Math.cos(z * 0.022) * 5.8 + Math.sin((x + z) * 0.045) * 2.4 + 4.4;
+          return raw * smooth;
         }
-        const h1 = Math.sin(x * 0.022 + 0.4) * Math.cos(z * 0.024) * 11.5;
-        const h2 = Math.sin(x * 0.052 - z * 0.041) * 4.2;
-        const h3 = Math.cos((x + z) * 0.09) * 1.4;
-        const dist = Math.hypot(x, z + 10);
-        const rim = THREE.MathUtils.clamp((dist - 108) * 0.14, 0, 22);
-        return Math.max(0.35, h1 + h2 + h3 + 6.5 + rim);
+        const h1 = Math.sin(x * 0.017 + 0.35) * Math.cos(z * 0.018) * 16.5;
+        const h2 = Math.sin(x * 0.042 - z * 0.034) * 5.6;
+        const h3 = Math.cos((x + z) * 0.075) * 1.8;
+        const dist = Math.hypot(x, z + 20);
+        const rim = THREE.MathUtils.clamp((dist - 165) * 0.16, 0, 34);
+        return Math.max(0.35, h1 + h2 + h3 + 8.5 + rim);
       }
 
-      // Terrain vertex height drops cleanly beneath every indoor/terrace slab for ZERO Z-fighting
       function getTerrainMeshY(x, z) {
         if (z > 53) return -4.2;
         if (x > -29 && x < 29 && z > -26.5 && z < 55) return -2.6;
@@ -1454,7 +1364,7 @@
       }
 
       // =========================================================================
-      // 5. STYLIZED 3D-FEATURED RESORT NPC FACTORY
+      // 5. STYLIZED 3D-FEATURED RESORT NPCS
       // =========================================================================
       function createApparelTex(primary, accent) {
         const c = document.createElement('canvas');
@@ -1464,13 +1374,9 @@
         ctx.fillRect(0, 0, 256, 256);
         ctx.fillStyle = 'rgba(255,255,255,0.09)';
         for (let y = 0; y < 256; y += 6) ctx.fillRect(0, y, 256, 2);
-        ctx.fillStyle = 'rgba(0,0,0,0.06)';
-        for (let x = 0; x < 256; x += 6) ctx.fillRect(x, 0, 2, 256);
         ctx.fillStyle = accent;
         ctx.fillRect(0, 0, 256, 22);
         ctx.fillRect(0, 126, 256, 20);
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-        ctx.fillRect(0, 146, 256, 5);
         const tex = new THREE.CanvasTexture(c);
         tex.colorSpace = THREE.SRGBColorSpace;
         return tex;
@@ -1650,7 +1556,7 @@
       }
 
       // =========================================================================
-      // 6. ZONE 1: SUNLIT GRAND AERO ATRIUM, FOUNTAIN, ELEVATOR & MEZZANINE
+      // 6. ZONE 1: GRAND AERO ATRIUM, FOUNTAIN, ELEVATOR & MEZZANINE
       // =========================================================================
       function createDolphinMesh() {
         const g = new THREE.Group();
@@ -1671,13 +1577,11 @@
       }
 
       function buildZone1Atrium() {
-        // Atrium Floor (X: -27..27, Z: -27..27)
         const floor = new THREE.Mesh(new THREE.BoxGeometry(54, 0.5, 54), MAT.marble);
         floor.position.set(0, -0.25, 0);
         floor.receiveShadow = true;
         world.add(floor);
 
-        // Vaulted Chrome & Droplet-Glass Conservatory Arches
         for (let z = -22; z <= 22; z += 11) {
           const arch = new THREE.Mesh(new THREE.TorusGeometry(27, 0.42, 10, 36, Math.PI), MAT.whiteCorian);
           arch.position.set(0, 0, z);
@@ -1688,10 +1592,8 @@
         const roofGlass = new THREE.Mesh(new THREE.CylinderGeometry(26.8, 26.8, 48, 28, 1, true, 0, Math.PI), MAT.dropletGlass);
         roofGlass.rotation.z = Math.PI / 2;
         roofGlass.rotation.y = Math.PI / 2;
-        roofGlass.position.set(0, 0, 0);
         world.add(roofGlass);
 
-        // Central Octagonal Bio-Fountain with Leaping Cyber-Dolphins
         const rim = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 7.2, 0.72, 16, 1, true), MAT.whiteCorian);
         rim.position.set(0, 0.36, 2);
         const rimCap = new THREE.Mesh(new THREE.TorusGeometry(6.8, 0.28, 10, 32), MAT.chrome);
@@ -1712,7 +1614,6 @@
           dolphins.push({ mesh: d, offset: (i / 3) * Math.PI * 2 });
         }
 
-        // Instanced Fountain Water Jets
         const jetInst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 8), MAT.glowCyan, 60);
         world.add(jetInst);
         const jDummy = new THREE.Object3D();
@@ -1742,7 +1643,7 @@
           jetInst.instanceMatrix.needsUpdate = true;
         });
 
-        // 2nd Floor Mezzanine Deck, Walkable Grand Staircase & Holographic Globe
+        // 2nd Floor Mezzanine Deck & Grand Staircase
         const mezz = new THREE.Mesh(new THREE.BoxGeometry(50, 0.5, 13), MAT.whiteCorian);
         mezz.position.set(0, MEZZ_Y - 0.25, -19.5);
         mezz.receiveShadow = true;
@@ -1752,14 +1653,13 @@
         mezzTop.position.set(0, MEZZ_Y + 1.18, -13.1);
         world.add(mezz, mezzRail, mezzTop);
 
-        // Grand Staircase (-10..-6, Z: -4..-13.4)
         for (let s = 0; s < 18; s++) {
           const step = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.38, 0.56), MAT.whiteCorian);
           step.position.set(-8, (s + 0.5) * (MEZZ_Y / 18), -4.2 - s * 0.51);
           world.add(step);
         }
 
-        // Holographic Aero Earth Globe on Mezzanine Overlook
+        // Holographic Globe
         const globeBase = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.4, 0.8, 18), MAT.chrome);
         globeBase.position.set(0, MEZZ_Y + 0.4, -15.5);
         const globe = new THREE.Mesh(
@@ -1776,7 +1676,7 @@
           globeRing.rotation.y = -t * 0.7;
         });
 
-        // Rideable Panoramic Glass Elevator (X = 11, Z = -12)
+        // Rideable Glass Elevator
         const shaft = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.15, 11.5, 24, 1, true), MAT.dropletGlass);
         shaft.position.set(11, 5.75, -12);
         const car = new THREE.Group();
@@ -1792,10 +1692,10 @@
           es.floor = es.floor === 0 ? 1 : 0;
           es.targetY = es.floor === 1 ? MEZZ_Y : 0;
           audio.playChime([440, 554.37, 659.25]);
-          showToast(es.floor === 1 ? 'Ascending to Mezzanine Overlook' : 'Descending to Grand Atrium');
+          showToast(es.floor === 1 ? 'Level 2' : 'Level 1');
         };
-        registerInteract(11, 1.0, -12, 3.2, 'Ride Panoramic Glass Elevator', toggleElev);
-        registerInteract(11, MEZZ_Y + 1.0, -12, 3.2, 'Ride Panoramic Glass Elevator', toggleElev);
+        registerInteract(11, 1.0, -12, 3.2, 'Elevator', toggleElev);
+        registerInteract(11, MEZZ_Y + 1.0, -12, 3.2, 'Elevator', toggleElev);
 
         animHooks.push((dt) => {
           const es = window.elevState;
@@ -1803,7 +1703,7 @@
           car.position.y = es.y;
         });
 
-        // O2 Botanical Smoothie Bar (East Atrium)
+        // Botanical Smoothie Counter
         const barCounter = new THREE.Mesh(new RoundedBoxGeometry(3.2, 1.15, 10, 3, 0.15), MAT.whiteCorian);
         barCounter.position.set(19, 0.58, 8);
         const barTop = new THREE.Mesh(new RoundedBoxGeometry(3.5, 0.12, 10.3, 2, 0.04), MAT.glowLime);
@@ -1811,7 +1711,7 @@
         world.add(barCounter, barTop);
         addAABB(19, 8, 1.8, 5.2, 2.0);
 
-        // West Portal (to 12-Lane Dark Bowling Hall) & East Portal (to Underwater Aquarium) — ZERO floor overlap!
+        // West & East Portals
         const westFloor = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.5, 10), MAT.darkAurora);
         westFloor.position.set(-30.5, -0.25, 0);
         const westRoof = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.6, 10), MAT.darkWall);
@@ -1832,7 +1732,7 @@
       }
 
       // =========================================================================
-      // 7. ZONE 2: MIDNIGHT AURORA LANES (12-LANE DARK FRUTIGER AERO BOWLING HALL)
+      // 7. ZONE 2: REFINED 12-LANE DARK FRUTIGER AERO BOWLING HALL
       // =========================================================================
       const bowling = {
         active: false,
@@ -1924,7 +1824,7 @@
         const grid = document.getElementById('bowl-frames');
         if (grid) {
           grid.innerHTML = frames.map((fr, i) => `
-            <div class="rounded-lg p-1 border ${i === bowling.frame ? 'border-lime-400 bg-lime-400/15' : 'border-cyan-400/25 bg-slate-950/55'}">
+            <div class="rounded-xl p-1 border ${i === bowling.frame ? 'border-lime-400 bg-lime-400/15' : 'border-cyan-400/20 bg-slate-950/50'}">
               <div class="text-[9px] text-cyan-300 font-bold">${i + 1}</div>
               <div class="font-bold text-white leading-tight">${fr.r1 || '&nbsp;'} ${fr.r2 || ''} ${fr.r3 || ''}</div>
               <div class="text-lime-300 font-extrabold">${fr.score !== '' ? fr.score : '&nbsp;'}</div>
@@ -1940,7 +1840,7 @@
         ctx.fillStyle = '#76ff03';
         ctx.font = '700 32px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(bannerMsg || `LANE 06 • TOTAL: ${total}`, 512, 52);
+        ctx.fillText(bannerMsg || `LANE 06 • ${total}`, 512, 52);
 
         frames.forEach((fr, i) => {
           const x = 42 + i * 94;
@@ -1975,7 +1875,6 @@
         const hall = new THREE.Group();
         world.add(hall);
 
-        // Floor (X: -108..-34, Z: -34..34)
         const floor = new THREE.Mesh(new THREE.BoxGeometry(74, 0.5, 68), MAT.darkAurora);
         floor.position.set(-71, -0.25, 0);
         floor.receiveShadow = true;
@@ -1998,7 +1897,16 @@
         ceiling.position.set(-71, 15.2, 0);
         hall.add(backWall, frontWall, westWall, eastWallN, eastWallS, eastHeader, ceiling);
 
-        // Authentic Dark Frutiger Aero GLSL Silk Aurora Curtains Sweeping Across the Ceiling
+        // Ceiling Acoustic Baffle Ribs with Cyan Edge Strips
+        for (let z = -26; z <= 26; z += 8.6) {
+          const rib = new THREE.Mesh(new THREE.BoxGeometry(68, 0.55, 0.32), MAT.smokedGlass);
+          rib.position.set(-71, 14.5, z);
+          const ribGlow = new THREE.Mesh(new THREE.BoxGeometry(68, 0.08, 0.36), MAT.glowCyan);
+          ribGlow.position.set(-71, 14.2, z);
+          hall.add(rib, ribGlow);
+        }
+
+        // GLSL Silk Aurora Curtains
         const auroraShaderMat = new THREE.ShaderMaterial({
           uniforms: { uTime: { value: 0 } },
           vertexShader: `
@@ -2033,7 +1941,7 @@
 
         for (let r = 0; r < 4; r++) {
           const curtain = new THREE.Mesh(new THREE.PlaneGeometry(68, 4.4, 36, 4), auroraShaderMat);
-          curtain.position.set(-71, 12.6 + (r % 2) * 0.6, -20 + r * 14);
+          curtain.position.set(-71, 12.4 + (r % 2) * 0.6, -20 + r * 14);
           curtain.rotation.x = 0.25 * (r % 2 === 0 ? 1 : -1);
           hall.add(curtain);
         }
@@ -2076,7 +1984,7 @@
           colBubbleInst.instanceMatrix.needsUpdate = true;
         });
 
-        // 12 Full Side-by-Side Regulation Lanes (Lanes 01–12)
+        // 12 Full Side-by-Side Regulation Lanes + Ball Return Consoles & Seating
         const laneCount = 12;
         const pinGeo = createPinGeo();
         const bgPinInst = new THREE.InstancedMesh(pinGeo, MAT.whiteCorian, (laneCount - 1) * 10);
@@ -2092,7 +2000,7 @@
         ];
 
         for (let i = 0; i < laneCount; i++) {
-          const laneX = -94 + i * 5.0; // Lane 06 = -69.0
+          const laneX = -94 + i * 5.0;
           const isHero = i === 5;
 
           const lane = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.16, 32), MAT.bowlingLane);
@@ -2105,6 +2013,35 @@
             rail.position.set(laneX + gx, 0.14, -5);
             hall.add(rail);
           });
+
+          // Sleek Pair Ball-Return Rack & Scoring Console between every 2 lanes
+          if (i % 2 === 0) {
+            const pairX = laneX + 2.5;
+            const rack = new THREE.Mesh(new RoundedBoxGeometry(0.55, 0.72, 2.4, 3, 0.14), MAT.smokedGlass);
+            rack.position.set(pairX, 0.36, 12.2);
+            const rackTrim = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.08, 2.44), MAT.glowCyan);
+            rackTrim.position.set(pairX, 0.72, 12.2);
+            hall.add(rack, rackTrim);
+
+            // 3 glossy spare bowling balls resting on each ball-return rack
+            const ballCols = [0x00e5ff, 0x76ff03, 0xff4081];
+            for (let sb = 0; sb < 3; sb++) {
+              const sBall = new THREE.Mesh(
+                new THREE.SphereGeometry(0.21, 14, 14),
+                new THREE.MeshStandardMaterial({ color: ballCols[(i + sb) % 3], roughness: 0.06, metalness: 0.45 })
+              );
+              sBall.position.set(pairX, 0.92, 11.5 + sb * 0.68);
+              hall.add(sBall);
+            }
+
+            // Touch-screen scoring pedestal behind the ball return
+            const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, 1.15, 10), MAT.chrome);
+            ped.position.set(pairX, 0.58, 14.5);
+            const tablet = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.08, 0.65, 2, 0.02), MAT.glowCyan);
+            tablet.position.set(pairX, 1.18, 14.5);
+            tablet.rotation.x = 0.45;
+            hall.add(ped, tablet);
+          }
 
           const hood = new THREE.Mesh(new RoundedBoxGeometry(3.8, 2.8, 2.6, 3, 0.22), MAT.smokedGlass);
           hood.position.set(laneX, 1.45, -22.2);
@@ -2176,7 +2113,7 @@
           });
         });
 
-        // Curved Smoked-Glass Lounge Booths & Glowing Orb Tables
+        // Smoked-Glass Lounge Booths & Orb Tables
         for (let b = 0; b < 5; b++) {
           const bx = -91 + b * 11;
           const tbl = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.55, 0.85, 18), MAT.smokedGlass);
@@ -2190,7 +2127,7 @@
           hall.add(tbl, top, orb, sofa);
         }
 
-        // Live Overhead Jumbotron above Lane 06
+        // Overhead Jumbotron
         bowling.jumboCanvas = document.createElement('canvas');
         bowling.jumboCanvas.width = 1024; bowling.jumboCanvas.height = 256;
         bowling.jumboCtx = bowling.jumboCanvas.getContext('2d');
@@ -2215,13 +2152,153 @@
         bowling.guideLine.visible = false;
         hall.add(bowling.guideLine);
 
-        updateBowlingScoreUI('MIDNIGHT AURORA LANES • LANE 06');
-        registerInteract(-69, 1.0, 10.5, 4.8, 'Play Midnight Aurora Bowling (Lane 06)', () => enterMinigame('bowling'));
+        updateBowlingScoreUI('LANE 06');
+        registerInteract(-69, 1.0, 10.5, 4.8, 'Bowl', () => enterMinigame('bowling'));
       }
 
       // =========================================================================
-      // 8. ZONE 3: GIANT WALKTHROUGH UNDERWATER AQUARIUM TUNNEL (EAST WING)
+      // 8. ZONE 3: UNDERWATER AQUARIUM WITH BIOMECHANICALLY ARTICULATED CREATURES
       // =========================================================================
+      function createArticulatedFish(bodyColor, finColor, scale = 1.0) {
+        const g = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.18, metalness: 0.25, envMapIntensity: 1.3 });
+        const finMat = new THREE.MeshStandardMaterial({ color: finColor, roughness: 0.25, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+        const eyeMat = new THREE.MeshStandardMaterial({ color: 0x050a14, roughness: 0.1 });
+
+        const torso = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), bodyMat);
+        torso.scale.set(0.55, 0.85, 1.85);
+        g.add(torso);
+
+        [-1, 1].forEach((side) => {
+          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), eyeMat);
+          eye.position.set(side * 0.095, 0.05, 0.24);
+          const pec = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.12), finMat);
+          pec.position.set(side * 0.13, -0.04, 0.08);
+          pec.rotation.y = side * 0.55;
+          g.add(eye, pec);
+        });
+
+        const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 5), finMat);
+        dorsal.position.set(0, 0.21, -0.02);
+        dorsal.rotation.x = -0.35;
+        g.add(dorsal);
+
+        // Articulated Tail Pivot for real caudal S-wave propulsion
+        const tailPivot = new THREE.Group();
+        tailPivot.position.set(0, 0, -0.36);
+        const peduncle = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 8), bodyMat);
+        peduncle.rotation.x = -Math.PI / 2;
+        peduncle.position.z = -0.08;
+        const caudal = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 0.34), finMat);
+        caudal.rotation.y = Math.PI / 2;
+        caudal.position.z = -0.22;
+        tailPivot.add(peduncle, caudal);
+        g.add(tailPivot);
+
+        g.scale.setScalar(scale);
+        return { root: g, tailPivot };
+      }
+
+      function createArticulatedShark(scale = 1.0) {
+        const g = new THREE.Group();
+        const skin = new THREE.MeshStandardMaterial({ color: 0x546e7a, roughness: 0.28, metalness: 0.15 });
+        const belly = new THREE.MeshStandardMaterial({ color: 0xeceff1, roughness: 0.35 });
+
+        const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 1.75, 10, 16), skin);
+        body.rotation.x = Math.PI / 2;
+        body.scale.set(0.88, 1.0, 0.96);
+        const under = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.65, 8, 14), belly);
+        under.rotation.x = Math.PI / 2;
+        under.position.y = -0.08;
+
+        const snout = new THREE.Mesh(new THREE.ConeGeometry(0.29, 0.65, 12), skin);
+        snout.rotation.x = Math.PI / 2;
+        snout.position.z = 1.15;
+
+        const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.68, 6), skin);
+        dorsal.position.set(0, 0.48, 0.15);
+        dorsal.rotation.x = -0.38;
+
+        [-1, 1].forEach((side) => {
+          const pec = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.04, 0.28), skin);
+          pec.position.set(side * 0.48, -0.14, 0.32);
+          pec.rotation.y = -side * 0.35;
+          pec.rotation.z = -side * 0.18;
+          g.add(pec);
+        });
+
+        const tailPivot = new THREE.Group();
+        tailPivot.position.set(0, 0, -0.95);
+        const tailStem = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.85, 10), skin);
+        tailStem.rotation.x = -Math.PI / 2;
+        tailStem.position.z = -0.38;
+        const upperLobe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 0.24), skin);
+        upperLobe.position.set(0, 0.28, -0.78);
+        upperLobe.rotation.x = -0.45;
+        const lowerLobe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.44, 0.18), skin);
+        lowerLobe.position.set(0, -0.22, -0.72);
+        lowerLobe.rotation.x = 0.45;
+        tailPivot.add(tailStem, upperLobe, lowerLobe);
+
+        g.add(body, under, snout, dorsal, tailPivot);
+        g.scale.setScalar(scale);
+        return { root: g, tailPivot };
+      }
+
+      function createArticulatedMantaRay(scale = 1.0) {
+        const g = new THREE.Group();
+        const topMat = new THREE.MeshStandardMaterial({ color: 0x0d2b45, roughness: 0.22, metalness: 0.25, side: THREE.DoubleSide });
+        const center = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 10), topMat);
+        center.scale.set(1.1, 0.28, 1.45);
+        const tailWhip = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.005, 1.35, 6), topMat);
+        tailWhip.rotation.x = Math.PI / 2;
+        tailWhip.position.z = -1.1;
+        g.add(center, tailWhip);
+
+        const wings = [-1, 1].map((side) => {
+          const wp = new THREE.Group();
+          wp.position.set(side * 0.35, 0, 0);
+          const wingGeo = new THREE.ConeGeometry(0.75, 1.55, 4);
+          wingGeo.rotateZ(-side * Math.PI / 2);
+          wingGeo.scale(1, 0.08, 0.9);
+          const wing = new THREE.Mesh(wingGeo, topMat);
+          wing.position.set(side * 0.72, 0, -0.05);
+          wp.add(wing);
+          g.add(wp);
+          return wp;
+        });
+
+        g.scale.setScalar(scale);
+        return { root: g, leftWing: wings[0], rightWing: wings[1] };
+      }
+
+      function createArticulatedSeaTurtle(scale = 1.0) {
+        const g = new THREE.Group();
+        const shellMat = new THREE.MeshStandardMaterial({ map: coralMaps.map, color: 0x4caf50, roughness: 0.48 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0x66bb6a, roughness: 0.55 });
+
+        const shell = new THREE.Mesh(new THREE.SphereGeometry(0.48, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), shellMat);
+        shell.scale.set(0.92, 0.55, 1.25);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), skinMat);
+        head.scale.set(0.85, 0.85, 1.25);
+        head.position.set(0, 0.05, 0.64);
+        g.add(shell, head);
+
+        const flippers = [-1, 1].map((side) => {
+          const fp = new THREE.Group();
+          fp.position.set(side * 0.38, 0.02, 0.25);
+          const fl = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.04, 0.22), skinMat);
+          fl.position.set(side * 0.26, 0, -0.08);
+          fl.rotation.y = -side * 0.35;
+          fp.add(fl);
+          g.add(fp);
+          return fp;
+        });
+
+        g.scale.setScalar(scale);
+        return { root: g, leftFlipper: flippers[0], rightFlipper: flippers[1] };
+      }
+
       function buildZone3Aquarium() {
         const aq = new THREE.Group();
         world.add(aq);
@@ -2230,7 +2307,6 @@
         tunnelFloor.position.set(59, -0.25, 0);
         aq.add(tunnelFloor);
 
-        // 180-Degree Curved Acrylic Tunnel & Steel Ribs
         const tunnelGlass = new THREE.Mesh(new THREE.CylinderGeometry(5.1, 5.1, 50, 24, 1, true, 0, Math.PI), MAT.dropletGlass);
         tunnelGlass.rotation.z = Math.PI / 2;
         tunnelGlass.position.set(59, 0, 0);
@@ -2243,7 +2319,7 @@
           aq.add(rib);
         }
 
-        // End-of-Tunnel Panoramic Viewing Gallery (X: 84..102, Z: -16..16) — Zero overlap!
+        // End-of-Tunnel Viewing Gallery (Zero overlap)
         const hallFloor = new THREE.Mesh(new THREE.BoxGeometry(18, 0.5, 32), MAT.darkAurora);
         hallFloor.position.set(93, -0.25, 0);
         const hallCeiling = new THREE.Mesh(new THREE.BoxGeometry(18, 0.5, 32), MAT.darkWall);
@@ -2254,75 +2330,130 @@
         bench.position.set(94, 0.38, 0);
         aq.add(hallFloor, hallCeiling, hallBack, bench);
 
-        // Massive Glowing Ocean Tank Surrounding Both Sides & Overhead
         const tankWater = new THREE.Mesh(new THREE.BoxGeometry(58, 16, 36), aquariumWaterMat);
         tankWater.position.set(62, 8.3, 0);
         aq.add(tankWater);
 
-        // Textured Coral Reef Rocks
-        for (let i = 0; i < 18; i++) {
+        // Reef Rocks & Glowing Sea Anemones
+        for (let i = 0; i < 20; i++) {
           const side = i % 2 === 0 ? -1 : 1;
-          const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.6 + (i % 3) * 0.9, 1), MAT.coral);
-          rock.position.set(38 + i * 2.6, 0.8, side * (8.5 + (i % 4) * 1.8));
+          const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5 + (i % 3) * 0.85, 1), MAT.coral);
+          rock.position.set(38 + i * 2.4, 0.75, side * (8.5 + (i % 4) * 1.8));
           rock.scale.set(1.4, 0.8 + (i % 3) * 0.4, 1.2);
           aq.add(rock);
         }
 
-        // 120 Instanced Swimming Tropical Fish
-        const fishGeo = new THREE.ConeGeometry(0.18, 0.65, 6);
-        fishGeo.rotateX(Math.PI / 2);
-        const fishMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, metalness: 0.2 });
-        const fishInst = new THREE.InstancedMesh(fishGeo, fishMat, 120);
-        const fishPalette = [0x00f7ff, 0xff9100, 0x76ff03, 0xffea00, 0xff4081];
-        const fishData = [];
-        for (let i = 0; i < 120; i++) {
-          fishInst.setColorAt(i, new THREE.Color(fishPalette[i % fishPalette.length]));
-          fishData.push({
-            cx: 45 + (i % 5) * 9,
-            y: 3.2 + (i % 7) * 1.5,
-            r: 6.5 + (i % 6) * 1.6,
-            spd: 0.35 + (i % 4) * 0.14,
-            ang: (i / 120) * Math.PI * 2
-          });
+        // Boid Schools of Articulated Reef Fish Swimming Around Elliptical Reef Paths (Strictly outside tunnel r=5.6)
+        const palette = [
+          [0x00e5ff, 0x80f8ff],
+          [0xff9100, 0xffd180],
+          [0x76ff03, 0xccff90],
+          [0xffea00, 0xffff8d],
+          [0xff4081, 0xff80ab]
+        ];
+        const fishCreatures = [];
+        for (let s = 0; s < 4; s++) {
+          const schoolCx = 44 + s * 11;
+          const schoolRx = 7.5 + (s % 2) * 2.5;
+          const schoolRz = 12.5 + (s % 2) * 2.2;
+          const baseY = 3.2 + s * 2.2;
+          const dir = s % 2 === 0 ? 1 : -1;
+          const [bCol, fCol] = palette[s % palette.length];
+
+          for (let m = 0; m < 10; m++) {
+            const fish = createArticulatedFish(bCol, fCol, 0.85 + (m % 3) * 0.2);
+            aq.add(fish.root);
+            fishCreatures.push({
+              fish,
+              cx: schoolCx,
+              rx: schoolRx + (m % 3) * 0.7,
+              rz: schoolRz + ((m + 1) % 3) * 0.7,
+              y: baseY + ((m % 3) - 1) * 0.65,
+              phase: (m / 10) * Math.PI * 2,
+              spd: (0.28 + s * 0.03) * dir,
+              tailFreq: 8.5 + (m % 4)
+            });
+          }
         }
-        aq.add(fishInst);
 
-        // 2 Patrolling Reef Sharks & 2 Manta Rays
-        const makeShark = () => {
-          const g = new THREE.Group();
-          const b = new THREE.Mesh(new THREE.ConeGeometry(0.45, 2.8, 10), new THREE.MeshStandardMaterial({ color: 0x607d8b, roughness: 0.35 }));
-          b.rotation.x = Math.PI / 2;
-          const fin = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.75, 5), new THREE.MeshStandardMaterial({ color: 0x455a64 }));
-          fin.position.set(0, 0.45, 0);
-          g.add(b, fin);
-          return g;
-        };
-        const sharks = [makeShark(), makeShark()];
-        sharks.forEach((s) => aq.add(s));
+        // 2 Articulated Reef Sharks, 2 Wing-Flapping Manta Rays & 2 Sea Turtles
+        const sharks = [createArticulatedShark(1.15), createArticulatedShark(0.95)];
+        sharks.forEach((s) => aq.add(s.root));
 
-        const fDummy = new THREE.Object3D();
+        const mantas = [createArticulatedMantaRay(1.2), createArticulatedMantaRay(1.0)];
+        mantas.forEach((m) => aq.add(m.root));
+
+        const turtles = [createArticulatedSeaTurtle(1.15), createArticulatedSeaTurtle(0.95)];
+        turtles.forEach((tu) => aq.add(tu.root));
+
+        const nextPos = new THREE.Vector3();
         animHooks.push((dt, t) => {
-          fishData.forEach((f, i) => {
-            const a = f.ang + t * f.spd;
-            const x = f.cx + Math.cos(a) * f.r;
-            const z = Math.sin(a) * (f.r + 3.2);
-            fDummy.position.set(x, f.y + Math.sin(t * 2 + i) * 0.35, z);
-            fDummy.rotation.set(0, -a, 0);
-            fDummy.updateMatrix();
-            fishInst.setMatrixAt(i, fDummy.matrix);
-          });
-          fishInst.instanceMatrix.needsUpdate = true;
+          // Schooling Fish with tangent heading, banking & caudal tail beat
+          fishCreatures.forEach((fc) => {
+            const a = fc.phase + t * fc.spd;
+            const aNext = a + fc.spd * 0.05;
+            const x = fc.cx + Math.cos(a) * fc.rx;
+            const z = Math.sin(a) * fc.rz;
+            const y = fc.y + Math.sin(t * 1.4 + fc.phase) * 0.35;
+            nextPos.set(fc.cx + Math.cos(aNext) * fc.rx, y, Math.sin(aNext) * fc.rz);
 
-          sharks.forEach((s, i) => {
-            const a = t * 0.32 + i * Math.PI;
-            s.position.set(60 + Math.cos(a) * 15, 8.8 + i * 2.2, Math.sin(a) * 11);
-            s.rotation.y = -a;
+            fc.fish.root.position.set(x, y, z);
+            fc.fish.root.lookAt(nextPos);
+            fc.fish.tailPivot.rotation.y = Math.sin(t * fc.tailFreq + fc.phase) * 0.42;
+          });
+
+          // Reef Sharks gliding overhead in wide figure-8 / oval circuits
+          sharks.forEach((sh, idx) => {
+            const dir = idx === 0 ? 1 : -1;
+            const a = t * 0.24 * dir + idx * Math.PI;
+            const aNext = a + 0.04 * dir;
+            const x = 60 + Math.cos(a) * 18;
+            const z = Math.sin(a) * 13;
+            const y = 9.2 + idx * 2.1 + Math.sin(t * 0.7 + idx) * 0.45;
+            nextPos.set(60 + Math.cos(aNext) * 18, y, Math.sin(aNext) * 13);
+            sh.root.position.set(x, y, z);
+            sh.root.lookAt(nextPos);
+            sh.root.rotation.z = -dir * 0.14;
+            sh.tailPivot.rotation.y = Math.sin(t * 5.2 + idx) * 0.32;
+          });
+
+          // Manta Rays banking smoothly with sinusoidal wing beats
+          mantas.forEach((mr, idx) => {
+            const a = t * 0.19 + idx * 2.8;
+            const aNext = a + 0.04;
+            const x = 58 + Math.cos(a) * 15;
+            const z = Math.sin(a * 2) * 9.5;
+            const y = 7.4 + idx * 2.5 + Math.cos(t * 0.9 + idx) * 0.6;
+            nextPos.set(58 + Math.cos(aNext) * 15, y, Math.sin(aNext * 2) * 9.5);
+            mr.root.position.set(x, y, z);
+            mr.root.lookAt(nextPos);
+            const flap = Math.sin(t * 3.1 + idx) * 0.38;
+            mr.leftWing.rotation.z = flap;
+            mr.rightWing.rotation.z = -flap;
+          });
+
+          // Sea Turtles paddling gracefully near the coral reef
+          turtles.forEach((tu, idx) => {
+            const side = idx === 0 ? -1 : 1;
+            const a = t * 0.16 + idx * 1.7;
+            const aNext = a + 0.04;
+            const x = 58 + Math.cos(a) * 16;
+            const z = side * (9.5 + Math.sin(a) * 3.2);
+            const y = 3.8 + idx * 1.4 + Math.sin(t * 0.8 + idx) * 0.4;
+            nextPos.set(58 + Math.cos(aNext) * 16, y, side * (9.5 + Math.sin(aNext) * 3.2));
+            tu.root.position.set(x, y, z);
+            tu.root.lookAt(nextPos);
+            const stroke = Math.sin(t * 2.6 + idx);
+            tu.leftFlipper.rotation.y = 0.3 + stroke * 0.45;
+            tu.leftFlipper.rotation.z = stroke * 0.25;
+            tu.rightFlipper.rotation.y = -0.3 - stroke * 0.45;
+            tu.rightFlipper.rotation.z = -stroke * 0.25;
           });
         });
       }
 
       // =========================================================================
-      // 9. ZONE 4: WINDOWS XP BLISS MEADOW VALLEY & ISLAND ARCHERY
+      // 9. ZONE 4: EXPANSIVE WINDOWS BLISS HILLS & ISLAND ARCHERY
       // =========================================================================
       const archery = {
         active: false,
@@ -2344,19 +2475,20 @@
       };
 
       function buildZone4BlissHills() {
-        const terrainGeo = new THREE.PlaneGeometry(520, 520, 104, 104);
+        // Vast 760x760 multi-octave rolling green hills
+        const terrainGeo = new THREE.PlaneGeometry(760, 760, 136, 136);
         terrainGeo.rotateX(-Math.PI / 2);
         const pos = terrainGeo.attributes.position;
         const colors = new Float32Array(pos.count * 3);
-        const cLow = new THREE.Color(0x2d9c24);
-        const cHigh = new THREE.Color(0xb0f542);
+        const cLow = new THREE.Color(0x289620);
+        const cHigh = new THREE.Color(0xb8fa46);
         const tmpC = new THREE.Color();
 
         for (let i = 0; i < pos.count; i++) {
           const vx = pos.getX(i), vz = pos.getZ(i);
           const h = getTerrainMeshY(vx, vz);
           pos.setY(i, h);
-          const t = THREE.MathUtils.clamp((h - 0.5) / 16, 0, 1);
+          const t = THREE.MathUtils.clamp((h - 0.5) / 22, 0, 1);
           tmpC.copy(cLow).lerp(cHigh, t);
           colors[i * 3] = tmpC.r;
           colors[i * 3 + 1] = tmpC.g;
@@ -2369,20 +2501,20 @@
         terrain.receiveShadow = true;
         world.add(terrain);
 
-        // 2,000 Instanced Wind-Swaying Grass Tufts & Wildflowers
-        const tuftGeo = new THREE.PlaneGeometry(0.85, 0.85);
-        const tuftInst = new THREE.InstancedMesh(tuftGeo, MAT.tuft, 2000);
+        // 2,800 Instanced Wind-Swaying Grass Tufts & Wildflowers
+        const tuftGeo = new THREE.PlaneGeometry(0.95, 0.95);
+        const tuftInst = new THREE.InstancedMesh(tuftGeo, MAT.tuft, 2800);
         const tDummy = new THREE.Object3D();
         let tIdx = 0;
-        for (let i = 0; i < 2800 && tIdx < 2000; i++) {
-          const tx = (Math.random() - 0.5) * 320;
-          const tz = -35 - Math.random() * 190;
-          if (Math.abs(tx) < 10 && tz > -125 && tz < -40) continue; // Keep Archery range clear
+        for (let i = 0; i < 3800 && tIdx < 2800; i++) {
+          const tx = (Math.random() - 0.5) * 440;
+          const tz = -35 - Math.random() * 260;
+          if (Math.abs(tx) < 12 && tz > -130 && tz < -40) continue;
           const ty = getTerrainMeshY(tx, tz);
           if (ty < 0) continue;
-          tDummy.position.set(tx, ty + 0.36, tz);
+          tDummy.position.set(tx, ty + 0.4, tz);
           tDummy.rotation.y = Math.random() * Math.PI;
-          const s = 0.75 + Math.random() * 0.9;
+          const s = 0.8 + Math.random() * 1.05;
           tDummy.scale.set(s, s, s);
           tDummy.updateMatrix();
           tuftInst.setMatrixAt(tIdx++, tDummy.matrix);
@@ -2390,29 +2522,29 @@
         tuftInst.count = tIdx;
         world.add(tuftInst);
 
-        // 55 Textured Leafy Meadow Trees (Ridged Bark + Crossed Alpha-Cutout Foliage Cards)
-        const trunkGeo = new THREE.CylinderGeometry(0.26, 0.46, 4.4, 8);
-        const leafPlane = new THREE.PlaneGeometry(4.2, 4.2);
-        const trunkInst = new THREE.InstancedMesh(trunkGeo, MAT.bark, 55);
-        const leafInst = new THREE.InstancedMesh(leafPlane, MAT.foliage, 55 * 3);
+        // 75 Textured Leafy Meadow Trees across the distant hills
+        const trunkGeo = new THREE.CylinderGeometry(0.28, 0.48, 4.8, 8);
+        const leafPlane = new THREE.PlaneGeometry(4.5, 4.5);
+        const trunkInst = new THREE.InstancedMesh(trunkGeo, MAT.bark, 75);
+        const leafInst = new THREE.InstancedMesh(leafPlane, MAT.foliage, 75 * 3);
         let trIdx = 0, lfIdx = 0;
-        for (let i = 0; i < 140 && trIdx < 55; i++) {
-          const tx = (Math.random() - 0.5) * 310;
-          const tz = -42 - Math.random() * 175;
-          if (Math.abs(tx) < 16 && tz > -130 && tz < -35) continue;
+        for (let i = 0; i < 190 && trIdx < 75; i++) {
+          const tx = (Math.random() - 0.5) * 440;
+          const tz = -46 - Math.random() * 245;
+          if (Math.abs(tx) < 18 && tz > -135 && tz < -35) continue;
           const ty = getTerrainMeshY(tx, tz);
           if (ty < 0.2) continue;
-          const scTree = 0.85 + Math.random() * 0.65;
-          tDummy.position.set(tx, ty + 2.0 * scTree, tz);
+          const scTree = 0.9 + Math.random() * 0.75;
+          tDummy.position.set(tx, ty + 2.2 * scTree, tz);
           tDummy.rotation.set(0, Math.random() * Math.PI, 0);
           tDummy.scale.set(scTree, scTree, scTree);
           tDummy.updateMatrix();
           trunkInst.setMatrixAt(trIdx++, tDummy.matrix);
 
           for (let c = 0; c < 3; c++) {
-            tDummy.position.set(tx, ty + 4.4 * scTree, tz);
+            tDummy.position.set(tx, ty + 4.7 * scTree, tz);
             tDummy.rotation.set(0, (c / 3) * Math.PI, 0);
-            tDummy.scale.set(scTree * 1.15, scTree * 1.15, scTree * 1.15);
+            tDummy.scale.set(scTree * 1.18, scTree * 1.18, scTree * 1.18);
             tDummy.updateMatrix();
             leafInst.setMatrixAt(lfIdx++, tDummy.matrix);
           }
@@ -2421,7 +2553,7 @@
         leafInst.count = lfIdx;
         world.add(trunkInst, leafInst);
 
-        // Bliss Hill Archery Range (Stand at X = 0, Z = -48, Shoot North)
+        // Bliss Hill Archery Range
         const standY = getBlissHillHeight(0, -48);
         archery.origin.set(0, standY + 1.65, -48);
 
@@ -2429,14 +2561,12 @@
         standDeck.position.set(0, standY + 0.15, -48);
         world.add(standDeck);
 
-        // Live 3D Wind Flag beside Archery Stand
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.2, 8), MAT.chrome);
         pole.position.set(3.4, standY + 2.1, -49.5);
         archery.flagMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.65), MAT.glowOrange);
         archery.flagMesh.position.set(4.15, standY + 3.85, -49.5);
         world.add(pole, archery.flagMesh);
 
-        // Target Assembly (Moves with Stage 1/2/3)
         archery.targetGroup = new THREE.Group();
         const tBoard = new THREE.Mesh(
           new THREE.CylinderGeometry(1.35, 1.35, 0.28, 28),
@@ -2449,7 +2579,6 @@
         const legR = legL.clone(); legR.position.x = 0.7; legR.rotation.z = 0.22;
         archery.targetGroup.add(tBoard, legL, legR);
 
-        // Bonus Aqua-Fruit on Stage 3
         archery.fruitMesh = new THREE.Mesh(
           new THREE.SphereGeometry(0.32, 16, 16),
           new THREE.MeshStandardMaterial({ color: 0x00ffaa, emissive: 0x005533, roughness: 0.15 })
@@ -2460,7 +2589,7 @@
         world.add(archery.targetGroup);
 
         positionArcheryStage(0);
-        registerInteract(0, standY + 1.2, -48, 4.0, 'Play Bliss Hill Archery (3 Stages)', () => enterMinigame('archery'));
+        registerInteract(0, standY + 1.2, -48, 4.0, 'Archery', () => enterMinigame('archery'));
 
         animHooks.push((dt, t) => {
           archery.flagMesh.rotation.y = Math.atan2(archery.windZ, archery.windX) + Math.sin(t * 7) * 0.18;
@@ -2483,9 +2612,9 @@
         archery.windX = (Math.random() - 0.5) * (3.2 + stIdx * 2.2);
         archery.windZ = (Math.random() - 0.5) * 1.4;
 
-        document.getElementById('arch-stage').textContent = `${stIdx + 1} / 3 (${dist}m)`;
+        document.getElementById('arch-stage').textContent = `${stIdx + 1}/3 • ${dist}m`;
         const spd = Math.hypot(archery.windX, archery.windZ).toFixed(1);
-        document.getElementById('arch-wind-val').textContent = `${spd} m/s`;
+        document.getElementById('arch-wind-val').textContent = `${spd}m/s`;
         const deg = Math.atan2(archery.windZ, archery.windX) * (180 / Math.PI);
         document.getElementById('arch-wind-arrow').style.transform = `rotate(${deg}deg)`;
       }
@@ -2504,7 +2633,6 @@
         mattPaddle: null,
         mattNPC: null,
         flame: false,
-        rallyTimer: 0,
         tableCenter: new THREE.Vector3(12, 0.78, 38),
         scoreCanvas: null,
         scoreCtx: null,
@@ -2530,7 +2658,7 @@
         ctx.fillStyle = '#002e5c'; ctx.fillRect(0, 0, 512, 256);
         ctx.strokeStyle = '#00f7ff'; ctx.lineWidth = 6; ctx.strokeRect(4, 4, 504, 248);
         ctx.fillStyle = '#80f4ff'; ctx.font = '700 26px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('RESORT TABLE TENNIS', 256, 48);
+        ctx.fillText('TABLE TENNIS', 256, 48);
         ctx.fillStyle = '#ffffff'; ctx.font = '700 24px Inter, sans-serif'; ctx.fillText('YOU', 140, 104);
         ctx.fillStyle = '#ff9100'; ctx.fillText('MATT', 372, 104);
         ctx.fillStyle = '#ffffff'; ctx.font = '800 84px Inter, sans-serif'; ctx.fillText(String(pingpong.playerScore), 140, 205);
@@ -2539,13 +2667,11 @@
       }
 
       function buildZone5SportsAndMarina() {
-        // Open-Air South Sports Terrace (X: -27..27, Z: 27..54) — Flush with Atrium Z = 27!
         const terrace = new THREE.Mesh(new THREE.BoxGeometry(54, 0.5, 27), MAT.marble);
         terrace.position.set(0, -0.25, 40.5);
         terrace.receiveShadow = true;
         world.add(terrace);
 
-        // Glass Seafront Balustrade with Opening for Marina Pier
         [-15.5, 15.5].forEach((bx) => {
           const rail = new THREE.Mesh(new THREE.BoxGeometry(23, 1.15, 0.16), MAT.dropletGlass);
           rail.position.set(bx, 0.58, 53.8);
@@ -2554,7 +2680,7 @@
           world.add(rail, cap);
         });
 
-        // --- RESORT TABLE TENNIS COURT (X = 12, Z = 38) ---
+        // Table Tennis Court
         const ttTop = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.1, 3.6), MAT.tableBlue);
         ttTop.position.set(12, 0.78, 38);
         ttTop.receiveShadow = true;
@@ -2567,7 +2693,6 @@
         world.add(ttTop, ttLine, ttNet, ttBase);
         addAABB(12, 38, 1.3, 2.1, 1.5);
 
-        // Courtside Digital Scoreboard
         pingpong.scoreCanvas = document.createElement('canvas');
         pingpong.scoreCanvas.width = 512; pingpong.scoreCanvas.height = 256;
         pingpong.scoreCtx = pingpong.scoreCanvas.getContext('2d');
@@ -2578,7 +2703,6 @@
         sb.rotation.y = -Math.PI / 2;
         world.add(sb);
 
-        // Ping-Pong Ball & 3D Paddles
         pingpong.ballMesh = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), MAT.glowOrange);
         pingpong.ballMesh.position.copy(pingpong.ballPos);
         world.add(pingpong.ballMesh);
@@ -2598,7 +2722,6 @@
         pingpong.mattPaddle.position.set(12, 1.05, 35.7);
         world.add(pingpong.playerPaddle, pingpong.mattPaddle);
 
-        // MATT — Wuhu Island Table Tennis Champion!
         pingpong.mattNPC = createResortNPC({
           skin: '#6e452b', hairStyle: 'bald', goatee: true, determined: true,
           shirt: '#ff6d00', accent: '#ffffff', pants: '#263238', shoes: '#ff9100'
@@ -2607,9 +2730,9 @@
         world.add(pingpong.mattNPC.root);
 
         updatePingPongScoreboard();
-        registerInteract(12, 1.0, 40.8, 3.8, 'Play Resort Table Tennis vs. Matt', () => enterMinigame('pingpong'));
+        registerInteract(12, 1.0, 40.8, 3.8, 'Table Tennis', () => enterMinigame('pingpong'));
 
-        // --- WEATHERED TEAK MARINA PIER & REALISTIC GLSL OCEAN ---
+        // Teak Marina Pier & Expansive GLSL Ocean
         const pier = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.4, 38, 2, 0.08), MAT.teak);
         pier.position.set(0, 0.05, 72);
         pier.receiveShadow = true;
@@ -2625,13 +2748,12 @@
           });
         }
 
-        // Ocean starts strictly at Z = 54 (South of Sports Terrace)
-        const ocean = new THREE.Mesh(new THREE.PlaneGeometry(540, 360, 56, 56), oceanWaterMat);
+        const ocean = new THREE.Mesh(new THREE.PlaneGeometry(780, 520, 64, 64), oceanWaterMat);
         ocean.rotation.x = -Math.PI / 2;
-        ocean.position.set(0, -0.75, 234);
+        ocean.position.set(0, -0.75, 314);
         scene.add(ocean);
 
-        // Rideable Luxury Marina Cruiser Boat
+        // Luxury Marina Cruiser
         const boat = new THREE.Group();
         const hull = new THREE.Mesh(new RoundedBoxGeometry(2.6, 0.9, 6.2, 3, 0.35), MAT.whiteCorian);
         const stripe = new THREE.Mesh(new RoundedBoxGeometry(2.66, 0.22, 5.8, 2, 0.06), MAT.glowCyan);
@@ -2646,30 +2768,30 @@
         world.add(boat);
         boatGame.mesh = boat;
 
-        registerInteract(0, 0.8, 90, 6.5, 'Board Marina Cruiser (8-Ring Slalom)', () => enterMinigame('boat'));
+        registerInteract(0, 0.8, 90, 6.5, 'Cruiser', () => enterMinigame('boat'));
 
-        // Maka Wuhu Volcano Island & Rotating Lighthouse (Z = 185)
+        // Maka Wuhu Volcano Island & Lighthouse (Z = 215)
         const island = new THREE.Group();
-        const beach = new THREE.Mesh(new THREE.CylinderGeometry(34, 42, 3.2, 24), MAT.sand);
+        const beach = new THREE.Mesh(new THREE.CylinderGeometry(40, 48, 3.2, 24), MAT.sand);
         beach.position.set(0, 0.8, 0);
-        const hill = new THREE.Mesh(new THREE.CylinderGeometry(18, 32, 12, 22), MAT.islandGrass);
-        hill.position.set(0, 7.6, 0);
-        const peak = new THREE.Mesh(new THREE.ConeGeometry(16, 28, 18), MAT.volcano);
-        peak.position.set(0, 26, 0);
+        const hill = new THREE.Mesh(new THREE.CylinderGeometry(22, 38, 14, 22), MAT.islandGrass);
+        hill.position.set(0, 8.6, 0);
+        const peak = new THREE.Mesh(new THREE.ConeGeometry(18, 34, 18), MAT.volcano);
+        peak.position.set(0, 29, 0);
         const lhTower = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 2.2, 14, 14), MAT.whiteCorian);
-        lhTower.position.set(22, 9.2, -10);
+        lhTower.position.set(25, 9.2, -12);
         const lhBeacon = new THREE.Mesh(new THREE.SphereGeometry(1.45, 14, 14), MAT.glowOrange);
-        lhBeacon.position.set(22, 16.8, -10);
+        lhBeacon.position.set(25, 16.8, -12);
         island.add(beach, hill, peak, lhTower, lhBeacon);
-        island.position.set(0, -1.0, 185);
+        island.position.set(0, -1.0, 215);
         world.add(island);
 
-        // 8 Glowing Slalom Rings Around Maka Wuhu Bay
+        // 8 Slalom Rings Around Maka Wuhu Bay
         const ringGeo = new THREE.TorusGeometry(4.2, 0.24, 10, 28);
         for (let i = 0; i < 8; i++) {
           const ang = (i / 8) * Math.PI * 2 - Math.PI / 2;
-          const rx = Math.cos(ang) * 66;
-          const rz = 185 + Math.sin(ang) * 66;
+          const rx = Math.cos(ang) * 76;
+          const rz = 215 + Math.sin(ang) * 76;
           const ring = new THREE.Mesh(ringGeo, MAT.glowCyan.clone());
           ring.position.set(rx, 2.2, rz);
           ring.rotation.y = -ang;
@@ -2677,7 +2799,7 @@
           boatGame.rings.push({ mesh: ring, hit: false });
         }
 
-        // Circling Aero-Vista Blimp & Seaplane Overhead
+        // Circling Aero Blimp
         const blimp = new THREE.Group();
         const envelope = new THREE.Mesh(new THREE.SphereGeometry(4.5, 20, 16), MAT.whiteCorian);
         envelope.scale.set(1, 0.85, 2.4);
@@ -2687,7 +2809,7 @@
         world.add(blimp);
 
         animHooks.push((dt, t) => {
-          blimp.position.set(Math.cos(t * 0.12) * 95, 42 + Math.sin(t * 0.6) * 2, 130 + Math.sin(t * 0.12) * 65);
+          blimp.position.set(Math.cos(t * 0.12) * 110, 46 + Math.sin(t * 0.6) * 2, 150 + Math.sin(t * 0.12) * 75);
           blimp.rotation.y = -t * 0.12;
           if (!boatGame.active) {
             boat.position.y = -0.35 + Math.sin(t * 2.2) * 0.12;
@@ -2697,7 +2819,7 @@
       }
 
       // =========================================================================
-      // 11. POPULATE RESORT NPCS (STROLLERS, GUIDES & CHEERING SPECTATORS)
+      // 11. POPULATE RESORT NPCS
       // =========================================================================
       const npcAgents = [];
 
@@ -2708,13 +2830,10 @@
           { x: -16, z: -6, walk: true, skin: '#fbe0c8', hairStyle: 'visor', hairColor: '#c48636', shirt: '#ff4081', accent: '#ffffff' },
           { x: 14, z: -4, walk: true, skin: '#8d5a3b', hairStyle: 'short', hairColor: '#141414', shirt: '#ff9100', accent: '#ffffff', sunglasses: true },
           { x: 17, z: 8, walk: false, rotY: -Math.PI / 2, skin: '#f6cba4', hairStyle: 'ponytail', hairColor: '#5c3317', shirt: '#00e5ff', accent: '#76ff03' },
-          // Dark Bowling Hall Guests
           { x: -64, z: 14, walk: false, rotY: Math.PI, skin: '#e8b38e', hairStyle: 'spiky', hairColor: '#222222', shirt: '#00e5ff', accent: '#021226' },
           { x: -75, z: 15, walk: false, rotY: Math.PI, skin: '#f5c7a3', hairStyle: 'ponytail', hairColor: '#8d4a26', shirt: '#76ff03', accent: '#021226' },
-          // Aquarium Visitors
           { x: 52, z: -1.5, walk: false, rotY: -0.4, skin: '#fbe0c8', hairStyle: 'short', hairColor: '#3e2723', shirt: '#2979ff', accent: '#80d8ff' },
           { x: 91, z: 3, walk: false, rotY: Math.PI / 2, skin: '#c68a5c', hairStyle: 'visor', hairColor: '#1c1c1c', shirt: '#00e676', accent: '#ffffff' },
-          // Terrace Spectators
           { x: 8, z: 38, walk: false, rotY: Math.PI / 2, skin: '#f5c7a3', hairStyle: 'ponytail', hairColor: '#2c1e16', shirt: '#ffea00', accent: '#006064' },
           { x: -8, z: 46, walk: false, rotY: 0, skin: '#a9714b', hairStyle: 'short', hairColor: '#111111', shirt: '#00b8d4', accent: '#ffffff', sunglasses: true }
         ];
@@ -2724,13 +2843,7 @@
           npc.root.position.set(cfg.x, 0, cfg.z);
           if (cfg.rotY !== undefined) npc.root.rotation.y = cfg.rotY;
           world.add(npc.root);
-          npcAgents.push({
-            npc,
-            walk: !!cfg.walk,
-            homeX: cfg.x,
-            homeZ: cfg.z,
-            phase: idx * 1.15
-          });
+          npcAgents.push({ npc, walk: !!cfg.walk, homeX: cfg.x, homeZ: cfg.z, phase: idx * 1.15 });
         });
 
         animHooks.push((dt, t) => {
@@ -2749,7 +2862,6 @@
               npc.leftArm.shoulder.rotation.x = -sw * 0.7;
               npc.rightArm.shoulder.rotation.x = sw * 0.7;
             } else {
-              // Friendly idle breathing & wave when player approaches
               const dist = Math.hypot(camera.position.x - npc.root.position.x, camera.position.z - npc.root.position.z);
               if (dist < 6.5) {
                 npc.rightArm.shoulder.rotation.z = -2.4 + Math.sin(t * 9) * 0.35;
@@ -2763,7 +2875,7 @@
       }
 
       // =========================================================================
-      // 12. BUILD ALL ZONES & ATMOSPHERE / THEME SWITCHER
+      // 12. BUILD WORLD & ZONE THEME SWITCHER
       // =========================================================================
       buildZone1Atrium();
       buildZone2DarkBowlingHall();
@@ -2773,7 +2885,7 @@
       populateResortNPCs();
 
       let currentZoneKey = '';
-      function setZoneTheme(zoneKey, title, sub, icon) {
+      function setZoneTheme(zoneKey, title, icon) {
         if (currentZoneKey === zoneKey) return;
         currentZoneKey = zoneKey;
 
@@ -2783,14 +2895,13 @@
 
         document.body.classList.toggle('dark-aero', isDark);
         document.getElementById('zone-name').textContent = title;
-        document.getElementById('zone-sub').textContent = sub;
-        document.getElementById('zone-icon').className = `ph-bold ${icon} text-xl`;
+        document.getElementById('zone-icon').className = `ph-bold ${icon} text-lg`;
         audio.setZone(zoneKey);
 
         scene.environment = isDark ? darkEnvRT.texture : envRT.texture;
         scene.background = isDark ? rawDarkSkyTex : rawSkyTex;
         scene.fog.color.setHex(isBowling ? 0x020814 : isAquarium ? 0x031f38 : 0x9beeff);
-        scene.fog.density = isBowling ? 0.0085 : isAquarium ? 0.0052 : 0.0018;
+        scene.fog.density = isBowling ? 0.0082 : isAquarium ? 0.005 : 0.0014;
 
         sunLight.intensity = isBowling ? 0.06 : isAquarium ? 0.35 : 1.65;
         hemiLight.intensity = isBowling ? 0.14 : isAquarium ? 0.35 : 0.85;
@@ -2803,24 +2914,24 @@
         });
 
         document.querySelectorAll('#zone-dock [data-warp]').forEach((btn) => {
-          btn.classList.toggle('active-zone', btn.dataset.warp === zoneKey);
+          btn.classList.toggle('active', btn.dataset.warp === zoneKey);
         });
       }
 
       function detectZone(x, z) {
-        if (x < -31) return setZoneTheme('bowling', 'Midnight Aurora Lanes', '12-Lane Dark Frutiger Aero Hall', 'ph-bowling-ball');
-        if (x > 31) return setZoneTheme('aquarium', 'The Abyssal Reef', 'Walkthrough Underwater Aquarium Tunnel', 'ph-fish-simple');
-        if (z < -28) return setZoneTheme('bliss', 'Windows Bliss Valley', 'Rolling Green Hills & Island Archery', 'ph-mountains');
-        if (z > 53) return setZoneTheme('marina', 'Teak Marina & Volcano Bay', 'Cruiser Dock & Maka Wuhu Island', 'ph-boat');
-        if (z > 27) return setZoneTheme('terrace', 'Breezy Sports Terrace', 'Resort Table Tennis vs. Matt', 'ph-ping-pong');
-        return setZoneTheme('atrium', 'Grand Aero Atrium', 'Sunlit Eco-Mall & Bio-Fountain', 'ph-buildings');
+        if (x < -31) return setZoneTheme('bowling', 'Lanes', 'ph-bowling-ball');
+        if (x > 31) return setZoneTheme('aquarium', 'Reef', 'ph-fish-simple');
+        if (z < -28) return setZoneTheme('bliss', 'Hills', 'ph-mountains');
+        if (z > 53) return setZoneTheme('marina', 'Bay', 'ph-boat');
+        if (z > 27) return setZoneTheme('terrace', 'Court', 'ph-ping-pong');
+        return setZoneTheme('atrium', 'Atrium', 'ph-buildings');
       }
 
       // =========================================================================
-      // 13. PLAYER CONTROLLER, FAST-TRAVEL & MINIGAME STATE MACHINE
+      // 13. PLAYER CONTROLLER, FAST-TRAVEL & MINIGAME ENGINE
       // =========================================================================
       let started = false;
-      let activeMode = 'explore'; // 'explore' | 'bowling' | 'pingpong' | 'archery' | 'boat'
+      let activeMode = 'explore';
       const player = {
         pos: new THREE.Vector3(0, 1.75, 16),
         vel: new THREE.Vector3(),
@@ -2890,8 +3001,8 @@
         } else if (mode === 'archery') {
           document.getElementById('hud-archery').classList.remove('hidden');
           const ch = document.getElementById('crosshair');
-          ch.classList.remove('hidden');
-          ch.classList.add('archery-reticle');
+          ch.classList.remove('hidden', 'ready');
+          ch.classList.add('bow');
           archery.active = true;
           archery.score = 0;
           archery.arrowsLeft = 3;
@@ -2911,7 +3022,7 @@
           boatGame.collected = 0;
           boatGame.elapsed = 0;
           boatGame.rings.forEach((r) => { r.hit = false; r.mesh.material.color.setHex(0x00f7ff); });
-          document.getElementById('boat-rings').textContent = '0 / 8';
+          document.getElementById('boat-rings').textContent = '0/8';
         }
       }
 
@@ -2929,7 +3040,7 @@
         });
         document.getElementById('zone-dock').classList.remove('hidden');
         const ch = document.getElementById('crosshair');
-        ch.classList.remove('archery-reticle');
+        ch.classList.remove('bow');
         ch.classList.remove('hidden');
 
         if (activeMode === 'boat') {
@@ -2939,7 +3050,6 @@
         activeMode = 'explore';
       }
 
-      // --- BOWLING UPDATE ---
       function launchBowlingBall() {
         if (bowling.phase !== 'aim') return;
         const pwr = Math.max(0.32, bowling.power);
@@ -2960,14 +3070,11 @@
           if (keys['KeyQ']) bowling.spin = Math.max(-1.0, bowling.spin - dt * 1.4);
           if (keys['KeyE']) bowling.spin = Math.min(1.0, bowling.spin + dt * 1.4);
 
-          if (bowling.charging) {
-            bowling.power = Math.min(1, bowling.power + dt * 1.15);
-          }
+          if (bowling.charging) bowling.power = Math.min(1, bowling.power + dt * 1.15);
 
           bowling.ballPos.set(bowling.laneX + bowling.offsetX, 0.38, 9.2);
           bowling.ballMesh.position.copy(bowling.ballPos);
 
-          // Update parabolic oil-to-dry hook guide line
           const pts = bowling.guideLine.geometry.attributes.position;
           for (let i = 0; i < 18; i++) {
             const t = i / 17;
@@ -2978,27 +3085,24 @@
           }
           pts.needsUpdate = true;
 
-          document.getElementById('bowl-offset-val').textContent = `${bowling.offsetX.toFixed(2)}m`;
+          document.getElementById('bowl-offset-val').textContent = bowling.offsetX.toFixed(2);
           document.getElementById('bowl-offset-bar').style.width = `${((bowling.offsetX + 1.05) / 2.1) * 100}%`;
           document.getElementById('bowl-spin-val').textContent = `${Math.round(bowling.spin * 100)}%`;
           document.getElementById('bowl-spin-bar').style.width = `${((bowling.spin + 1) / 2) * 100}%`;
           document.getElementById('bowl-power-val').textContent = `${Math.round(bowling.power * 100)}%`;
           document.getElementById('bowl-power-bar').style.width = `${bowling.power * 100}%`;
         } else if (bowling.phase === 'rolling') {
-          // Oil-to-Dry Backend Hook Physics
           if (bowling.ballPos.z < -7.5 && Math.abs(bowling.ballPos.x - bowling.laneX) < 1.38) {
             bowling.ballVel.x -= bowling.spin * 6.8 * dt;
           }
           bowling.ballPos.addScaledVector(bowling.ballVel, dt);
           if (Math.abs(bowling.ballPos.x - bowling.laneX) > 1.42) {
-            // Gutter channel
             bowling.ballPos.x = bowling.laneX + Math.sign(bowling.ballPos.x - bowling.laneX) * 1.56;
             bowling.ballVel.x = 0;
           }
           bowling.ballMesh.position.copy(bowling.ballPos);
           bowling.ballMesh.rotation.x -= Math.abs(bowling.ballVel.z) * dt * 2.5;
 
-          // Ball-to-Pin Collisions
           bowling.pins.forEach((p) => {
             if (!p.active) return;
             const dx = p.mesh.position.x - bowling.ballPos.x;
@@ -3013,7 +3117,6 @@
             }
           });
 
-          // Pin-to-Pin Domino Collisions & Gravity
           for (let i = 0; i < bowling.pins.length; i++) {
             const p = bowling.pins[i];
             if (!p.active || !p.knocked) continue;
@@ -3066,12 +3169,12 @@
         const knockedThisRoll = bowling.pinsStandingBeforeRoll - standingNow;
         bowling.rolls.push(knockedThisRoll);
 
-        let banner = `${knockedThisRoll} PINS!`;
+        let banner = `${knockedThisRoll}`;
         if (bowling.rollInFrame === 0 && knockedThisRoll === 10) {
-          banner = 'STRIKE!';
+          banner = 'STRIKE';
           audio.playChime([523.25, 659.25, 783.99, 1046.5]);
         } else if (bowling.rollInFrame === 1 && standingNow === 0) {
-          banner = 'SPARE!';
+          banner = 'SPARE';
           audio.playChime([440, 554.37, 659.25, 880]);
         }
 
@@ -3087,7 +3190,6 @@
             resetBowlingPins(true);
           }
         } else {
-          // 10th Frame regulation finish
           if (standingNow === 0) {
             resetBowlingPins(true);
             bowling.pinsStandingBeforeRoll = 10;
@@ -3098,7 +3200,7 @@
           bowling.rollInFrame++;
           if (bowling.rollInFrame >= 2 && (bowling.rolls[bowling.rolls.length - 1] + bowling.rolls[bowling.rolls.length - 2] < 10 || bowling.rollInFrame >= 3)) {
             bowling.frame = 10;
-            banner = 'GAME COMPLETE! PRESS SPACE FOR NEW GAME';
+            banner = 'COMPLETE';
           }
         }
 
@@ -3106,7 +3208,6 @@
         bowling.phase = 'sweep';
       }
 
-      // --- TABLE TENNIS UPDATE ---
       function resetPingPongBall(toPlayer = true) {
         pingpong.ballPos.set(12, 1.35, toPlayer ? 36.6 : 39.4);
         pingpong.ballVel.set((Math.random() - 0.5) * 1.4, 1.2, toPlayer ? 6.4 : -6.4);
@@ -3124,18 +3225,15 @@
         pingpong.playerPaddle.position.y += (targetPY - pingpong.playerPaddle.position.y) * Math.min(1, dt * 18);
         pingpong.playerPaddle.position.z = 40.05;
 
-        // Matt AI tracks ball
         const mattTargetX = THREE.MathUtils.clamp(pingpong.ballPos.x, 10.75, 13.25);
         pingpong.mattPaddle.position.x += (mattTargetX - pingpong.mattPaddle.position.x) * Math.min(1, dt * 7.5);
         pingpong.mattNPC.root.position.x = pingpong.mattPaddle.position.x;
         pingpong.mattNPC.rightArm.shoulder.rotation.x = -0.8 + Math.sin(performance.now() * 0.008) * 0.35;
 
-        // Ball Physics
         pingpong.ballVel.y -= 13.5 * dt;
         pingpong.ballPos.addScaledVector(pingpong.ballVel, dt);
         pingpong.ballMesh.position.copy(pingpong.ballPos);
 
-        // Table Bounce
         if (pingpong.ballPos.y <= 0.86 && pingpong.ballVel.y < 0 &&
             Math.abs(pingpong.ballPos.x - 12) <= 1.15 && Math.abs(pingpong.ballPos.z - 38) <= 1.85) {
           pingpong.ballPos.y = 0.86;
@@ -3143,17 +3241,15 @@
           audio.playTone(680, 0.04, 'sine', 0.14);
         }
 
-        // Player Paddle Hit
         if (pingpong.ballVel.z > 0 && Math.abs(pingpong.ballPos.z - pingpong.playerPaddle.position.z) < 0.28) {
           if (Math.hypot(pingpong.ballPos.x - pingpong.playerPaddle.position.x, pingpong.ballPos.y - pingpong.playerPaddle.position.y) < 0.58) {
             const speed = pingpong.flame ? 10.8 : 7.8;
             pingpong.ballVel.set((pingpong.ballPos.x - pingpong.playerPaddle.position.x) * 4.5, 3.2, -speed);
             audio.playHit();
-            document.getElementById('pp-msg').textContent = pingpong.flame ? 'FLAME SMASH!' : 'Nice Return!';
+            document.getElementById('pp-msg').textContent = pingpong.flame ? 'SMASH' : 'RALLY';
           }
         }
 
-        // Matt Return
         if (pingpong.ballVel.z < 0 && Math.abs(pingpong.ballPos.z - pingpong.mattPaddle.position.z) < 0.28) {
           const missChance = pingpong.flame ? 0.42 : 0.14;
           if (Math.abs(pingpong.ballPos.x - pingpong.mattPaddle.position.x) < 0.62 && Math.random() > missChance) {
@@ -3164,7 +3260,6 @@
           }
         }
 
-        // Point Check
         if (pingpong.ballPos.z > 41.8 || pingpong.ballPos.y < 0.1) {
           pingpong.mattScore++;
           audio.playTone(220, 0.25, 'sawtooth', 0.14, 140);
@@ -3179,8 +3274,7 @@
       function checkPingPongMatch() {
         updatePingPongScoreboard();
         if (pingpong.playerScore >= 6 || pingpong.mattScore >= 6) {
-          const won = pingpong.playerScore >= 6;
-          showToast(won ? 'You defeated Matt in Resort Table Tennis!' : 'Matt wins the match! Try again!');
+          showToast(pingpong.playerScore >= 6 ? 'Victory' : 'Matt Wins');
           pingpong.playerScore = 0;
           pingpong.mattScore = 0;
           updatePingPongScoreboard();
@@ -3188,7 +3282,6 @@
         resetPingPongBall(true);
       }
 
-      // --- ARCHERY UPDATE ---
       function fireArrow() {
         if (!archery.active || !archery.drawing) return;
         archery.drawing = false;
@@ -3223,7 +3316,6 @@
         }
         camera.updateProjectionMatrix();
 
-        // Update Flying Arrows with Gravity + Wind
         const targetCenter = archery.targetGroup.position.clone().add(new THREE.Vector3(0, 1.9, 0));
         for (let i = archery.flyingArrows.length - 1; i >= 0; i--) {
           const a = archery.flyingArrows[i];
@@ -3233,7 +3325,6 @@
           a.mesh.position.addScaledVector(a.vel, dt);
           a.mesh.lookAt(a.mesh.position.clone().add(a.vel));
 
-          // Check Bonus Fruit Hit
           if (archery.fruitMesh.visible && !archery.fruitHit) {
             const fp = archery.targetGroup.position.clone().add(archery.fruitMesh.position);
             if (a.mesh.position.distanceTo(fp) < 0.65) {
@@ -3242,11 +3333,10 @@
               archery.score += 10;
               document.getElementById('arch-score').textContent = String(archery.score);
               audio.playChime([659.25, 880, 1174.66]);
-              showToast('BONUS AQUA-FRUIT HIT! +10 PTS');
+              showToast('+10');
             }
           }
 
-          // Check Target Plane Hit
           if (Math.abs(a.mesh.position.z - targetCenter.z) < 0.75) {
             const rad = Math.hypot(a.mesh.position.x - targetCenter.x, a.mesh.position.y - targetCenter.y);
             if (rad < 1.45) {
@@ -3254,7 +3344,7 @@
               archery.score += pts;
               document.getElementById('arch-score').textContent = String(archery.score);
               audio.playChime(pts >= 9 ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37]);
-              showToast(pts === 10 ? 'BULLSEYE! +10 PTS' : `TARGET HIT! +${pts} PTS`);
+              showToast(`+${pts}`);
               archery.flyingArrows.splice(i, 1);
               archery.stuckArrows.push(a.mesh);
               checkArcheryAdvance();
@@ -3275,9 +3365,8 @@
             archery.arrowsLeft = 3;
             document.getElementById('arch-arrows').textContent = '3';
             positionArcheryStage(archery.stage + 1);
-            showToast(`Advancing to Stage ${archery.stage + 1}!`);
           } else {
-            showToast(`Archery Complete! Final Score: ${archery.score}`);
+            showToast(`Score ${archery.score}`);
             archery.arrowsLeft = 3;
             archery.score = 0;
             document.getElementById('arch-score').textContent = '0';
@@ -3287,7 +3376,6 @@
         }
       }
 
-      // --- MARINA CRUISER BOAT UPDATE ---
       function updateBoat(dt) {
         const throttle = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
         const steer = (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0) - (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0);
@@ -3299,15 +3387,14 @@
 
         boatGame.pos.x += Math.sin(boatGame.yaw) * boatGame.speed * dt;
         boatGame.pos.z += Math.cos(boatGame.yaw) * boatGame.speed * dt;
-        boatGame.pos.z = Math.max(66, Math.min(310, boatGame.pos.z));
-        boatGame.pos.x = Math.max(-165, Math.min(165, boatGame.pos.x));
+        boatGame.pos.z = Math.max(66, Math.min(360, boatGame.pos.z));
+        boatGame.pos.x = Math.max(-210, Math.min(210, boatGame.pos.x));
 
-        // Keep outside Maka Wuhu island shoreline
-        const dx = boatGame.pos.x, dz = boatGame.pos.z - 185;
+        const dx = boatGame.pos.x, dz = boatGame.pos.z - 215;
         const distIsland = Math.hypot(dx, dz);
-        if (distIsland < 44) {
-          boatGame.pos.x = (dx / (distIsland || 1)) * 44;
-          boatGame.pos.z = 185 + (dz / (distIsland || 1)) * 44;
+        if (distIsland < 50) {
+          boatGame.pos.x = (dx / (distIsland || 1)) * 50;
+          boatGame.pos.z = 215 + (dz / (distIsland || 1)) * 50;
         }
 
         boatGame.mesh.position.set(boatGame.pos.x, -0.35 + Math.sin(performance.now() * 0.004) * 0.1, boatGame.pos.z);
@@ -3323,15 +3410,13 @@
         document.getElementById('boat-time').textContent = `${boatGame.elapsed.toFixed(1)}s`;
 
         boatGame.rings.forEach((r) => {
-          if (!r.hit && r.mesh.position.distanceTo(boatGame.pos) < 6.2) {
+          if (!r.hit && r.mesh.position.distanceTo(boatGame.pos) < 6.4) {
             r.hit = true;
             r.mesh.material.color.setHex(0x76ff03);
             boatGame.collected++;
-            document.getElementById('boat-rings').textContent = `${boatGame.collected} / 8`;
+            document.getElementById('boat-rings').textContent = `${boatGame.collected}/8`;
             audio.playChime([523.25, 659.25, 783.99]);
-            if (boatGame.collected === 8) {
-              showToast(`Slalom Complete in ${boatGame.elapsed.toFixed(1)}s!`);
-            }
+            if (boatGame.collected === 8) showToast(`${boatGame.elapsed.toFixed(1)}s`);
           }
         });
       }
@@ -3352,16 +3437,18 @@
         }
       }
 
-      document.getElementById('btn-enter-resort').addEventListener('click', () => startExperience());
-      document.getElementById('btn-enter-bowling').addEventListener('click', () => startExperience('bowling'));
+      document.getElementById('btn-enter').addEventListener('click', () => startExperience());
+      document.querySelectorAll('[data-start-zone]').forEach((btn) => {
+        btn.addEventListener('click', () => startExperience(btn.dataset.startZone));
+      });
       document.getElementById('btn-audio').addEventListener('click', () => { audio.init(); audio.toggle(); });
 
       const qualities = [
-        { name: 'Performance', dpr: 1.0, shadows: false },
-        { name: 'Balanced', dpr: Math.min(window.devicePixelRatio, 1.5), shadows: true },
-        { name: 'Ultra', dpr: Math.min(window.devicePixelRatio, 2.0), shadows: true }
+        { name: 'Lite', dpr: 1.0, shadows: false },
+        { name: 'Balanced', dpr: Math.min(window.devicePixelRatio, 1.35), shadows: true },
+        { name: 'High', dpr: Math.min(window.devicePixelRatio, 1.75), shadows: true }
       ];
-      let qIdx = 1;
+      let qIdx = 2;
       document.getElementById('btn-quality').addEventListener('click', () => {
         qIdx = (qIdx + 1) % qualities.length;
         const q = qualities[qIdx];
@@ -3369,7 +3456,6 @@
         renderer.shadowMap.enabled = q.shadows;
         sunLight.castShadow = q.shadows;
         document.getElementById('quality-label').textContent = q.name;
-        showToast(`Graphics Quality: ${q.name}`);
       });
 
       document.getElementById('btn-help').addEventListener('click', () => document.getElementById('help-modal').classList.remove('hidden'));
@@ -3397,7 +3483,7 @@
           e.preventDefault();
           if (bowling.frame >= 10) {
             bowling.rolls = []; bowling.frame = 0; bowling.rollInFrame = 0; bowling.pinsStandingBeforeRoll = 10;
-            resetBowlingPins(true); updateBowlingScoreUI('NEW GAME • LANE 06');
+            resetBowlingPins(true); updateBowlingScoreUI('LANE 06');
             return;
           }
           if (bowling.phase === 'aim') bowling.charging = true;
@@ -3416,9 +3502,7 @@
 
       window.addEventListener('keyup', (e) => {
         keys[e.code] = false;
-        if (activeMode === 'bowling' && e.code === 'Space' && bowling.charging) {
-          launchBowlingBall();
-        }
+        if (activeMode === 'bowling' && e.code === 'Space' && bowling.charging) launchBowlingBall();
       });
 
       renderer.domElement.addEventListener('mousedown', (e) => {
@@ -3487,7 +3571,7 @@
       });
 
       // =========================================================================
-      // 15. MAIN 60 FPS ANIMATION & PHYSICS LOOP
+      // 15. MAIN 60 FPS RENDER & PHYSICS LOOP
       // =========================================================================
       const clock = new THREE.Clock();
       let fpsFrames = 0, fpsTimer = 0;
@@ -3495,7 +3579,7 @@
       function updateExplore(dt) {
         const fwd = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
         const side = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
-        const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? 14.5 : 8.5;
+        const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? 15.0 : 8.8;
 
         const move = new THREE.Vector3(side, 0, -fwd);
         if (move.lengthSq() > 0) {
@@ -3506,15 +3590,14 @@
         player.vel.z = THREE.MathUtils.lerp(player.vel.z, move.z * speed, Math.min(1, dt * 12));
 
         if (keys['Space'] && player.onGround) {
-          player.vel.y = 7.6;
+          player.vel.y = 7.8;
           player.onGround = false;
         }
         player.vel.y -= 20.0 * dt;
 
         let nx = THREE.MathUtils.clamp(player.pos.x + player.vel.x * dt, -106, 100);
-        let nz = THREE.MathUtils.clamp(player.pos.z + player.vel.z * dt, -165, 91);
+        let nz = THREE.MathUtils.clamp(player.pos.z + player.vel.z * dt, -260, 91);
 
-        // Simple AABB obstacle pushout
         const feetY = player.pos.y - 1.75;
         for (const c of colliders) {
           if (feetY < c.maxY && nx > c.minX && nx < c.maxX && nz > c.minZ && nz < c.maxZ) {
@@ -3542,7 +3625,6 @@
 
         detectZone(player.pos.x, player.pos.z);
 
-        // Check nearby interactables
         let nearest = null, minD = Infinity;
         for (const z of interactZones) {
           const d = Math.hypot(player.pos.x - z.x, player.pos.z - z.z);
@@ -3557,10 +3639,10 @@
         if (nearest) {
           document.getElementById('interact-label').textContent = nearest.label;
           prompt.classList.remove('hidden');
-          ch.classList.add('active-target');
+          ch.classList.add('ready');
         } else {
           prompt.classList.add('hidden');
-          ch.classList.remove('active-target');
+          ch.classList.remove('ready');
         }
       }
 
@@ -3569,7 +3651,6 @@
         const dt = Math.min(0.05, clock.getDelta());
         const t = clock.elapsedTime;
 
-        // Water shader uniforms
         oceanWaterMat.uniforms.uTime.value = t;
         fountainWaterMat.uniforms.uTime.value = t;
         aquariumWaterMat.uniforms.uTime.value = t;
@@ -3579,7 +3660,6 @@
         }
 
         if (!started) {
-          // Live scenic preview orbit behind the Start Screen
           camera.position.set(Math.sin(t * 0.22) * 20, 8.5 + Math.sin(t * 0.4) * 1.2, 16 + Math.cos(t * 0.22) * 14);
           camera.lookAt(0, 2.5, -2);
         } else if (activeMode === 'explore') {
@@ -3599,20 +3679,17 @@
         fpsFrames++;
         fpsTimer += dt;
         if (fpsTimer >= 0.5) {
-          document.getElementById('fps-readout').textContent = `${Math.round(fpsFrames / fpsTimer)} FPS`;
+          document.getElementById('fps-readout').textContent = String(Math.round(fpsFrames / fpsTimer));
           fpsFrames = 0;
           fpsTimer = 0;
         }
       }
 
-      window.addEventListener('load', () => {
-        animate();
-      });
-      // Also kick off immediately if load already fired
+      window.addEventListener('load', animate);
       if (document.readyState === 'complete') animate();
     } catch (err) {
       console.error(err);
-      showFatalError(`Unable to initialize 3D scene: ${err.message}`);
+      showFatalError(err.message);
     }
   </script>
 </body>
